@@ -13,9 +13,9 @@ export class ProfileService {
 
   async getOnboarding(userId: string) {
     const profile = await this.prisma.profile.findUnique({ where: { userId }, include: { owner: { select: { dateOfBirth: true } }, interestedIn: true, languages: true, interests: true, lifestyles: true, values: true, conversationStyles: true, photos: { orderBy: { position: 'asc' }, include: { asset: { select: { processingStatus: true } } } } } });
-    if (!profile) return { displayName: null, age: null, genderIdentity: null, interestedIn: [], bio: null, selectedPrompt: null, languages: ['English', 'Hindi'], storedLanguages: [], interests: [], lifestyles: [], values: [], conversationStyles: [], photos: [], completed: false };
+    if (!profile) return { displayName: null, age: null, genderIdentity: null, interestedIn: [], bio: null, selectedPrompt: null, promptAnswer: null, languages: ['English', 'Hindi'], storedLanguages: [], interests: [], lifestyles: [], values: [], conversationStyles: [], photos: [], completed: false };
     const storedLanguages = profile.languages.map(x => x.value);
-    return { displayName: profile.displayName, age: calculateAge(profile.owner.dateOfBirth), genderIdentity: profile.genderIdentity, interestedIn: profile.interestedIn.map(x => x.value), bio: profile.bio, selectedPrompt: profile.selectedPrompt, languages: storedLanguages.length ? storedLanguages : ['English', 'Hindi'], storedLanguages, interests: profile.interests.map(x => x.value), lifestyles: profile.lifestyles.map(x => x.value), values: profile.values.map(x => x.value), conversationStyles: profile.conversationStyles.map(x => x.value), photos: profile.photos.map(({ asset, ...photo }) => ({ ...photo, ready: asset.processingStatus === MediaProcessingStatus.READY, uri: `/media/${photo.assetId}/content` })), completed: Boolean(profile.completedAt) };
+    return { displayName: profile.displayName, age: calculateAge(profile.owner.dateOfBirth), genderIdentity: profile.genderIdentity, interestedIn: profile.interestedIn.map(x => x.value), bio: profile.bio, selectedPrompt: profile.selectedPrompt, promptAnswer: profile.promptAnswer, languages: storedLanguages.length ? storedLanguages : ['English', 'Hindi'], storedLanguages, interests: profile.interests.map(x => x.value), lifestyles: profile.lifestyles.map(x => x.value), values: profile.values.map(x => x.value), conversationStyles: profile.conversationStyles.map(x => x.value), photos: profile.photos.map(({ asset, ...photo }) => ({ ...photo, ready: asset.processingStatus === MediaProcessingStatus.READY, uri: `/media/${photo.assetId}/content` })), completed: Boolean(profile.completedAt) };
   }
 
   async updateBasics(userId: string, input: UpdateBasicsDto) {
@@ -28,7 +28,7 @@ export class ProfileService {
   }
 
   async updateStory(userId: string, input: UpdateStoryDto) {
-    await this.prisma.profile.upsert({ where: { userId }, create: { userId, bio: input.bio, selectedPrompt: input.selectedPrompt }, update: { ...(input.bio !== undefined ? { bio: input.bio } : {}), ...(input.selectedPrompt !== undefined ? { selectedPrompt: input.selectedPrompt } : {}) } });
+    await this.prisma.profile.upsert({ where: { userId }, create: { userId, bio: input.bio, selectedPrompt: input.selectedPrompt, promptAnswer: input.promptAnswer }, update: { ...(input.bio !== undefined ? { bio: input.bio } : {}), ...(input.selectedPrompt !== undefined ? { selectedPrompt: input.selectedPrompt } : {}), ...(input.promptAnswer !== undefined ? { promptAnswer: input.promptAnswer } : {}) } });
     if (input.languages !== undefined) await this.replaceValues(userId, 'profileLanguage', input.languages);
     return this.getOnboarding(userId);
   }
@@ -66,6 +66,22 @@ export class ProfileService {
       if (!photo) throw new NotFoundException('Photo was not found.');
       await tx.profilePhoto.updateMany({ where: { userId }, data: { isMain: false } });
       await tx.profilePhoto.update({ where: { id: photoId }, data: { isMain: true } });
+    });
+    return this.listPhotos(userId);
+  }
+  async reorderPhotos(userId: string, photoIds: string[]) {
+    await this.prisma.$transaction(async tx => {
+      await tx.$queryRaw`SELECT "id" FROM "User" WHERE "id" = ${userId}::uuid FOR UPDATE`;
+      const existing = await tx.profilePhoto.findMany({ where: { userId }, orderBy: { position: 'asc' }, select: { id: true, position: true } });
+      if (existing.length !== photoIds.length || new Set(photoIds).size !== photoIds.length || existing.some(photo => !photoIds.includes(photo.id))) {
+        throw new BadRequestException('Photo order must include every current profile photo exactly once.');
+      }
+      for (const [index, photoId] of photoIds.entries()) {
+        await tx.profilePhoto.update({ where: { id: photoId }, data: { position: 100 + index } });
+      }
+      for (const [position, photoId] of photoIds.entries()) {
+        await tx.profilePhoto.update({ where: { id: photoId }, data: { position } });
+      }
     });
     return this.listPhotos(userId);
   }

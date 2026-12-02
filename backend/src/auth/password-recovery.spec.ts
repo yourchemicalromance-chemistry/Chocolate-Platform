@@ -18,7 +18,10 @@ describe('password recovery', () => {
   beforeEach(() => {
     tx = {
       passwordResetToken: { updateMany: vi.fn().mockResolvedValue({ count: 1 }) },
-      user: { update: vi.fn().mockResolvedValue({}) },
+      user: {
+        findUnique: vi.fn().mockResolvedValue({ accountStatus: 'ACTIVE' }),
+        update: vi.fn().mockResolvedValue({}),
+      },
     };
     prisma = {
       passwordResetToken: {

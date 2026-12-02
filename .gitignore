@@ -1,6 +1,7 @@
 .env
 .env.*
 !.env.example
+.cloudflare-ai.env
 node_modules/
 dist/
 backups/

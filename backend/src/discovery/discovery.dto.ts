@@ -1,6 +1,6 @@
 import 'reflect-metadata';
 import { Type } from 'class-transformer';
-import { ArrayMaxSize, ArrayUnique, IsArray, IsBoolean, IsIn, IsInt, IsLatitude, IsLongitude, IsOptional, IsString, Max, MaxLength, Min, MinLength } from 'class-validator';
+import { ArrayMaxSize, ArrayUnique, IsArray, IsBoolean, IsIn, IsInt, IsLatitude, IsLongitude, IsOptional, IsString, IsUUID, Max, MaxLength, Min, MinLength, ValidateNested } from 'class-validator';
 import { ProfileReactionType } from '../generated/prisma/client.js';
 import { DISCOVERY_MODES } from '../profile/dto/update-discovery-modes.dto.js';
 
@@ -12,7 +12,16 @@ export class UpdatePrivacySettingsDto {
   @IsOptional() @IsString() @MaxLength(120) excludedArea?: string | null;
   @IsOptional() @Type(() => Number) @IsLatitude() excludedLatitude?: number | null;
   @IsOptional() @Type(() => Number) @IsLongitude() excludedLongitude?: number | null;
+  @IsOptional() @IsArray() @ValidateNested({ each: true }) @Type(() => AreaExclusionZoneDto) areaExclusionZones?: AreaExclusionZoneDto[];
   @IsOptional() @IsArray() @ArrayUnique() @ArrayMaxSize(10000) @IsString({ each: true }) @MaxLength(320, { each: true }) contacts?: string[];
+}
+
+export class AreaExclusionZoneDto {
+  @IsOptional() @IsUUID() id?: string;
+  @IsOptional() @IsString() @MaxLength(120) areaLabel?: string | null;
+  @IsOptional() @Type(() => Number) @IsLatitude() latitude?: number | null;
+  @IsOptional() @Type(() => Number) @IsLongitude() longitude?: number | null;
+  @Type(() => Number) @IsInt() @Min(1) @Max(25) radiusKm!: number;
 }
 
 export class ReplaceContactHashesDto {
@@ -32,18 +41,42 @@ export class LocationSearchDto extends NearbyDiscoveryDto {
 }
 
 export class ProfileActionDto {
-  @IsIn([ProfileReactionType.LIKE, ProfileReactionType.SUPER_LIKE, ProfileReactionType.PASS, ProfileReactionType.VIEW])
+  @IsIn([ProfileReactionType.LIKE, ProfileReactionType.CHOCOLATE, ProfileReactionType.PASS, ProfileReactionType.VIEW])
   action!: ProfileReactionType;
 }
 
 export class DiscoveryFeedQueryDto {
   @IsIn(DISCOVERY_MODES) mode!: (typeof DISCOVERY_MODES)[number];
   @IsOptional() @IsString() @MinLength(2) @MaxLength(80) query?: string;
-  @IsOptional() @Type(() => Number) @IsInt() @Min(0) @Max(9) page = 0;
+  @IsOptional() @Type(() => Number) @IsInt() @Min(18) @Max(100) minAge?: number;
+  @IsOptional() @Type(() => Number) @IsInt() @Min(18) @Max(100) maxAge?: number;
+  @IsOptional() @IsString() @MaxLength(60) genderIdentity?: string;
+  @IsOptional() @Type(() => Number) @IsInt() @Min(0) @Max(999) page = 0;
   @IsOptional() @Type(() => Number) @IsInt() @Min(1) @Max(30) pageSize = 30;
 }
 
+export class DirectUserSearchDto {
+  @IsString() @MaxLength(80) query!: string;
+}
+
 export class DiscoveryPaginationDto {
-  @IsOptional() @Type(() => Number) @IsInt() @Min(0) @Max(9) page = 0;
+  @IsOptional() @Type(() => Number) @IsInt() @Min(0) @Max(999) page = 0;
   @IsOptional() @Type(() => Number) @IsInt() @Min(1) @Max(30) pageSize = 30;
+}
+
+export class UserReportDto {
+  @IsIn(['HARASSMENT', 'FAKE_PROFILE', 'INAPPROPRIATE_CONTENT', 'UNDERAGE', 'SPAM', 'SAFETY_CONCERN', 'OTHER'])
+  category!: 'HARASSMENT' | 'FAKE_PROFILE' | 'INAPPROPRIATE_CONTENT' | 'UNDERAGE' | 'SPAM' | 'SAFETY_CONCERN' | 'OTHER';
+  @IsOptional() @IsString() @MaxLength(1000) description?: string;
+}
+
+export class ReviewReportDto {
+  @IsIn(['REVIEWING', 'RESOLVED', 'DISMISSED']) status!: 'REVIEWING' | 'RESOLVED' | 'DISMISSED';
+  @IsOptional() @IsString() @MaxLength(2000) moderationNote?: string;
+  @IsOptional() @IsBoolean() suspendReportedUser?: boolean;
+}
+
+export class ModerationAccountStatusDto {
+  @IsIn(['ACTIVE', 'SUSPENDED']) status!: 'ACTIVE' | 'SUSPENDED';
+  @IsString() @MinLength(5) @MaxLength(1000) reason!: string;
 }

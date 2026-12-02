@@ -3,7 +3,6 @@ import { Injectable, OnModuleInit, ServiceUnavailableException } from '@nestjs/c
 import { parsePhoneNumberFromString, type CountryCode } from 'libphonenumber-js';
 import { PrismaService } from '../prisma/prisma.service.js';
 
-const AREA_EXCLUSION_METERS = 5_000;
 const NEIGHBOURHOOD_METERS = 3_000;
 
 @Injectable()
@@ -18,8 +17,21 @@ export class DiscoveryPrivacyService implements OnModuleInit {
     return [...new Set(normalized.map(value => createHmac('sha256', secret).update(value).digest('hex')))];
   }
 
+  async isUndiscoverable(userId: string): Promise<boolean> {
+    const setting = await this.prisma.profilePrivacySetting.findUnique({
+      where: { userId },
+      select: { undiscoverableEnabled: true },
+    });
+    return setting?.undiscoverableEnabled ?? false;
+  }
+
   async canAccessProfile(viewerId: string, targetId: string): Promise<boolean> {
     if (viewerId === targetId) return true;
+    const blocked = await this.prisma.userBlock.findFirst({
+      where: { OR: [{ blockerId: viewerId, blockedId: targetId }, { blockerId: targetId, blockedId: viewerId }] },
+      select: { blockerId: true },
+    });
+    if (blocked) return false;
     const [viewer, target] = await Promise.all([
       this.prisma.profile.findUnique({ where: { userId: viewerId }, include: {
         interestedIn: true, owner: { select: { accountStatus: true, dateOfBirth: true, email: true, mobileNumber: true } },
@@ -48,46 +60,38 @@ export class DiscoveryPrivacyService implements OnModuleInit {
           COALESCE(ps."contactLockEnabled", false)
           AND EXISTS (SELECT 1 FROM "ProfileContactHash" ch WHERE ch."userId" = u."id" AND ch."digest" = ANY(${this.contactDigests([viewer.owner.email, viewer.owner.mobileNumber])}::text[]))
         )
-        AND NOT (
-          COALESCE(ps."areaExclusionEnabled", false)
-          AND (ps."excludedLocation" IS NULL OR (viewer_loc."location" IS NULL AND search_loc."location" IS NULL) OR
-            (viewer_loc."location" IS NOT NULL AND ST_DWithin(ps."excludedLocation", viewer_loc."location", ${AREA_EXCLUSION_METERS})) OR
-            (search_loc."location" IS NOT NULL AND ST_DWithin(ps."excludedLocation", search_loc."location", ${AREA_EXCLUSION_METERS})))
+        AND (
+          NOT COALESCE(ps."areaExclusionEnabled", false)
+          OR (
+            EXISTS (SELECT 1 FROM "AreaExclusionZone" any_zone WHERE any_zone."userId" = u."id")
+            AND viewer_loc."location" IS NOT NULL
+            AND NOT EXISTS (
+              SELECT 1 FROM "AreaExclusionZone" zone
+              WHERE zone."userId" = u."id"
+                AND (zone."areaLabel" IS NULL OR btrim(zone."areaLabel") = '' OR zone."location" IS NULL
+                  OR ST_DWithin(zone."location", viewer_loc."location", zone."radiusKm" * 1000))
+            )
+          )
         )
-        AND NOT (
-          COALESCE(ps."neighbourhoodLockEnabled", false)
-          AND (viewer_loc."location" IS NULL OR target_loc."location" IS NULL OR ST_DWithin(viewer_loc."location", target_loc."location", ${NEIGHBOURHOOD_METERS}))
-        )
-        AND NOT (
-          COALESCE(viewer_privacy."areaExclusionEnabled", false)
-          AND (viewer_privacy."excludedLocation" IS NULL OR target_loc."location" IS NULL
-            OR ST_DWithin(viewer_privacy."excludedLocation", target_loc."location", ${AREA_EXCLUSION_METERS}))
-        )
-        AND NOT (
-          COALESCE(viewer_privacy."neighbourhoodLockEnabled", false)
-          AND (viewer_loc."location" IS NULL OR target_loc."location" IS NULL
-            OR ST_DWithin(viewer_loc."location", target_loc."location", ${NEIGHBOURHOOD_METERS}))
+        AND (
+          NOT COALESCE(ps."neighbourhoodLockEnabled", false)
+          OR (viewer_loc."location" IS NOT NULL AND target_loc."location" IS NOT NULL
+            AND NOT ST_DWithin(viewer_loc."location", target_loc."location", ${NEIGHBOURHOOD_METERS}))
         )
       ) AS allowed
       FROM "User" u
       JOIN "Profile" p ON p."userId" = u."id"
       LEFT JOIN "ProfilePrivacySetting" ps ON ps."userId" = u."id"
-      LEFT JOIN "ProfilePrivacySetting" viewer_privacy ON viewer_privacy."userId" = ${viewerId}::uuid
       LEFT JOIN "ProfileGeoLocation" target_loc ON target_loc."userId" = u."id"
       LEFT JOIN LATERAL (
         SELECT ST_SetSRID(ST_MakePoint(ROUND(ST_X(gl."location"::geometry)::numeric, 2)::float8, ROUND(ST_Y(gl."location"::geometry)::numeric, 2)::float8), 4326)::geography AS "location"
         FROM "ProfileGeoLocation" gl WHERE gl."userId" = ${viewerId}::uuid AND gl."location" IS NOT NULL
       ) viewer_loc ON TRUE
-      LEFT JOIN LATERAL (
-        SELECT ST_SetSRID(ST_MakePoint(ROUND(ST_X(sp."location"::geometry)::numeric, 2)::float8, ROUND(ST_Y(sp."location"::geometry)::numeric, 2)::float8), 4326)::geography AS "location"
-        FROM "DiscoverySearchPreference" sp WHERE sp."userId" = ${viewerId}::uuid AND sp."location" IS NOT NULL
-      ) search_loc ON TRUE
       WHERE u."id" = ${targetId}::uuid
     `;
     return rows?.allowed === true;
   }
 
-  static get areaExclusionMeters() { return AREA_EXCLUSION_METERS; }
   static get neighbourhoodMeters() { return NEIGHBOURHOOD_METERS; }
 }
 

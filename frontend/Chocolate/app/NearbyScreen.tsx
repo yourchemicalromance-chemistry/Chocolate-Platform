@@ -1,11 +1,15 @@
 
-import React, { useEffect, useState } from 'react';
-import MapView, { Circle, Marker, PROVIDER_GOOGLE } from 'react-native-maps';
+import React, { useEffect, useRef, useState } from 'react';
 import * as Location from 'expo-location';
+import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { discoverNearbyProfiles, getNearbyPreference, type DiscoveryProfile } from '../../auth-api';
+import type { DiscoverySearchResultSet } from '../../discovery-search';
+import { NearbyResultsLoading } from './NearbyProfileResults';
+import { NearbyLeafletMap } from './NearbyLeafletMap';
+import { SearchResultsReadyPanel } from './SearchResultsReadyPanel';
 import {
-  Alert,
+  Linking,
   Pressable,
   ScrollView,
   StatusBar,
@@ -16,37 +20,114 @@ import {
 
 type NearbyScreenProps = {
   onBack: () => void;
-  onResults?: (profiles: DiscoveryProfile[]) => void;
+  onResults?: (result: DiscoverySearchResultSet | undefined) => void;
+  onClearNearbySearch?: () => void;
+  activeSearch?: DiscoverySearchResultSet;
+  nearbyPreferenceCleared?: boolean;
 };
 
 const RADIUS_OPTIONS = ['5 km', '10 km', '25 km', '50 km', '100 km'];
 
-export function NearbyScreen({ onBack, onResults }: NearbyScreenProps) {
+export function NearbyScreen({ onBack, onResults, onClearNearbySearch, activeSearch, nearbyPreferenceCleared = false }: NearbyScreenProps) {
   const [selectedRadius, setSelectedRadius] = useState('25 km');
   const [userCoordinates, setUserCoordinates] = useState<{ latitude: number; longitude: number } | null>(null);
+  const [areaLabel, setAreaLabel] = useState('');
   const [locationStatus, setLocationStatus] = useState<'off' | 'on'>('off');
   const [isLocating, setIsLocating] = useState(false);
+  const [isSearching, setIsSearching] = useState(false);
+  const [locationError, setLocationError] = useState('');
+  const [nearbyProfiles, setNearbyProfiles] = useState<DiscoveryProfile[]>([]);
+  const [searchCompleted, setSearchCompleted] = useState(false);
+  const [searchResultsReady, setSearchResultsReady] = useState(false);
+  const searchRequest = useRef(0);
   useEffect(() => {
     let active = true;
-    void getNearbyPreference().then(saved => {
-      if (active && saved && RADIUS_OPTIONS.includes(`${saved.radiusKm} km`)) setSelectedRadius(`${saved.radiusKm} km`);
+    void Promise.resolve().then(async () => {
+      if (!active) return;
+      if (activeSearch?.source === 'nearby') {
+        setNearbyProfiles(activeSearch.profiles);
+        setUserCoordinates(activeSearch.referenceCoordinates);
+        setAreaLabel(activeSearch.locationLabel ?? '');
+        setLocationStatus('on');
+        setSelectedRadius(RADIUS_OPTIONS.includes(`${activeSearch.radiusKm} km`) ? `${activeSearch.radiusKm} km` : '25 km');
+        setSearchCompleted(true);
+        setSearchResultsReady(activeSearch.profiles.length > 0);
+        return;
+      }
+      if (nearbyPreferenceCleared) {
+        setSelectedRadius('25 km');
+        setAreaLabel('');
+        return;
+      }
+      const saved = await getNearbyPreference();
+      if (!active || !saved) return;
+      if (RADIUS_OPTIONS.includes(`${saved.radiusKm} km`)) setSelectedRadius(`${saved.radiusKm} km`);
+      if (typeof saved.areaLabel === 'string') setAreaLabel(saved.areaLabel);
     }).catch(() => undefined);
-    return () => { active = false; };
-  }, []);
+    return () => { active = false; searchRequest.current += 1; };
+  }, [activeSearch, nearbyPreferenceCleared]);
 
-  const mapRegion = userCoordinates
-    ? { ...userCoordinates, latitudeDelta: Number.parseInt(selectedRadius, 10) * 0.02, longitudeDelta: Number.parseInt(selectedRadius, 10) * 0.02 }
-    : { latitude: 20.5937, longitude: 78.9629, latitudeDelta: 18, longitudeDelta: 18 };
+  const runNearbySearch = async (
+    coordinates: { latitude: number; longitude: number },
+    radiusKm: number,
+    label?: string,
+  ) => {
+    const requestId = ++searchRequest.current;
+    setIsSearching(true);
+    setLocationError('');
+    try {
+      const response = await discoverNearbyProfiles({ ...coordinates, areaLabel: label, radiusKm });
+      if (requestId !== searchRequest.current) return;
+      const profiles = Array.isArray(response) ? response : [];
+      setNearbyProfiles(profiles);
+      onResults?.({ profiles, source: 'nearby', referenceCoordinates: coordinates, radiusKm, ...(label ? { locationLabel: label } : {}) });
+      setSearchCompleted(true);
+      setSearchResultsReady(profiles.length > 0);
+    } catch {
+      if (requestId === searchRequest.current) setLocationError('Nearby profiles could not be loaded. Check your connection and try again.');
+    } finally {
+      if (requestId === searchRequest.current) setIsSearching(false);
+    }
+  };
+
+  const clearLocationResults = () => {
+    searchRequest.current += 1;
+    setUserCoordinates(null);
+    setAreaLabel('');
+    setLocationStatus('off');
+    setNearbyProfiles([]);
+    setSearchCompleted(false);
+    setSearchResultsReady(false);
+  };
+
+  const clearNearbySearch = () => {
+    searchRequest.current += 1;
+    setSelectedRadius('25 km');
+    setUserCoordinates(null);
+    setAreaLabel('');
+    setLocationStatus('off');
+    setNearbyProfiles([]);
+    setSearchCompleted(false);
+    setSearchResultsReady(false);
+    setLocationError('');
+    onClearNearbySearch?.();
+  };
 
   const handleEnableDiscovery = async () => {
+    setLocationError('');
     try {
       setIsLocating(true);
       const permission = await Location.requestForegroundPermissionsAsync();
       if (!permission.granted) {
-        Alert.alert(
-          'Location permission needed',
-          'Allow CHOCOLATE to access your location while using the app to show your nearby search area.',
-        );
+        clearLocationResults();
+        setLocationError(permission.canAskAgain
+          ? 'Location permission is needed to find profiles around you. You can allow access while using CHOCOLATE.'
+          : 'Location access is turned off for CHOCOLATE. Enable it in your device settings, then try again.');
+        return;
+      }
+      if (!await Location.hasServicesEnabledAsync()) {
+        clearLocationResults();
+        setLocationError('Location services are turned off. Turn on your device location and try again.');
         return;
       }
 
@@ -55,15 +136,23 @@ export function NearbyScreen({ onBack, onResults }: NearbyScreenProps) {
         latitude: current.coords.latitude,
         longitude: current.coords.longitude,
       };
+      if (!Number.isFinite(coordinates.latitude) || !Number.isFinite(coordinates.longitude)) {
+        clearLocationResults();
+        setLocationError('Your device did not return a usable location. Please try again.');
+        return;
+      }
       const place = await Location.reverseGeocodeAsync(coordinates).catch(() => []);
-      const areaLabel = place[0] ? [place[0].district, place[0].city, place[0].region].filter(Boolean).join(', ') : undefined;
-      const profiles = await discoverNearbyProfiles({ ...coordinates, areaLabel, radiusKm: Number.parseInt(selectedRadius, 10) });
-      onResults?.(profiles);
+      const firstPlace = Array.isArray(place) ? place[0] : undefined;
+      const label = firstPlace ? [firstPlace.city, firstPlace.region, firstPlace.country].filter((part): part is string => typeof part === 'string' && part.length > 0).join(', ') : '';
+      setAreaLabel(label);
       setUserCoordinates(coordinates);
       setLocationStatus('on');
-      Alert.alert('Nearby Discovery enabled', `Your map is centered on your current location with a ${selectedRadius} search radius.`);
-    } catch {
-      Alert.alert('Unable to get location', 'Please check that location services are enabled on your phone and try again.');
+      await runNearbySearch(coordinates, Number.parseInt(selectedRadius, 10), label || undefined);
+    } catch (error) {
+      clearLocationResults();
+      setLocationError(error instanceof Error && /location|position|provider|timeout/i.test(error.message)
+        ? 'Your device could not determine its location. Check GPS availability and try again.'
+        : 'Unable to access your location right now. Please try again.');
     } finally {
       setIsLocating(false);
     }
@@ -87,7 +176,9 @@ export function NearbyScreen({ onBack, onResults }: NearbyScreenProps) {
       >
         {/* Header */}
         <View style={styles.header}>
-          <View style={styles.headerSpacer} />
+          <Pressable onPress={onBack} style={styles.backButton} accessibilityRole="button" accessibilityLabel="Go back">
+            <Text style={styles.backArrow}>‹</Text>
+          </Pressable>
         </View>
 
         {/* Heading */}
@@ -111,55 +202,68 @@ export function NearbyScreen({ onBack, onResults }: NearbyScreenProps) {
             <Text style={styles.mapSubheading}>{locationStatus === 'on' ? 'CURRENT LOCATION' : 'LOCATION PREVIEW'}</Text>
           </View>
           <View style={styles.mapFrame}>
-            <MapView
-              provider={PROVIDER_GOOGLE}
-              style={styles.map}
-              region={mapRegion}
-              scrollEnabled={false}
-              zoomEnabled={false}
-              rotateEnabled={false}
-              pitchEnabled={false}
-              showsUserLocation={locationStatus === 'on'}
-              showsMyLocationButton={locationStatus === 'on'}
-              toolbarEnabled={false}
-              loadingEnabled
-            >
-              {userCoordinates && (
-                <>
-                  <Marker coordinate={userCoordinates} title="You are here" />
-                  <Circle
-                    center={userCoordinates}
-                    radius={Number.parseInt(selectedRadius, 10) * 1000}
-                    strokeColor="rgba(213,181,140,0.9)"
-                    fillColor="rgba(213,181,140,0.16)"
-                    strokeWidth={2}
-                  />
-                </>
-              )}
-            </MapView>
+            {userCoordinates ? (
+              <>
+                <NearbyLeafletMap
+                  style={styles.map}
+                  latitude={userCoordinates.latitude}
+                  longitude={userCoordinates.longitude}
+                  radiusKm={Number.parseInt(selectedRadius, 10)}
+                  userCoordinates={userCoordinates}
+                  profiles={nearbyProfiles}
+                />
 
-            <View pointerEvents="none" style={styles.radarOverlay}>
-              <View style={styles.radarOuter}>
-                <View style={styles.radarMiddle}>
-                  <View style={styles.radarInner}>
-                    <View style={styles.radarCenter}>
-                      <Text style={styles.radarHeart}>♥</Text>
-                      <Text style={styles.radarCenterText}>YOU</Text>
+                <View pointerEvents="none" style={styles.radarOverlay}>
+                  <View style={styles.radarOuter}>
+                    <View style={styles.radarMiddle}>
+                      <View style={styles.radarInner} />
                     </View>
                   </View>
                 </View>
 
-                <View style={[styles.radarDot, styles.dotOne]} />
-                <View style={[styles.radarDot, styles.dotTwo]} />
-                <View style={[styles.radarDot, styles.dotThree]} />
-                <View style={[styles.radarDot, styles.dotFour]} />
+                <View pointerEvents="box-none" style={styles.mapAttribution}>
+                  <Text
+                    accessibilityRole="link"
+                    onPress={() => { void Linking.openURL('https://www.geoapify.com/').catch(() => undefined); }}
+                    style={styles.mapAttributionText}
+                  >
+                    Powered by Geoapify
+                  </Text>
+                  <Text style={styles.mapAttributionText}>© OpenMapTiles</Text>
+                  <Text style={styles.mapAttributionText}>© OpenStreetMap contributors</Text>
+                </View>
+              </>
+            ) : (
+              <View style={[styles.map, styles.mapPlaceholder]}>
+                <View style={styles.radarOuter}>
+                  <View style={styles.radarMiddle}>
+                    <View style={styles.radarInner}>
+                      <View style={styles.radarCenter}>
+                        <Ionicons name="locate-outline" size={26} color="#F8DCC6" />
+                      </View>
+                    </View>
+                  </View>
+                </View>
+                <Text style={styles.mapPlaceholderText}>
+                  Your map appears after location access is enabled.
+                </Text>
               </View>
-            </View>
+            )}
           </View>
           <Text style={styles.mapFootnote}>
-            {locationStatus === 'on' ? 'Your exact location is visible only to you on this map.' : 'Enable Nearby Discovery to center the map on your phone location.'}
+            {locationStatus === 'on'
+              ? 'Blue marks your current location; red marks returned profiles. This map and radius are private to you.'
+              : 'Enable Nearby Discovery to use your current location. Red markers appear for returned profiles with coordinates.'}
           </Text>
         </View>
+
+        {searchResultsReady && <SearchResultsReadyPanel onGoToDashboard={onBack} />}
+        {searchCompleted && nearbyProfiles.length === 0 && (
+          <View style={styles.noProfilesCard}>
+            <Ionicons name="people-outline" size={21} color="#D5B58C" />
+            <Text style={styles.noProfilesText}>No eligible profiles were found in this search area. Try a wider radius.</Text>
+          </View>
+        )}
 
         {/* Location card */}
         <View style={styles.locationCard}>
@@ -169,15 +273,15 @@ export function NearbyScreen({ onBack, onResults }: NearbyScreenProps) {
 
           <View style={styles.locationInfo}>
             <Text style={styles.locationLabel}>YOUR LOCATION</Text>
-            <Text style={styles.locationTitle}>Current location</Text>
+            <Text style={styles.locationTitle}>{areaLabel || 'Current location'}</Text>
             <Text style={styles.locationDescription}>
-              {locationStatus === 'on' ? 'Your current location is being used for nearby discovery' : 'Location access required to discover nearby profiles'}
+              {locationStatus === 'on' ? 'Used to find eligible profiles at your selected radius' : 'Location access is required to find profiles around you'}
             </Text>
           </View>
 
           <View style={styles.locationStatus}>
-            <View style={styles.statusDot} />
-            <Text style={styles.statusText}>{locationStatus.toUpperCase()}</Text>
+            <View style={[styles.statusDot, locationStatus === 'on' && styles.statusDotActive]} />
+            <Text style={styles.statusText}>{locationStatus === 'on' ? 'ON' : 'OFF'}</Text>
           </View>
         </View>
 
@@ -185,7 +289,7 @@ export function NearbyScreen({ onBack, onResults }: NearbyScreenProps) {
         <View style={styles.radiusSection}>
           <View style={styles.sectionHeadingRow}>
             <Text style={styles.sectionTitle}>Discovery radius</Text>
-            <Text style={styles.selectedRadius}>{selectedRadius}</Text>
+            <Text style={styles.selectedRadius} numberOfLines={1} ellipsizeMode="clip">{selectedRadius}</Text>
           </View>
 
           <Text style={styles.sectionDescription}>
@@ -199,7 +303,11 @@ export function NearbyScreen({ onBack, onResults }: NearbyScreenProps) {
               return (
                 <Pressable
                   key={radius}
-                  onPress={() => { setSelectedRadius(radius); if (userCoordinates) setLocationStatus('off'); }}
+                  disabled={isLocating || isSearching}
+                  onPress={() => {
+                    setSelectedRadius(radius);
+                    if (userCoordinates) void runNearbySearch(userCoordinates, Number.parseInt(radius, 10), areaLabel || undefined);
+                  }}
                   style={[
                     styles.radiusOption,
                     isSelected && styles.radiusOptionSelected,
@@ -219,6 +327,33 @@ export function NearbyScreen({ onBack, onResults }: NearbyScreenProps) {
           </View>
         </View>
 
+        <Pressable
+          accessibilityRole="button"
+          disabled={isLocating || isSearching}
+          onPress={clearNearbySearch}
+          style={({ pressed }) => [styles.clearSearchButton, pressed && styles.clearSearchButtonPressed]}
+        >
+          <Ionicons name="close-circle-outline" size={18} color="#D5B58C" />
+          <Text style={styles.clearSearchText}>Clear Nearby Search</Text>
+        </Pressable>
+
+        {!!locationError && (
+          <View style={styles.locationErrorCard}>
+            <Ionicons name="alert-circle-outline" size={21} color="#F8DCC6" />
+            <View style={styles.locationErrorCopy}>
+              <Text style={styles.locationErrorText}>{locationError}</Text>
+              <Pressable
+                disabled={isLocating || isSearching}
+                onPress={() => userCoordinates
+                  ? void runNearbySearch(userCoordinates, Number.parseInt(selectedRadius, 10), areaLabel || undefined)
+                  : void handleEnableDiscovery()}
+              >
+                <Text style={styles.locationRetry}>TRY AGAIN</Text>
+              </Pressable>
+            </View>
+          </View>
+        )}
+        {isSearching && <NearbyResultsLoading />}
         {/* Privacy note */}
         <View style={styles.privacyCard}>
           <Text style={styles.privacyIcon}>✧</Text>
@@ -235,6 +370,7 @@ export function NearbyScreen({ onBack, onResults }: NearbyScreenProps) {
 
         {/* CTA */}
         <Pressable
+          disabled={isLocating || isSearching}
           onPress={handleEnableDiscovery}
           style={({ pressed }) => [
             styles.primaryButton,
@@ -242,7 +378,7 @@ export function NearbyScreen({ onBack, onResults }: NearbyScreenProps) {
           ]}
         >
           <Text style={styles.primaryButtonText}>
-            {isLocating ? 'Finding your location…' : locationStatus === 'on' ? 'Refresh My Location' : 'Enable Nearby Discovery'}
+            {isLocating ? 'Finding your location…' : isSearching ? 'Searching nearby…' : locationStatus === 'on' ? 'Refresh My Location' : 'Enable Nearby Discovery'}
           </Text>
           <Text style={styles.primaryButtonArrow}>→</Text>
         </Pressable>
@@ -394,50 +530,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  radarHeart: {
-    color: '#F8DCC6',
-    fontSize: 25,
-  },
-  radarCenterText: {
-    color: '#FFF0DF',
-    fontSize: 8,
-    fontWeight: '800',
-    letterSpacing: 2,
-    marginTop: 1,
-  },
-  radarDot: {
-    position: 'absolute',
-    width: 9,
-    height: 9,
-    borderRadius: 5,
-    backgroundColor: '#D5B58C',
-    shadowColor: '#E7A1CF',
-    shadowOpacity: 0.8,
-    shadowRadius: 8,
-    elevation: 5,
-  },
-  dotOne: {
-    top: 38,
-    right: 48,
-  },
-  dotTwo: {
-    bottom: 48,
-    right: 27,
-    width: 7,
-    height: 7,
-  },
-  dotThree: {
-    bottom: 35,
-    left: 53,
-    width: 6,
-    height: 6,
-  },
-  dotFour: {
-    top: 70,
-    left: 25,
-    width: 7,
-    height: 7,
-  },
   radarCaption: {
     color: '#FFF0DF',
     fontSize: 9,
@@ -478,6 +570,29 @@ const styles = StyleSheet.create({
     ...StyleSheet.absoluteFill,
     width: '100%',
     height: '100%',
+  },
+  mapPlaceholder: {
+    backgroundColor: '#21140E',
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: 18,
+  },
+  mapPlaceholderText: { color: '#B99E88', fontSize: 11, textAlign: 'center', marginTop: 12 },
+  mapAttribution: {
+    position: 'absolute',
+    left: 8,
+    bottom: 8,
+    paddingHorizontal: 8,
+    paddingVertical: 5,
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: 'rgba(213,181,140,0.22)',
+    backgroundColor: 'rgba(22,9,5,0.84)',
+  },
+  mapAttributionText: {
+    color: '#F2E2D1',
+    fontSize: 8,
+    lineHeight: 11,
   },
   mapFootnote: {
     color: '#B99E88',
@@ -543,6 +658,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#D5B58C',
     marginRight: 5,
   },
+  statusDotActive: { backgroundColor: '#65C98B' },
   statusText: {
     color: '#D5B58C',
     fontSize: 9,
@@ -558,16 +674,21 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
+    gap: 10,
   },
   sectionTitle: {
     color: '#FFF0DF',
     fontSize: 17,
     fontWeight: '600',
+    flexShrink: 1,
   },
   selectedRadius: {
     color: '#D5B58C',
     fontSize: 12,
     fontWeight: '700',
+    minWidth: 60,
+    flexShrink: 0,
+    textAlign: 'right',
   },
   sectionDescription: {
     color: '#CDB9A7',
@@ -581,12 +702,14 @@ const styles = StyleSheet.create({
     gap: 9,
   },
   radiusOption: {
+    minWidth: 76,
     paddingHorizontal: 17,
     paddingVertical: 11,
     borderRadius: 13,
     borderWidth: 1,
     borderColor: 'rgba(213,181,140,0.24)',
     backgroundColor: '#2B1A12',
+    alignItems: 'center',
   },
   radiusOptionSelected: {
     backgroundColor: 'rgba(248,220,198,0.12)',
@@ -596,11 +719,21 @@ const styles = StyleSheet.create({
     color: '#CDB9A7',
     fontSize: 12,
     fontWeight: '500',
+    flexShrink: 0,
   },
   radiusTextSelected: {
     color: '#FFF0DF',
     fontWeight: '700',
   },
+  clearSearchButton: { minHeight: 42, alignSelf: 'flex-start', flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 12, marginTop: -9, marginBottom: 17, borderRadius: 13, borderWidth: 1, borderColor: 'rgba(213,181,140,0.34)', backgroundColor: 'rgba(43,26,18,0.7)' },
+  clearSearchButtonPressed: { opacity: 0.78 },
+  clearSearchText: { color: '#D5B58C', fontSize: 11, fontWeight: '700' },
+  noProfilesCard: { flexDirection: 'row', alignItems: 'center', gap: 10, padding: 14, marginBottom: 18, borderRadius: 15, borderWidth: 1, borderColor: 'rgba(213,181,140,0.2)', backgroundColor: 'rgba(43,26,18,0.7)' },
+  noProfilesText: { flex: 1, color: '#CDB9A7', fontSize: 11, lineHeight: 17 },
+  locationErrorCard: { flexDirection: 'row', alignItems: 'flex-start', gap: 10, padding: 13, marginBottom: 17, borderRadius: 15, borderWidth: 1, borderColor: 'rgba(248,220,198,0.24)', backgroundColor: 'rgba(75,32,23,0.72)' },
+  locationErrorCopy: { flex: 1, gap: 8 },
+  locationErrorText: { color: '#F0D7C4', fontSize: 11, lineHeight: 16 },
+  locationRetry: { color: '#F8DCC6', fontSize: 10, fontWeight: '700', letterSpacing: 1 },
 
   // Privacy
   privacyCard: {

@@ -33,7 +33,7 @@ export class JwtAuthGuard implements CanActivate {
         where: { id: payload.sub },
         select: { tokenVersion: true, accountStatus: true },
       });
-      if (!user || user.accountStatus === 'PENDING_DELETION' || user.tokenVersion !== tokenVersion) {
+      if (!user || user.accountStatus !== 'ACTIVE' || user.tokenVersion !== tokenVersion) {
         throw new Error('Invalid token version');
       }
       request.user = { id: payload.sub };

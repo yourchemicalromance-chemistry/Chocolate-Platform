@@ -29,13 +29,13 @@ export class GoogleAuthService {
     const bySubject = await this.prisma.user.findUnique({ where: { googleSubject: subject } });
     if (bySubject) {
       if (bySubject.email !== email) throw new ConflictException('This Google identity is linked to a different account.');
-      if (bySubject.accountStatus === 'PENDING_DELETION') throw new UnauthorizedException('This account is unavailable.');
+      if (bySubject.accountStatus !== 'ACTIVE') throw new UnauthorizedException('This account is unavailable.');
       return this.auth.createAuthResponse(bySubject);
     }
     const existing = await this.prisma.user.findUnique({ where: { email } });
     if (existing) {
       if (existing.googleSubject && existing.googleSubject !== subject) throw new ConflictException('This account is linked to a different Google identity.');
-      if (existing.accountStatus === 'PENDING_DELETION') throw new UnauthorizedException('This account is unavailable.');
+      if (existing.accountStatus !== 'ACTIVE') throw new UnauthorizedException('This account is unavailable.');
       let linked;
       try {
         linked = await this.prisma.user.update({ where: { id: existing.id }, data: { googleSubject: subject, emailVerified: true } });

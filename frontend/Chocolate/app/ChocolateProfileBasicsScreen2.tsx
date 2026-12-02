@@ -2,7 +2,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
   Alert,
-  Image,
   ImageBackground,
   Pressable,
   ScrollView,
@@ -12,6 +11,7 @@ import {
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import * as ImagePicker from 'expo-image-picker';
+import { AuthenticatedProfilePhoto } from '../../components/AuthenticatedProfilePhoto';
 import { getVideoAccessHeaders } from '../../auth-api';
 
 
@@ -345,11 +345,7 @@ export function ProfileBasicsScreen2({
                               : 'Set this as main photo'
                           }
                         >
-                          <Image
-                            source={{ uri: photo.uri, headers: photoHeaders, cache: 'reload' }}
-                            style={styles.photoImage}
-                            resizeMode="cover"
-                          />
+                          <AuthenticatedProfilePhoto uri={photo.uri} headers={photoHeaders} style={styles.photoImage} />
                         </Pressable>
 
                         <Pressable

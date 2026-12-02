@@ -2,8 +2,8 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ProfileReactionType } from '../generated/prisma/client.js';
 import { DiscoveryService } from './discovery.service.js';
 
-function kismatHarness(candidateIds: string[], point?: { latitude: number; longitude: number; radiusKm: number; areaLabel: string }, incompatibleIds: string[] = []) {
-  const candidates = candidateIds.map(userId => ({ userId, distanceBand: null }));
+function kismatHarness(candidateIds: string[], point?: { latitude: number; longitude: number; radiusKm: number; areaLabel: string }, incompatibleIds: string[] = [], syntheticIds: string[] = []) {
+  const candidates = candidateIds.map(userId => ({ userId, distanceBand: null, isSynthetic: syntheticIds.includes(userId) }));
   const profiles = candidateIds.map((userId, index) => ({
     userId,
     displayName: `Candidate ${index}`,
@@ -31,6 +31,18 @@ function kismatHarness(candidateIds: string[], point?: { latitude: number; longi
 
 describe('DiscoveryService', () => {
   afterEach(() => { delete process.env.CONTACT_LOCK_HMAC_SECRET; });
+
+  it('resets only current-user PASS reactions for the choc50-v1 synthetic batch', async () => {
+    const deleteMany = vi.fn(async () => ({ count: 7 }));
+    const service = new DiscoveryService({ profileReaction: { deleteMany } } as never, {} as never);
+
+    await expect(service.resetSyntheticImpressions('viewer-id')).resolves.toEqual({ resetCount: 7 });
+    expect(deleteMany).toHaveBeenCalledWith({ where: {
+      actorId: 'viewer-id',
+      action: ProfileReactionType.PASS,
+      target: { is: { isSynthetic: true, syntheticBatchId: 'choc50-v1' } },
+    } });
+  });
 
   it('persists a location search and uses its real radius result query', async () => {
     const execute = vi.fn(async (_query: TemplateStringsArray, ..._values: unknown[]) => 1);
@@ -66,16 +78,53 @@ describe('DiscoveryService', () => {
     expect(sql).toContain('"HumanVerification"');
     expect(sql).toContain('undiscoverableEnabled');
     expect(sql).toContain('ProfileContactHash');
+    expect(sql).toContain('AreaExclusionZone');
+    expect(sql).toContain('zone."radiusKm" * 1000');
+    expect(sql).toContain('neighbourhoodLockEnabled');
+    expect(sql).not.toContain('viewer_privacy');
     expect(sql).toContain('ST_DWithin');
-    expect(sql).toContain('viewer_search."location"');
+    expect(sql).toContain('AND viewer_loc."location" IS NOT NULL');
+    expect(sql).not.toContain('viewer_search');
     expect(sql).toContain('ROUND(ST_X(gl."location"::geometry)');
     expect(sql).toContain('"processingStatus" = \'READY\'');
     expect(JSON.stringify(raw.mock.calls[1])).toContain('LIMIT');
     expect(JSON.stringify(raw.mock.calls[1])).toContain('OFFSET');
     expect(sql).toContain('distanceBand');
-    expect(sql).not.toContain('distanceKm');
     expect(sql).toContain('EXISTS (SELECT 1 FROM "HumanVerification"');
     expect(sql).not.toContain('JOIN "HumanVerification"');
+  });
+
+  it('returns the production distance band and candidate area label without coordinates', async () => {
+    const raw = vi.fn(async (_query: TemplateStringsArray, ..._values: unknown[]): Promise<unknown[]> => [])
+      .mockResolvedValueOnce([{ latitude: 13, longitude: 80, radiusKm: 25, areaLabel: 'Viewer area' }])
+      .mockResolvedValueOnce([{
+        userId: 'candidate-id', distanceBand: 'Within 10 km', isSynthetic: false,
+        location: 'Candidate neighborhood',
+      }]);
+    const prisma = {
+      discoveryModeSelection: { findMany: vi.fn(async () => [{ mode: 'algorithmic' }]) },
+      profile: {
+        findUnique: vi.fn(async () => ({
+          completedAt: new Date(), genderIdentity: 'Woman', interestedIn: [{ value: 'Everyone' }],
+          owner: { accountStatus: 'ACTIVE', dateOfBirth: new Date('1990-01-01') },
+        })),
+        findMany: vi.fn(async () => [{
+          userId: 'candidate-id', displayName: 'Candidate', genderIdentity: 'Man', bio: 'A profile.',
+          interestedIn: [{ value: 'Everyone' }], interests: [], owner: { dateOfBirth: new Date('1990-01-01') },
+          photos: [{ asset: { id: 'photo-id' } }],
+        }]),
+      },
+      user: { findUnique: vi.fn(async () => ({ email: 'viewer@example.test', mobileNumber: null })) },
+      $queryRaw: raw,
+    };
+    const service = new DiscoveryService(prisma as never, { contactDigests: () => [] } as never);
+
+    const result = await service.getFeed('viewer-id', { locationFilter: 'nearby' });
+
+    expect(result).toHaveLength(1);
+    expect(result[0]).toMatchObject({ distanceKm: null, distanceBand: 'Within 10 km', location: 'Candidate neighborhood' });
+    expect(result[0]).not.toHaveProperty('latitude');
+    expect(result[0]).not.toHaveProperty('longitude');
   });
 
   it.each([
@@ -100,12 +149,15 @@ describe('DiscoveryService', () => {
   });
 
   it('returns exactly one random eligible KISMAT profile without applying ranking or pagination', async () => {
-    const { service, raw } = kismatHarness(['candidate-a', 'candidate-b', 'candidate-c']);
+    const { service, raw } = kismatHarness(['candidate-a', 'candidate-b', 'candidate-c'], undefined, [], ['candidate-c']);
     const random = vi.spyOn(Math, 'random').mockReturnValue(0.9);
     try {
       const result = await service.getFeed('viewer-id', { mode: 'kismat', page: 4, pageSize: 1 });
       expect(result).toHaveLength(1);
       expect(result[0].id).toBe('candidate-c');
+      expect(result[0].cardMarker).toBe('Ⓢ');
+      expect(result[0].verified).toBe(false);
+      expect(JSON.stringify(result)).not.toMatch(/syntheticBatchId|syntheticRefId|isSynthetic/);
       const sql = raw.mock.calls[1][0].join(' ');
       expect(sql).toContain('undiscoverableEnabled');
       expect(sql).toContain('"id" <>');
@@ -116,6 +168,29 @@ describe('DiscoveryService', () => {
     } finally {
       random.mockRestore();
     }
+  });
+
+  it('keeps the fixture marker off profile detail and does not claim synthetic verification publicly', async () => {
+    const service = new DiscoveryService({
+      profile: { findUnique: vi.fn(async () => ({
+        userId: 'candidate-id', displayName: 'Asha Mehta', genderIdentity: 'Woman', bio: 'A short profile.', selectedPrompt: 'A thoughtful answer.',
+        interestedIn: [{ value: 'Men' }], languages: [], lifestyles: [], values: [], conversationStyles: [],
+        photos: [{ asset: { id: 'asset-id' }, isMain: true }], owner: { isSynthetic: true },
+      })) },
+      savedProfile: { findUnique: vi.fn(async () => null) },
+      humanVerification: { findFirst: vi.fn(async () => ({ id: 'fixture-id' })) },
+      datingIntentSelection: { findMany: vi.fn(async () => []) },
+    } as never, { canAccessProfile: vi.fn(async () => true) } as never);
+    vi.spyOn(service, 'getFeed').mockResolvedValue([{
+      id: 'candidate-id', name: 'Asha Mehta', age: 28, distanceKm: null, distanceBand: null, location: '', profession: '',
+      interests: '', about: 'A short profile.', image: '/photo', online: false, isSaved: false, cardMarker: 'Ⓢ',
+    }] as never);
+    const detail = await service.getProfile('viewer-id', 'candidate-id');
+    expect(detail).not.toHaveProperty('cardMarker');
+    expect(detail).not.toHaveProperty('isSynthetic');
+    expect(detail).not.toHaveProperty('syntheticBatchId');
+    expect(detail).not.toHaveProperty('syntheticRefId');
+    expect(detail.verified).toBe(false);
   });
 
   it('applies Nearby radius filtering before KISMAT draws', async () => {
@@ -147,27 +222,183 @@ describe('DiscoveryService', () => {
     }
   });
 
-  it('uses an idempotent authenticated action write and returns mutual match state', async () => {
-    const deleteMany = vi.fn(async () => ({ count: 1 }));
-    const upsert = vi.fn(async () => ({}));
+  it('persists incoming Chocolate notification and creates a reciprocal Chocolate match under the pair lock', async () => {
+    const transactionOrder: string[] = [];
+    const createMatch = vi.fn(async () => ({ id: 'match-id' }));
+    const notificationUpsert = vi.fn(async () => ({}));
+    const tx = {
+      $queryRaw: vi.fn(async (_query: TemplateStringsArray, ..._values: unknown[]) => {
+        await Promise.resolve();
+        transactionOrder.push('lock');
+        return [{ locked: 1 }];
+      }),
+      userBlock: { findFirst: vi.fn(async () => { transactionOrder.push('after-lock'); return null; }) },
+      user: { findUnique: vi.fn(async () => ({ isSynthetic: false })) },
+      profileReaction: {
+        findUnique: vi.fn(async ({ where }: any) => where.actorId_targetId_action.actorId === 'target-id' ? { id: 'incoming', createdAt: new Date('2026-01-01') } : null), deleteMany: vi.fn(async () => ({ count: 0 })), upsert: vi.fn(async () => ({ createdAt: new Date('2026-01-01') })),
+      },
+      profileReactionHistory: { create: vi.fn(async () => ({})) },
+      notification: { upsert: notificationUpsert },
+      match: { findFirst: vi.fn(async () => null), create: createMatch },
+    };
     const prisma = {
-      $transaction: vi.fn(async (callback: (tx: unknown) => Promise<void>) => callback({ profileReaction: { deleteMany, upsert } })),
-      profileReaction: { findMany: vi.fn(async () => [{ id: 'mutual' }]) },
+      $transaction: vi.fn(async (callback: (tx: unknown) => Promise<unknown>) => callback(tx)),
+      user: { findUnique: vi.fn(async () => ({ isSynthetic: false })) },
     };
     const visibility = { canAccessProfile: vi.fn(async () => true) };
     const service = new DiscoveryService(prisma as never, visibility as never);
-    await expect(service.action('viewer-id', 'target-id', { action: ProfileReactionType.LIKE })).resolves.toEqual({ action: ProfileReactionType.LIKE, mutualMatch: true });
+    await expect(service.action('viewer-id', 'target-id', { action: ProfileReactionType.CHOCOLATE })).resolves.toEqual({ action: ProfileReactionType.CHOCOLATE, mutualMatch: true });
     expect(visibility.canAccessProfile).toHaveBeenCalledWith('viewer-id', 'target-id');
-    expect(upsert).toHaveBeenCalledOnce();
-    expect(prisma.profileReaction.findMany).toHaveBeenCalledOnce();
+    expect(tx.$queryRaw).toHaveBeenCalledOnce();
+    expect(tx.$queryRaw.mock.calls[0][0].join(' ')).toContain('WITH pair_lock AS MATERIALIZED');
+    expect(tx.$queryRaw.mock.calls[0][0].join(' ')).toContain('SELECT 1::int AS locked FROM pair_lock');
+    expect(tx.$queryRaw.mock.calls[0][0].join(' ')).toContain('pg_advisory_xact_lock(hashtextextended(');
+    expect(tx.$queryRaw.mock.calls[0][1]).toBe('target-id:viewer-id');
+    expect(transactionOrder).toEqual(['lock', 'after-lock']);
+    expect(tx.profileReaction.upsert).toHaveBeenCalledOnce();
+    expect(tx.profileReactionHistory.create).toHaveBeenCalledOnce();
+    expect(createMatch).toHaveBeenCalledWith(expect.objectContaining({ data: expect.objectContaining({ firstUserId: 'target-id', secondUserId: 'viewer-id', generation: 1 }) }));
+    expect(notificationUpsert).toHaveBeenCalledTimes(3);
+  });
+
+  it('acquires the pair lock before unmatching and returns a Prisma-supported scalar', async () => {
+    const transactionOrder: string[] = [];
+    const lockQuery = vi.fn(async (_query: TemplateStringsArray, ..._values: unknown[]) => {
+      await Promise.resolve();
+      transactionOrder.push('lock');
+      return [{ locked: 1 }];
+    });
+    const updateMatch = vi.fn(async () => { transactionOrder.push('unmatch'); return { count: 1 }; });
+    const tx = {
+      $queryRaw: lockQuery,
+      match: {
+        findFirst: vi.fn(async () => ({ id: 'match-id', firstUserId: 'target-id', secondUserId: 'viewer-id', status: 'ACTIVE' })),
+        updateMany: updateMatch,
+      },
+      profileReaction: { findMany: vi.fn(async () => []), deleteMany: vi.fn(async () => ({ count: 0 })) },
+      notification: { updateMany: vi.fn(async () => ({ count: 0 })) },
+    };
+    const prisma = { $transaction: vi.fn(async (callback: (tx: unknown) => Promise<unknown>) => callback(tx)) };
+    const service = new DiscoveryService(prisma as never, {} as never);
+
+    await expect(service.unmatch('viewer-id', 'match-id')).resolves.toEqual({ unmatched: true });
+    const sql = lockQuery.mock.calls[0][0].join(' ');
+    expect(lockQuery).toHaveBeenCalledOnce();
+    expect(sql).toContain('WITH pair_lock AS MATERIALIZED');
+    expect(sql).toContain('SELECT 1::int AS locked FROM pair_lock');
+    expect(sql).toContain('pg_advisory_xact_lock(hashtextextended(');
+    expect(lockQuery.mock.calls[0][1]).toBe('target-id:viewer-id');
+    expect(transactionOrder).toEqual(['lock', 'unmatch']);
+  });
+
+  it('acquires the pair lock before blocking and returns a Prisma-supported scalar', async () => {
+    const transactionOrder: string[] = [];
+    const lockQuery = vi.fn(async (_query: TemplateStringsArray, ..._values: unknown[]) => {
+      await Promise.resolve();
+      transactionOrder.push('lock');
+      return [{ locked: 1 }];
+    });
+    const upsertBlock = vi.fn(async () => { transactionOrder.push('block'); return {}; });
+    const tx = {
+      $queryRaw: lockQuery,
+      userBlock: { upsert: upsertBlock },
+      match: { findMany: vi.fn(async () => []) },
+      profileReaction: { findMany: vi.fn(async () => []), deleteMany: vi.fn(async () => ({ count: 0 })) },
+    };
+    const prisma = {
+      user: { findUnique: vi.fn(async () => ({ id: 'target-id', accountStatus: 'ACTIVE' })) },
+      $transaction: vi.fn(async (callback: (tx: unknown) => Promise<unknown>) => callback(tx)),
+    };
+    const service = new DiscoveryService(prisma as never, {} as never);
+
+    await expect(service.blockUser('viewer-id', 'target-id')).resolves.toEqual({ blocked: true });
+    const sql = lockQuery.mock.calls[0][0].join(' ');
+    expect(lockQuery).toHaveBeenCalledOnce();
+    expect(sql).toContain('WITH pair_lock AS MATERIALIZED');
+    expect(sql).toContain('SELECT 1::int AS locked FROM pair_lock');
+    expect(sql).toContain('pg_advisory_xact_lock(hashtextextended(');
+    expect(lockQuery.mock.calls[0][1]).toBe('target-id:viewer-id');
+    expect(transactionOrder).toEqual(['lock', 'block']);
+  });
+
+  it('fails closed for moderator routes unless the actor is explicitly configured', async () => {
+    const previous = process.env.CHOCOLATE_MODERATOR_USER_IDS;
+    delete process.env.CHOCOLATE_MODERATOR_USER_IDS;
+    try {
+      const service = new DiscoveryService({} as never, {} as never);
+      await expect(service.reviewReports('ordinary-user')).rejects.toMatchObject({ status: 404 });
+    } finally {
+      if (previous === undefined) delete process.env.CHOCOLATE_MODERATOR_USER_IDS;
+      else process.env.CHOCOLATE_MODERATOR_USER_IDS = previous;
+    }
+  });
+
+  it('records moderator account suspensions and revokes existing tokens', async () => {
+    const previous = process.env.CHOCOLATE_MODERATOR_USER_IDS;
+    process.env.CHOCOLATE_MODERATOR_USER_IDS = 'moderator-user';
+    try {
+      const update = vi.fn(async () => ({ accountStatus: 'SUSPENDED' }));
+      const createAction = vi.fn(async () => ({}));
+      const tx = { user: { findUnique: vi.fn(async () => ({ id: 'target-user', accountStatus: 'ACTIVE' })), update }, moderationAction: { create: createAction } };
+      const prisma = { $transaction: vi.fn(async (work: any) => work(tx)) };
+      const service = new DiscoveryService(prisma as never, {} as never);
+      await expect(service.updateAccountStatus('moderator-user', 'target-user', { status: 'SUSPENDED', reason: 'Safety report reviewed.' })).resolves.toEqual({ status: 'SUSPENDED', changed: true });
+      expect(update).toHaveBeenCalledWith({ where: { id: 'target-user' }, data: { accountStatus: 'SUSPENDED', tokenVersion: { increment: 1 } } });
+      expect(createAction).toHaveBeenCalledWith(expect.objectContaining({ data: expect.objectContaining({ actorId: 'moderator-user', targetId: 'target-user', action: 'SUSPEND' }) }));
+    } finally {
+      if (previous === undefined) delete process.env.CHOCOLATE_MODERATOR_USER_IDS;
+      else process.env.CHOCOLATE_MODERATOR_USER_IDS = previous;
+    }
+  });
+
+  it('keeps Like private and saves a profile without reactions, notifications, or matches', async () => {
+    const matchCreate = vi.fn(async () => ({ id: 'must-not-exist' }));
+    const notificationUpsert = vi.fn(async () => ({}));
+    const tx = {
+      $queryRaw: vi.fn(async () => [{ locked: 1 }]), userBlock: { findFirst: vi.fn(async () => null) },
+      user: { findUnique: vi.fn(async ({ where }: any) => ({ isSynthetic: where.id === 'synthetic-id' })) },
+      profileReaction: { findUnique: vi.fn(async () => null), deleteMany: vi.fn(async () => ({ count: 0 })), upsert: vi.fn(async () => ({ createdAt: new Date() })), findFirst: vi.fn(async () => ({ id: 'incoming-like' })) },
+      savedProfile: { upsert: vi.fn(async () => ({})) },
+      profileReactionHistory: { create: vi.fn(async () => ({})) }, notification: { upsert: notificationUpsert },
+      match: { findFirst: vi.fn(async () => null), create: matchCreate },
+    };
+    const prisma = { user: { findUnique: vi.fn(async () => ({ isSynthetic: false })) }, $transaction: vi.fn(async (work: any) => work(tx)) };
+    const service = new DiscoveryService(prisma as never, { canAccessProfile: vi.fn(async () => true) } as never);
+    await expect(service.action('real-user-id', 'synthetic-id', { action: ProfileReactionType.LIKE })).resolves.toEqual({ action: ProfileReactionType.LIKE, mutualMatch: false });
+    expect(tx.savedProfile.upsert).toHaveBeenCalledWith({ where: { ownerId_targetId: { ownerId: 'real-user-id', targetId: 'synthetic-id' } }, create: { ownerId: 'real-user-id', targetId: 'synthetic-id' }, update: {} });
+    expect(tx.profileReaction.upsert).not.toHaveBeenCalled();
+    expect(tx.profileReactionHistory.create).not.toHaveBeenCalled();
+    expect(matchCreate).not.toHaveBeenCalled();
+    expect(notificationUpsert).not.toHaveBeenCalled();
   });
 
   it('bounds and scopes saved-profile pagination to the authenticated owner', async () => {
-    const findMany = vi.fn(async () => []);
-    const service = new DiscoveryService({ savedProfile: { findMany } } as never, { canAccessProfile: vi.fn() } as never);
-    await service.getSaved('viewer-id', { page: 2, pageSize: 500 });
-    expect(findMany).toHaveBeenCalledWith(expect.objectContaining({
-      where: { ownerId: 'viewer-id' }, skip: 60, take: 30,
+    const pages = new Map([0, 30, 60].map(offset => [offset,
+      Array.from({ length: 30 }, (_, index) => ({ targetId: `saved-${offset + index}` })),
+    ]));
+    const findMany = vi.fn(async ({ skip }: { skip: number }) => pages.get(skip) ?? []);
+    const service = new DiscoveryService({ savedProfile: { findMany } } as never, { canAccessProfile: vi.fn(async () => true) } as never);
+    vi.spyOn(service as any, 'getFeedForProfiles').mockImplementation(async (...args: unknown[]) => args[1] as string[]);
+    const result = await service.getSaved('viewer-id', { page: 2, pageSize: 500 });
+    expect(findMany).toHaveBeenCalledTimes(3);
+    expect(findMany.mock.calls.map(([args]) => args)).toEqual([0, 30, 60].map(skip => expect.objectContaining({
+      where: { ownerId: 'viewer-id' }, skip, take: 30,
+    })));
+    expect(result).toEqual(Array.from({ length: 30 }, (_, index) => `saved-${60 + index}`));
+  });
+
+  it('fills Saved Profiles pages from later rows when earlier saved profiles are no longer visible', async () => {
+    const hiddenRows = Array.from({ length: 30 }, (_, index) => ({ targetId: `hidden-${index}` }));
+    const visibleRows = Array.from({ length: 30 }, (_, index) => ({ targetId: `visible-${index}` }));
+    const findMany = vi.fn(async ({ skip }: { skip: number }) => skip === 0 ? hiddenRows : skip === 30 ? visibleRows : []);
+    const canAccessProfile = vi.fn(async (_viewerId: string, targetId: string) => targetId.startsWith('visible-'));
+    const service = new DiscoveryService({ savedProfile: { findMany } } as never, { canAccessProfile } as never);
+    vi.spyOn(service as any, 'getFeedForProfiles').mockImplementation(async (...args: unknown[]) => args[1] as string[]);
+
+    await expect(service.getSaved('viewer-id')).resolves.toEqual(visibleRows.map(row => row.targetId));
+    expect(findMany).toHaveBeenCalledTimes(2);
+    expect(findMany).toHaveBeenNthCalledWith(2, expect.objectContaining({
+      where: { ownerId: 'viewer-id' }, skip: 30, take: 30,
     }));
   });
 
@@ -201,6 +432,7 @@ describe('DiscoveryService', () => {
         lifestyles: [{ value: 'Outdoors' }], values: [{ value: 'Kindness' }],
         conversationStyles: [{ value: 'Thoughtful' }],
         photos: [{ isMain: true, asset: { id: 'photo-asset' } }, { isMain: false, asset: { id: 'photo-asset-2' } }],
+        owner: { isSynthetic: false },
       })) },
       savedProfile: { findUnique: vi.fn(async () => ({ ownerId: 'viewer-id' })) },
       humanVerification: { findFirst: vi.fn(async () => ({ id: 'verified-record' })) },
@@ -237,6 +469,8 @@ describe('DiscoveryService', () => {
     const tx = { profilePrivacySetting: { upsert }, profileContactHash: { deleteMany, createMany } };
     const prisma = {
       profilePrivacySetting: { findUnique: vi.fn(async () => null) },
+      areaExclusionZone: { findMany: vi.fn(async () => []) },
+      $queryRaw: vi.fn(async () => []),
       $transaction: vi.fn(async (callback: (tx: unknown) => Promise<unknown>) => callback(tx)),
     };
     const service = new DiscoveryService(prisma as never, { contactDigests: (values: string[]) => values.map(() => 'a'.repeat(64)) } as never);
@@ -246,5 +480,44 @@ describe('DiscoveryService', () => {
     expect(createMany.mock.calls[0][0].data).toEqual([{ userId: 'viewer-id', digest: 'a'.repeat(64) }]);
     await service.updatePrivacySettings('viewer-id', { contactLockEnabled: false });
     expect(deleteMany).toHaveBeenCalledWith({ where: { userId: 'viewer-id' } });
+  });
+
+  it('persists multiple zones with independent radii and enforces the 25 km ceiling', async () => {
+    const currentZone = { id: '00000000-0000-4000-8000-000000000001', areaLabel: 'Old locality', radiusKm: 5 };
+    const executeRaw = vi.fn(async () => 1);
+    const transactionRaw = vi.fn(async () => [{ zoneCount: 2, incompleteCount: 0 }]);
+    const zoneFindMany = vi.fn(async () => [currentZone]);
+    const zoneDeleteMany = vi.fn(async () => ({ count: 0 }));
+    const prisma = {
+      profilePrivacySetting: { findUnique: vi.fn(async () => null) },
+      areaExclusionZone: { findMany: zoneFindMany },
+      $queryRaw: vi.fn(async () => [
+        { id: currentZone.id, areaLabel: 'Cambridge', latitude: 42.36, longitude: -71.1, radiusKm: 25 },
+        { id: '00000000-0000-4000-8000-000000000002', areaLabel: 'Somerville', latitude: 42.39, longitude: -71.09, radiusKm: 12 },
+      ]),
+      $transaction: vi.fn(async (callback: (tx: unknown) => Promise<unknown>) => callback({
+        profilePrivacySetting: { upsert: vi.fn(async () => ({})) },
+        areaExclusionZone: { deleteMany: zoneDeleteMany },
+        profileContactHash: { deleteMany: vi.fn(async () => ({ count: 0 })) },
+        $executeRaw: executeRaw,
+        $queryRaw: transactionRaw,
+      })),
+    };
+    const service = new DiscoveryService(prisma as never, { contactDigests: () => [] } as never);
+    const result = await service.updatePrivacySettings('viewer-id', {
+      areaExclusionEnabled: true,
+      areaExclusionZones: [
+        { id: currentZone.id, areaLabel: 'Cambridge', latitude: 42.36, longitude: -71.1, radiusKm: 25 },
+        { areaLabel: 'Somerville', latitude: 42.39, longitude: -71.09, radiusKm: 12 },
+      ],
+    });
+    expect(zoneDeleteMany).toHaveBeenCalledWith({ where: { userId: 'viewer-id', id: { notIn: [currentZone.id] } } });
+    expect(executeRaw).toHaveBeenCalledTimes(2);
+    expect(transactionRaw).toHaveBeenCalledTimes(1);
+    expect(result.areaExclusionZones).toHaveLength(2);
+    await expect(service.updatePrivacySettings('viewer-id', {
+      areaExclusionEnabled: true,
+      areaExclusionZones: [{ areaLabel: 'Too large', latitude: 1, longitude: 1, radiusKm: 26 }],
+    })).rejects.toMatchObject({ status: 400 });
   });
 });

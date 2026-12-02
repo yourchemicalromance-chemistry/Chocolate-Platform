@@ -3,7 +3,7 @@ import type { AuthenticatedRequest } from '../media/authenticated-user.js';
 import { JwtAuthGuard } from '../media/jwt-auth.guard.js';
 import { DiscoveryRateLimitGuard } from './discovery-rate-limit.guard.js';
 import { DiscoveryService } from './discovery.service.js';
-import { DiscoveryFeedQueryDto, DiscoveryPaginationDto, LocationSearchDto, NearbyDiscoveryDto, ProfileActionDto, UpdatePrivacySettingsDto } from './discovery.dto.js';
+import { DirectUserSearchDto, DiscoveryFeedQueryDto, DiscoveryPaginationDto, LocationSearchDto, ModerationAccountStatusDto, NearbyDiscoveryDto, ProfileActionDto, ReviewReportDto, UpdatePrivacySettingsDto, UserReportDto } from './discovery.dto.js';
 
 @Controller('discovery')
 @UseGuards(JwtAuthGuard, DiscoveryRateLimitGuard)
@@ -11,8 +11,22 @@ import { DiscoveryFeedQueryDto, DiscoveryPaginationDto, LocationSearchDto, Nearb
 export class DiscoveryController {
   constructor(private readonly service: DiscoveryService) {}
   @Get('feed') feed(@Req() req: AuthenticatedRequest, @Query() query: DiscoveryFeedQueryDto) { return this.service.getFeed(req.user.id, query); }
+  @Post('direct-search') directSearch(@Req() req: AuthenticatedRequest, @Body() input: DirectUserSearchDto) { return this.service.directSearch(req.user.id, input.query); }
   @Get('stats') stats(@Req() req: AuthenticatedRequest) { return this.service.getStats(req.user.id); }
   @Get('matches') matches(@Req() req: AuthenticatedRequest, @Query() query: DiscoveryPaginationDto) { return this.service.getMatches(req.user.id, query); }
+  @Get('matches/:matchId') match(@Req() req: AuthenticatedRequest, @Param('matchId', new ParseUUIDPipe()) matchId: string) { return this.service.getMatch(req.user.id, matchId); }
+  @Delete('matches/:matchId') unmatch(@Req() req: AuthenticatedRequest, @Param('matchId', new ParseUUIDPipe()) matchId: string) { return this.service.unmatch(req.user.id, matchId); }
+  @Get('chocolates/incoming') incomingChocolates(@Req() req: AuthenticatedRequest, @Query() query: DiscoveryPaginationDto) { return this.service.getIncomingChocolates(req.user.id, query); }
+  @Get('likes/incoming') incomingLikes(@Req() req: AuthenticatedRequest, @Query() query: DiscoveryPaginationDto) { return this.service.getIncomingChocolates(req.user.id, query); }
+  @Get('notifications') notifications(@Req() req: AuthenticatedRequest, @Query() query: DiscoveryPaginationDto) { return this.service.getNotifications(req.user.id, query); }
+  @Post('notifications/:notificationId/read') markNotificationRead(@Req() req: AuthenticatedRequest, @Param('notificationId', new ParseUUIDPipe()) notificationId: string) { return this.service.markNotificationRead(req.user.id, notificationId); }
+  @Get('blocks') blockedUsers(@Req() req: AuthenticatedRequest) { return this.service.getBlockedUsers(req.user.id); }
+  @Post('profiles/:targetId/block') block(@Req() req: AuthenticatedRequest, @Param('targetId', new ParseUUIDPipe()) id: string) { return this.service.blockUser(req.user.id, id); }
+  @Delete('profiles/:targetId/block') unblock(@Req() req: AuthenticatedRequest, @Param('targetId', new ParseUUIDPipe()) id: string) { return this.service.unblockUser(req.user.id, id); }
+  @Post('profiles/:targetId/report') report(@Req() req: AuthenticatedRequest, @Param('targetId', new ParseUUIDPipe()) id: string, @Body() input: UserReportDto) { return this.service.reportUser(req.user.id, id, input); }
+  @Get('moderation/reports') reports(@Req() req: AuthenticatedRequest, @Query() query: DiscoveryPaginationDto) { return this.service.reviewReports(req.user.id, query); }
+  @Put('moderation/reports/:reportId') reviewReport(@Req() req: AuthenticatedRequest, @Param('reportId', new ParseUUIDPipe()) reportId: string, @Body() input: ReviewReportDto) { return this.service.reviewReport(req.user.id, reportId, input); }
+  @Put('moderation/users/:targetId/status') updateAccountStatus(@Req() req: AuthenticatedRequest, @Param('targetId', new ParseUUIDPipe()) id: string, @Body() input: ModerationAccountStatusDto) { return this.service.updateAccountStatus(req.user.id, id, input); }
   @Get('saved') saved(@Req() req: AuthenticatedRequest, @Query() query: DiscoveryPaginationDto) { return this.service.getSaved(req.user.id, query); }
   @Get('privacy') privacy(@Req() req: AuthenticatedRequest) { return this.service.getPrivacySettings(req.user.id); }
   @Put('privacy') updatePrivacy(@Req() req: AuthenticatedRequest, @Body() input: UpdatePrivacySettingsDto) { return this.service.updatePrivacySettings(req.user.id, input); }
@@ -22,6 +36,7 @@ export class DiscoveryController {
   @Post('location-search') locationSearch(@Req() req: AuthenticatedRequest, @Body() input: LocationSearchDto) { return this.service.locationSearch(req.user.id, input); }
   @Get('profiles/:targetId') profile(@Req() req: AuthenticatedRequest, @Param('targetId', new ParseUUIDPipe()) id: string) { return this.service.getProfile(req.user.id, id); }
   @Post('profiles/:targetId/actions') action(@Req() req: AuthenticatedRequest, @Param('targetId', new ParseUUIDPipe()) id: string, @Body() input: ProfileActionDto) { return this.service.action(req.user.id, id, input); }
+  @Post('reset-synthetic-impressions') resetSyntheticImpressions(@Req() req: AuthenticatedRequest) { return this.service.resetSyntheticImpressions(req.user.id); }
   @Post('profiles/:targetId/saved') save(@Req() req: AuthenticatedRequest, @Param('targetId', new ParseUUIDPipe()) id: string) { return this.service.saveProfile(req.user.id, id); }
   @Delete('profiles/:targetId/saved') unsave(@Req() req: AuthenticatedRequest, @Param('targetId', new ParseUUIDPipe()) id: string) { return this.service.unsaveProfile(req.user.id, id); }
 }

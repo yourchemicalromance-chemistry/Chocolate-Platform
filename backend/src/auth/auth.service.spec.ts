@@ -27,6 +27,7 @@ function fakeUser(overrides: Record<string, unknown> = {}) {
     email: 'ada.lovelace@example.com',
     mobileNumber: '+919876543210',
     dateOfBirth: new Date('1990-12-10T00:00:00.000Z'),
+    accountStatus: 'ACTIVE',
     passwordHash: 'hash',
     is18PlusDeclared: true,
     ageDeclarationAt: new Date('2026-11-16T00:00:00.000Z'),

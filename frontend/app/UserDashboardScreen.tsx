@@ -21,6 +21,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { colors, radii, spacing } from '../theme';
 import { Text } from '../components/Text';
 import { GradientText } from '../components/GradientText';
+import { ChocolatePieceIcon } from '../Chocolate/components/ChocolatePieceIcon';
 import type { DashboardFilterType } from './DashboardFilterScreen';
 
 type DashboardProps = {
@@ -490,7 +491,7 @@ export function UserDashboardScreen({
                     {visibleProfiles.length === 0 ? (
                         <View style={styles.emptyCard}>
                             <Ionicons name="sparkles-outline" size={30} color={colors.moonlight.lavender} />
-                            <Text variant="heading3">You've explored everyone!</Text>
+                            <Text variant="heading3">You&apos;ve explored everyone!</Text>
                             <Text variant="bodySmall" color={colors.moonlight.silver}>
                                 Reset the demo cards to explore them again.
                             </Text>
@@ -512,10 +513,7 @@ export function UserDashboardScreen({
                                     onPress={() => openFeature(`Profile: ${profile.name}`)}
                                     onPass={() => passProfile(profile.id)}
                                     onLike={() => toggleLike(profile.id)}
-                                    onSuperLike={() => Alert.alert(
-                                        'Super Like',
-                                        'Super Likes are a planned feature. This demo does not send anything.',
-                                    )}
+                                    onChocolate={() => Alert.alert('Chocolate', 'This demo does not send Chocolate.')}
                                 />
                             ))}
                         </ScrollView>
@@ -542,7 +540,7 @@ export function UserDashboardScreen({
                                 onPress={() => openFeature(`Profile: ${profile.name}`)}
                                 onPass={() => passProfile(profile.id)}
                                 onLike={() => toggleLike(profile.id)}
-                                onSuperLike={() => Alert.alert('Super Like', 'This demo does not send Super Likes.')}
+                                onChocolate={() => Alert.alert('Chocolate', 'This demo does not send Chocolate.')}
                             />
                         ))}
                     </ScrollView>
@@ -577,7 +575,7 @@ export function UserDashboardScreen({
                         <Text style={styles.membershipPlanDescription}>Discover people and express interest.</Text>
                         <View style={styles.membershipFeatureList}>
                             <MembershipFeature text="Browse profiles and basic discovery" />
-                            <MembershipFeature text="Limited likes and mutual matches" />
+                            <MembershipFeature text="Unlimited private Likes and mutual Chocolate matches" />
                             <MembershipFeature text="No sending, reading or replying to messages" unavailable />
                         </View>
                     </View>
@@ -587,11 +585,11 @@ export function UserDashboardScreen({
                             <Text style={styles.membershipPlanName}>STANDARD</Text>
                             <Text style={[styles.membershipPlanTag, styles.standardPlanTag]}>Connect</Text>
                         </View>
-                        <Text style={styles.membershipPlanDescription}>Turn mutual interest into conversations.</Text>
+                        <Text style={styles.membershipPlanDescription}>Broader discovery and filtering.</Text>
                         <View style={styles.membershipFeatureList}>
                             <MembershipFeature text="Everything in Free" />
-                            <MembershipFeature text="Send, receive and read messages" />
-                            <MembershipFeature text="More likes, standard search filters and saved profiles" />
+                            <MembershipFeature text="Standard search filters and discovery tools" />
+                            <MembershipFeature text="Messaging and voice or video calls require Premium" unavailable />
                         </View>
                     </View>
 
@@ -602,8 +600,9 @@ export function UserDashboardScreen({
                         </View>
                         <Text style={styles.membershipPlanDescription}>More discovery power, visibility and discretion.</Text>
                         <View style={styles.membershipFeatureList}>
-                            <MembershipFeature text="Everything in Standard" premium />
-                            <MembershipFeature text="See who liked you" premium />
+                            <MembershipFeature text="Everything in Free and Standard" premium />
+                            <MembershipFeature text="Message mutual Chocolate matches" premium />
+                            <MembershipFeature text="Voice and video calls with mutual Chocolate matches" premium />
                             <MembershipFeature text="Advanced search filters, profile boost and priority visibility" premium />
                             <MembershipFeature text="Advanced Privacy & Discoverability, including the contact Exception List" premium />
                         </View>
@@ -905,14 +904,14 @@ function CompactProfileCard({
     onPress,
     onPass,
     onLike,
-    onSuperLike,
+    onChocolate,
 }: {
     profile: Profile;
     liked: boolean;
     onPress: () => void;
     onPass: () => void;
     onLike: () => void;
-    onSuperLike: () => void;
+    onChocolate: () => void;
 }) {
     const cardTiltById: Record<string, string> = {
         '1': '-1.4deg',
@@ -961,8 +960,8 @@ function CompactProfileCard({
                 <Pressable accessibilityLabel={`Pass on ${profile.name}`} onPress={onPass} style={styles.compactActionButton}>
                     <Ionicons name="close" size={17} color={colors.moonlight.silver} />
                 </Pressable>
-                <Pressable accessibilityLabel={`Super like ${profile.name}`} onPress={onSuperLike} style={[styles.compactActionButton, styles.compactStarButton]}>
-                    <Ionicons name="star" size={15} color={colors.moonlight.lavender} />
+                <Pressable accessibilityLabel={`Send Chocolate to ${profile.name}`} onPress={onChocolate} style={[styles.compactActionButton, styles.compactChocolateButton]}>
+                    <ChocolatePieceIcon size={19} />
                 </Pressable>
                 <Pressable accessibilityLabel={`Like ${profile.name}`} onPress={onLike} style={[styles.compactActionButton, styles.compactHeartButton, liked && styles.compactHeartButtonActive]}>
                     <Ionicons name={liked ? 'heart' : 'heart-outline'} size={16} color={liked ? colors.ivory : colors.moonlight.pink} />
@@ -1494,8 +1493,8 @@ const styles = StyleSheet.create({
         borderWidth: 1,
         borderColor: 'rgba(199,203,217,0.2)',
     },
-    superLikeCircle: {
-        borderColor: 'rgba(168,85,247,0.72)',
+    chocolateCircle: {
+        borderColor: 'rgba(229,182,117,0.82)',
     },
     likeCircle: {
         borderColor: 'rgba(232,74,191,0.65)',
@@ -1635,8 +1634,8 @@ const styles = StyleSheet.create({
         borderWidth: 1,
         borderColor: 'rgba(199,203,217,0.18)',
     },
-    compactStarButton: {
-        borderColor: 'rgba(168,85,247,0.72)',
+    compactChocolateButton: {
+        borderColor: 'rgba(229,182,117,0.82)',
     },
     compactHeartButton: {
         borderColor: 'rgba(232,74,191,0.65)',

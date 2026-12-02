@@ -33,24 +33,58 @@ describe('DiscoveryPrivacyService', () => {
     expect(first.every(value => /^[a-f0-9]{64}$/.test(value))).toBe(true);
     expect(first).toEqual(service.contactDigests(['ada@example.test', '+919876543210']));
   });
+  it.each([false, true])('reads Undiscoverable Mode for self-search when enabled=%s', async enabled => {
+    const findUnique = vi.fn().mockResolvedValue({ undiscoverableEnabled: enabled });
+    const service = new DiscoveryPrivacyService({ profilePrivacySetting: { findUnique } } as never);
+
+    await expect(service.isUndiscoverable('viewer-id')).resolves.toBe(enabled);
+    expect(findUnique).toHaveBeenCalledExactlyOnceWith({
+      where: { userId: 'viewer-id' },
+      select: { undiscoverableEnabled: true },
+    });
+  });
+  it('keeps general self-profile visibility unchanged', async () => {
+    const userBlockFind = vi.fn();
+    const profileFind = vi.fn();
+    const service = new DiscoveryPrivacyService({
+      userBlock: { findFirst: userBlockFind },
+      profile: { findUnique: profileFind },
+    } as never);
+
+    await expect(service.canAccessProfile('viewer-id', 'viewer-id')).resolves.toBe(true);
+    expect(userBlockFind).not.toHaveBeenCalled();
+    expect(profileFind).not.toHaveBeenCalled();
+  });
   it('uses server-side visibility filters before authorizing profile media', async () => {
     process.env.CONTACT_LOCK_HMAC_SECRET = 'r4ndom-long-contact-secret-material-9X!q';
     const raw = vi.fn(async (_query: TemplateStringsArray, ..._values: unknown[]) => [{ allowed: false }]);
     const adult = new Date(); adult.setFullYear(adult.getFullYear() - 30);
     const profile = { completedAt: new Date(), displayName: 'Profile', genderIdentity: 'Woman', interestedIn: [{ value: 'Everyone' }], owner: { accountStatus: 'ACTIVE', dateOfBirth: adult, email: 'viewer@example.test', mobileNumber: null, humanVerifications: [{ id: 'verified' }] }, photos: [{ id: 'photo' }] };
-    const service = new DiscoveryPrivacyService({ profile: { findUnique: vi.fn().mockResolvedValue(profile) }, $queryRaw: raw } as never);
+    const service = new DiscoveryPrivacyService({ userBlock: { findFirst: vi.fn().mockResolvedValue(null) }, profile: { findUnique: vi.fn().mockResolvedValue(profile) }, $queryRaw: raw } as never);
     await expect(service.canAccessProfile('viewer-id', 'owner-id')).resolves.toBe(false);
     const sql = raw.mock.calls[0][0].join(' ');
     expect(sql).toContain('undiscoverableEnabled');
     expect(sql).toContain('areaExclusionEnabled');
+    expect(sql).toContain('AreaExclusionZone');
+    expect(sql).toContain('zone."radiusKm" * 1000');
     expect(sql).toContain('neighbourhoodLockEnabled');
+    expect(sql).toContain('AND viewer_loc."location" IS NOT NULL');
+    expect(sql).not.toContain('search_loc');
     expect(sql).toContain('ProfileContactHash');
     expect(sql).toContain('ST_DWithin');
-    expect(sql).toContain('viewer_loc."location" IS NULL AND search_loc."location" IS NULL');
+    expect(sql).not.toContain('viewer_privacy');
     expect(sql).toContain('ROUND(ST_X(gl."location"::geometry)');
-    expect(sql).toContain('ROUND(ST_X(sp."location"::geometry)');
     expect(sql).toContain("'AGE_INTERVIEW_VIDEO'");
     expect(sql).toContain("'PROFILE_PHOTO'");
+  });
+  it('hides a profile immediately when either user has blocked the other', async () => {
+    const profileFind = vi.fn();
+    const service = new DiscoveryPrivacyService({
+      userBlock: { findFirst: vi.fn().mockResolvedValue({ blockerId: 'target-id' }) },
+      profile: { findUnique: profileFind },
+    } as never);
+    await expect(service.canAccessProfile('viewer-id', 'target-id')).resolves.toBe(false);
+    expect(profileFind).not.toHaveBeenCalled();
   });
   it('does not interpret Prefer not to say as an all-genders preference', () => {
     expect(areMeetingPreferencesCompatible(['Prefer not to say'], 'Woman', ['Everyone'], 'Man')).toBe(false);
@@ -78,7 +112,7 @@ describe('DiscoveryPrivacyService', () => {
     const target = { ...base, owner: { ...base.owner, ...(targetChanges as any).owner }, ...(targetChanges as any) };
     if ('verifications' in (targetChanges as object)) target.owner.humanVerifications = [];
     const profileFind = vi.fn().mockResolvedValueOnce(viewer).mockResolvedValueOnce(target);
-    const service = new DiscoveryPrivacyService({ profile: { findUnique: profileFind } } as never);
+    const service = new DiscoveryPrivacyService({ userBlock: { findFirst: vi.fn().mockResolvedValue(null) }, profile: { findUnique: profileFind } } as never);
     await expect(service.canAccessProfile('viewer-id', 'target-id')).resolves.toBe(false);
   });
 });

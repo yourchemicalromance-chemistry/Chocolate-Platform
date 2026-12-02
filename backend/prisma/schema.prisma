@@ -26,6 +26,9 @@ model User {
   is18PlusDeclared    Boolean
   ageDeclarationAt    DateTime
   accountStatus       AccountStatus @default(ACTIVE)
+  isSynthetic         Boolean       @default(false)
+  syntheticBatchId    String?       @db.VarChar(80)
+  syntheticRefId      String?       @unique @db.VarChar(120)
   deletionRequestedAt DateTime?
   deletionScheduledAt DateTime?
   createdAt           DateTime      @default(now())
@@ -42,14 +45,31 @@ model User {
   profile                 Profile?
   discoveryLocation       ProfileGeoLocation?
   privacySettings         ProfilePrivacySetting?
+  areaExclusionZones      AreaExclusionZone[]
   contactHashes           ProfileContactHash[]
   discoveryPreference     DiscoverySearchPreference?
   reactionsSent           ProfileReaction[]          @relation("ReactionActor")
   reactionsReceived       ProfileReaction[]          @relation("ReactionTarget")
+  reactionEventsSent      ProfileReactionHistory[]   @relation("ReactionEventActor")
+  reactionEventsReceived  ProfileReactionHistory[]   @relation("ReactionEventTarget")
   savedProfiles           SavedProfile[]             @relation("SavedOwner")
   savedBy                 SavedProfile[]             @relation("SavedTarget")
+  matchesAsFirst          Match[]                     @relation("MatchFirst")
+  matchesAsSecond         Match[]                     @relation("MatchSecond")
+  matchesEnded            Match[]                     @relation("MatchUnmatchedBy")
+  notificationsReceived   Notification[]              @relation("NotificationRecipient")
+  notificationsSent       Notification[]              @relation("NotificationActor")
+  blockedUsers            UserBlock[]                 @relation("Blocker")
+  blockedByUsers          UserBlock[]                 @relation("Blocked")
+  reportsSent             UserReport[]                @relation("Reporter")
+  reportsReceived         UserReport[]                @relation("Reported")
+  reportsReviewed         UserReport[]                @relation("ReportReviewer")
+  moderationActionsTaken  ModerationAction[]          @relation("ModerationActor")
+  moderationActionsReceived ModerationAction[]         @relation("ModerationTarget")
   otpChallenges           OtpChallenge[]
   passwordResetTokens     PasswordResetToken[]
+
+  @@index([syntheticBatchId])
 }
 
 model Profile {
@@ -58,6 +78,7 @@ model Profile {
   genderIdentity     String?
   bio                String?                    @db.VarChar(300)
   selectedPrompt     String?
+  promptAnswer       String?                    @db.VarChar(300)
   completedAt        DateTime?
   createdAt          DateTime                   @default(now())
   updatedAt          DateTime                   @updatedAt
@@ -165,8 +186,127 @@ model DiscoveryModeSelection {
 enum ProfileReactionType {
   LIKE
   SUPER_LIKE
+  CHOCOLATE
   PASS
   VIEW
+}
+
+enum MatchStatus {
+  ACTIVE
+  UNMATCHED
+}
+
+enum NotificationType {
+  LIKE
+  SUPER_LIKE
+  CHOCOLATE
+  MATCH
+}
+
+enum UserReportCategory {
+  HARASSMENT
+  FAKE_PROFILE
+  INAPPROPRIATE_CONTENT
+  UNDERAGE
+  SPAM
+  SAFETY_CONCERN
+  OTHER
+}
+
+enum UserReportStatus {
+  PENDING
+  REVIEWING
+  RESOLVED
+  DISMISSED
+}
+
+enum ModerationActionType {
+  SUSPEND
+  RESTORE
+}
+
+model Match {
+  id          String      @id @default(uuid()) @db.Uuid
+  firstUserId String      @db.Uuid
+  secondUserId String     @db.Uuid
+  status      MatchStatus @default(ACTIVE)
+  generation  Int         @default(1)
+  unmatchedBy String?     @db.Uuid
+  unmatchedAt DateTime?
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+  firstUser   User        @relation("MatchFirst", fields: [firstUserId], references: [id], onDelete: Cascade)
+  secondUser  User        @relation("MatchSecond", fields: [secondUserId], references: [id], onDelete: Cascade)
+  unmatchedByUser User?   @relation("MatchUnmatchedBy", fields: [unmatchedBy], references: [id], onDelete: SetNull)
+  notifications Notification[]
+
+  @@unique([firstUserId, secondUserId, generation])
+  @@index([firstUserId, status, updatedAt])
+  @@index([secondUserId, status, updatedAt])
+}
+
+model Notification {
+  id          String           @id @default(uuid()) @db.Uuid
+  recipientId String           @db.Uuid
+  actorId     String?          @db.Uuid
+  matchId     String?          @db.Uuid
+  type        NotificationType
+  dedupeKey   String           @db.VarChar(180)
+  readAt      DateTime?
+  createdAt   DateTime         @default(now())
+  recipient  User             @relation("NotificationRecipient", fields: [recipientId], references: [id], onDelete: Cascade)
+  actor      User?            @relation("NotificationActor", fields: [actorId], references: [id], onDelete: SetNull)
+  match      Match?           @relation(fields: [matchId], references: [id], onDelete: Cascade)
+
+  @@unique([recipientId, dedupeKey])
+  @@index([recipientId, readAt, createdAt])
+}
+
+model UserBlock {
+  blockerId String   @db.Uuid
+  blockedId String   @db.Uuid
+  createdAt DateTime @default(now())
+  blocker   User     @relation("Blocker", fields: [blockerId], references: [id], onDelete: Cascade)
+  blocked   User     @relation("Blocked", fields: [blockedId], references: [id], onDelete: Cascade)
+
+  @@id([blockerId, blockedId])
+  @@index([blockedId, blockerId])
+}
+
+model UserReport {
+  id             String            @id @default(uuid()) @db.Uuid
+  reporterId     String            @db.Uuid
+  reportedId     String            @db.Uuid
+  reviewerId     String?           @db.Uuid
+  category       UserReportCategory
+  description    String?           @db.VarChar(1000)
+  status         UserReportStatus  @default(PENDING)
+  moderationNote String?           @db.VarChar(2000)
+  createdAt      DateTime          @default(now())
+  updatedAt      DateTime          @updatedAt
+  reporter       User              @relation("Reporter", fields: [reporterId], references: [id], onDelete: Cascade)
+  reported       User              @relation("Reported", fields: [reportedId], references: [id], onDelete: Cascade)
+  reviewer       User?             @relation("ReportReviewer", fields: [reviewerId], references: [id], onDelete: SetNull)
+  actions        ModerationAction[]
+
+  @@index([reporterId, createdAt])
+  @@index([reportedId, status, createdAt])
+}
+
+model ModerationAction {
+  id         String               @id @default(uuid()) @db.Uuid
+  actorId    String?              @db.Uuid
+  targetId   String               @db.Uuid
+  reportId   String?              @db.Uuid
+  action     ModerationActionType
+  reason     String               @db.VarChar(1000)
+  createdAt  DateTime             @default(now())
+  actor      User?                @relation("ModerationActor", fields: [actorId], references: [id], onDelete: SetNull)
+  target     User                 @relation("ModerationTarget", fields: [targetId], references: [id], onDelete: Cascade)
+  report     UserReport?          @relation(fields: [reportId], references: [id], onDelete: SetNull)
+
+  @@index([targetId, createdAt])
+  @@index([actorId, createdAt])
 }
 
 model ProfileGeoLocation {
@@ -188,6 +328,19 @@ model ProfilePrivacySetting {
   excludedLocation         Unsupported("geography(Point, 4326)")?
   updatedAt                DateTime                               @updatedAt
   owner                    User                                   @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model AreaExclusionZone {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @db.Uuid
+  areaLabel String?  @db.VarChar(120)
+  location  Unsupported("geography(Point, 4326)")?
+  radiusKm  Int      @default(5)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  owner     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
 }
 
 model ProfileContactHash {
@@ -219,6 +372,19 @@ model ProfileReaction {
   target    User                @relation("ReactionTarget", fields: [targetId], references: [id], onDelete: Cascade)
 
   @@unique([actorId, targetId, action])
+  @@index([targetId, action, createdAt])
+}
+
+model ProfileReactionHistory {
+  id        String              @id @default(uuid()) @db.Uuid
+  actorId   String              @db.Uuid
+  targetId  String              @db.Uuid
+  action    ProfileReactionType
+  createdAt DateTime            @default(now())
+  actor     User                @relation("ReactionEventActor", fields: [actorId], references: [id], onDelete: Cascade)
+  target    User                @relation("ReactionEventTarget", fields: [targetId], references: [id], onDelete: Cascade)
+
+  @@index([actorId, targetId, createdAt])
   @@index([targetId, action, createdAt])
 }
 
@@ -280,6 +446,7 @@ model PasswordResetToken {
 
 enum AccountStatus {
   ACTIVE
+  SUSPENDED
   PENDING_DELETION
 }
 

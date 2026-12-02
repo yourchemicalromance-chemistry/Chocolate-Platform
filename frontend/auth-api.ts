@@ -144,7 +144,11 @@ export function getAccountStatus(): Promise<{ email: string; emailVerified: bool
 }
 
 export async function logout(): Promise<void> {
-  await SecureStore.deleteItemAsync(TOKEN_KEY);
+  try {
+    await SecureStore.deleteItemAsync(TOKEN_KEY);
+  } finally {
+    await import('./profile-photo-cache').then(({ clearAuthenticatedProfilePhotoCache }) => clearAuthenticatedProfilePhotoCache());
+  }
 }
 
 export async function authenticatedRequest<T>(path: string, init: RequestInit = {}): Promise<T> {
@@ -169,21 +173,43 @@ export function saveDiscoveryModes(mode: DiscoveryMode): Promise<{ mode: Discove
   return authenticatedRequest('/profile/discovery-modes', { method: 'PUT', body: JSON.stringify({ mode }) });
 }
 
-export type DiscoveryProfile = { id: string; name: string; age: number; distanceKm: number | null; distanceBand: string | null; location: string; profession: string; interests: string; about: string; image: string; online: boolean; isSaved: boolean };
+export type DiscoveryProfile = { id: string; name: string; age: number; distanceKm: number | null; distanceBand: string | null; location: string; profession: string; interests: string; about: string; image: string; online: boolean; isSaved: boolean; verified?: boolean; cardMarker?: 'Ⓢ' };
 export type DiscoveryProfileDetail = DiscoveryProfile & {
-  genderIdentity: string | null; interestedIn: string[]; prompt: string | null; languages: string[];
+  genderIdentity: string | null; interestedIn: string[]; prompt: string | null; promptAnswer?: string | null; languages: string[];
   lifestyles: string[]; values: string[]; conversationStyles: string[]; datingIntents: DatingIntent[];
-  photos: Array<{ uri: string; isMain: boolean }>; verified: boolean;
+  photos: { uri: string; isMain: boolean }[]; verified: boolean;
 };
-export type DiscoveryPrivacySettings = { contactLockEnabled: boolean; neighbourhoodLockEnabled: boolean; areaExclusionEnabled: boolean; undiscoverableEnabled: boolean; excludedArea: string | null };
-export const getDiscoveryFeed = (mode: DiscoveryMode, query?: string, page = 0, pageSize = 30) => authenticatedRequest<DiscoveryProfile[]>(`/discovery/feed?${new URLSearchParams({ mode, ...(query ? { query } : {}), page: String(page), pageSize: String(pageSize) }).toString()}`);
+export type DiscoveryMatch = DiscoveryProfile & { matchId: string };
+export type IncomingDiscoveryChocolate = DiscoveryProfile & { reaction: 'CHOCOLATE' };
+export type DiscoveryNotification = { id: string; type: string; read: boolean; createdAt: string; profileId: string | null; actorName: string | null; matchId: string | null };
+export type BlockedDiscoveryUser = { id: string; name: string; createdAt: string };
+export type ModerationReport = { id: string; category: string; description: string | null; status: string; createdAt: string; reportedId: string; reporterId: string };
+export type DiscoveryAreaExclusionZone = { id: string; areaLabel: string | null; latitude: number | null; longitude: number | null; radiusKm: number };
+export type DiscoveryPrivacySettings = { contactLockEnabled: boolean; neighbourhoodLockEnabled: boolean; areaExclusionEnabled: boolean; undiscoverableEnabled: boolean; excludedArea: string | null; areaExclusionZones: DiscoveryAreaExclusionZone[] };
+export type DiscoveryAreaExclusionZoneInput = { id?: string; areaLabel?: string | null; latitude?: number | null; longitude?: number | null; radiusKm: number };
+export type DiscoveryFeedFilters = { minAge?: number; maxAge?: number; genderIdentity?: string };
+export const getDiscoveryFeed = (mode: DiscoveryMode, query?: string, page = 0, pageSize = 30, filters: DiscoveryFeedFilters = {}) => authenticatedRequest<DiscoveryProfile[]>(`/discovery/feed?${new URLSearchParams({ mode, ...(query ? { query } : {}), ...(filters.minAge !== undefined ? { minAge: String(filters.minAge) } : {}), ...(filters.maxAge !== undefined ? { maxAge: String(filters.maxAge) } : {}), ...(filters.genderIdentity ? { genderIdentity: filters.genderIdentity } : {}), page: String(page), pageSize: String(pageSize) }).toString()}`);
+export const searchDirectDiscoveryUsers = (query: string) => authenticatedRequest<DiscoveryProfile[]>('/discovery/direct-search', { method: 'POST', body: JSON.stringify({ query }) });
+export const resetSyntheticDiscoveryImpressions = () => authenticatedRequest<{ resetCount: number }>('/discovery/reset-synthetic-impressions', { method: 'POST' });
 export const getDiscoveryStats = () => authenticatedRequest<{ likes: number; matches: number; messages: number | null }>('/discovery/stats');
-export const getDiscoveryMatches = (page = 0, pageSize = 30) => authenticatedRequest<DiscoveryProfile[]>(`/discovery/matches?${new URLSearchParams({ page: String(page), pageSize: String(pageSize) }).toString()}`);
+export const getDiscoveryMatches = (page = 0, pageSize = 30) => authenticatedRequest<DiscoveryMatch[]>(`/discovery/matches?${new URLSearchParams({ page: String(page), pageSize: String(pageSize) }).toString()}`);
+export const getIncomingDiscoveryChocolates = (page = 0, pageSize = 30) => authenticatedRequest<IncomingDiscoveryChocolate[]>(`/discovery/chocolates/incoming?${new URLSearchParams({ page: String(page), pageSize: String(pageSize) }).toString()}`);
+export const getDiscoveryNotifications = (page = 0, pageSize = 30) => authenticatedRequest<DiscoveryNotification[]>(`/discovery/notifications?${new URLSearchParams({ page: String(page), pageSize: String(pageSize) }).toString()}`);
+export const markDiscoveryNotificationRead = (id: string) => authenticatedRequest<{ read: boolean }>(`/discovery/notifications/${encodeURIComponent(id)}/read`, { method: 'POST' });
+export const unmatchDiscoveryProfile = (matchId: string) => authenticatedRequest<{ unmatched: true }>(`/discovery/matches/${encodeURIComponent(matchId)}`, { method: 'DELETE' });
+export const blockDiscoveryProfile = (profileId: string) => authenticatedRequest<{ blocked: true }>(`/discovery/profiles/${encodeURIComponent(profileId)}/block`, { method: 'POST' });
+export const unblockDiscoveryProfile = (profileId: string) => authenticatedRequest<{ blocked: false }>(`/discovery/profiles/${encodeURIComponent(profileId)}/block`, { method: 'DELETE' });
+export const getBlockedDiscoveryProfiles = () => authenticatedRequest<BlockedDiscoveryUser[]>('/discovery/blocks');
+export const reportDiscoveryProfile = (profileId: string, input: { category: 'HARASSMENT' | 'FAKE_PROFILE' | 'INAPPROPRIATE_CONTENT' | 'UNDERAGE' | 'SPAM' | 'SAFETY_CONCERN' | 'OTHER'; description?: string }) => authenticatedRequest<{ reportId: string; status: string; duplicate: boolean }>(`/discovery/profiles/${encodeURIComponent(profileId)}/report`, { method: 'POST', body: JSON.stringify(input) });
+export const updateModeratedAccountStatus = (profileId: string, input: { status: 'ACTIVE' | 'SUSPENDED'; reason: string }) => authenticatedRequest<{ status: string; changed: boolean }>(`/discovery/moderation/users/${encodeURIComponent(profileId)}/status`, { method: 'PUT', body: JSON.stringify(input) });
+export const getModerationReports = (page = 0, pageSize = 30) => authenticatedRequest<ModerationReport[]>(`/discovery/moderation/reports?${new URLSearchParams({ page: String(page), pageSize: String(pageSize) }).toString()}`);
+export const reviewModerationReport = (reportId: string, input: { status: 'REVIEWING' | 'RESOLVED' | 'DISMISSED'; moderationNote?: string; suspendReportedUser?: boolean }) => authenticatedRequest<{ id: string; status: string }>(`/discovery/moderation/reports/${encodeURIComponent(reportId)}`, { method: 'PUT', body: JSON.stringify(input) });
+export const getMatchDetails = (matchId: string) => authenticatedRequest<{ matchId: string; createdAt: string; profile: DiscoveryProfileDetail }>(`/discovery/matches/${encodeURIComponent(matchId)}`);
 export const getDiscoverySaved = (page = 0, pageSize = 30) => authenticatedRequest<DiscoveryProfile[]>(`/discovery/saved?${new URLSearchParams({ page: String(page), pageSize: String(pageSize) }).toString()}`);
 export const getDiscoveryPrivacy = () => authenticatedRequest<DiscoveryPrivacySettings>('/discovery/privacy');
-export const updateDiscoveryPrivacy = (settings: Partial<DiscoveryPrivacySettings> & { excludedLatitude?: number; excludedLongitude?: number; contacts?: string[] }) => authenticatedRequest<DiscoveryPrivacySettings>('/discovery/privacy', { method: 'PUT', body: JSON.stringify(settings) });
+export const updateDiscoveryPrivacy = (settings: Omit<Partial<DiscoveryPrivacySettings>, 'areaExclusionZones'> & { excludedLatitude?: number; excludedLongitude?: number; contacts?: string[]; areaExclusionZones?: DiscoveryAreaExclusionZoneInput[] }) => authenticatedRequest<DiscoveryPrivacySettings>('/discovery/privacy', { method: 'PUT', body: JSON.stringify(settings) });
 export const getDiscoveryProfile = (id: string) => authenticatedRequest<DiscoveryProfileDetail>(`/discovery/profiles/${encodeURIComponent(id)}`);
-export const recordProfileAction = (id: string, action: 'LIKE' | 'SUPER_LIKE' | 'PASS' | 'VIEW') => authenticatedRequest<{ action: string; mutualMatch: boolean }>(`/discovery/profiles/${encodeURIComponent(id)}/actions`, { method: 'POST', body: JSON.stringify({ action }) });
+export const recordProfileAction = (id: string, action: 'LIKE' | 'CHOCOLATE' | 'PASS' | 'VIEW') => authenticatedRequest<{ action: string; mutualMatch: boolean }>(`/discovery/profiles/${encodeURIComponent(id)}/actions`, { method: 'POST', body: JSON.stringify({ action }) });
 export const saveDiscoveryProfile = (id: string) => authenticatedRequest<{ saved: boolean }>(`/discovery/profiles/${encodeURIComponent(id)}/saved`, { method: 'POST' });
 export const removeSavedDiscoveryProfile = (id: string) => authenticatedRequest<{ saved: boolean }>(`/discovery/profiles/${encodeURIComponent(id)}/saved`, { method: 'DELETE' });
 export const searchDiscoveryLocation = (input: { latitude: number; longitude: number; locationLabel: string; radiusKm: number }) => authenticatedRequest<DiscoveryProfile[]>('/discovery/location-search', { method: 'POST', body: JSON.stringify(input) });
@@ -238,7 +264,7 @@ function logVideoUploadDiagnostic(reservationId: string, blob: Blob, uri: string
 export type SavedProfilePhoto = { id: string; assetId: string; position: number; isMain: boolean; ready: boolean; uri: string };
 export type OnboardingProfile = {
   displayName: string | null; age?: number | null; genderIdentity: string | null; interestedIn: string[];
-  bio: string | null; selectedPrompt: string | null; languages: string[];
+  bio: string | null; selectedPrompt: string | null; promptAnswer?: string | null; languages: string[];
   storedLanguages?: string[];
   interests: string[]; lifestyles: string[]; values: string[]; conversationStyles: string[];
   photos: SavedProfilePhoto[]; completed: boolean;
@@ -250,7 +276,7 @@ export async function getOnboardingProfile(): Promise<OnboardingProfile> {
 export function saveProfileBasics(input: { displayName?: string; genderIdentity?: string | null; interestedIn?: string[] }): Promise<OnboardingProfile> {
   return authenticatedRequest('/profile/basics', { method: 'PUT', body: JSON.stringify(input) });
 }
-export function saveProfileStory(input: { bio?: string; selectedPrompt?: string | null; languages?: string[] }): Promise<OnboardingProfile> {
+export function saveProfileStory(input: { bio?: string | null; selectedPrompt?: string | null; promptAnswer?: string | null; languages?: string[] }): Promise<OnboardingProfile> {
   return authenticatedRequest('/profile/story', { method: 'PUT', body: JSON.stringify(input) });
 }
 export function saveProfileChemistry(input: { interests?: string[]; lifestyles?: string[]; values?: string[]; conversationStyles?: string[] }): Promise<OnboardingProfile> {
@@ -261,6 +287,9 @@ export function attachProfilePhoto(assetId: string): Promise<SavedProfilePhoto> 
 }
 export function setMainProfilePhoto(photoId: string): Promise<SavedProfilePhoto[]> {
   return authenticatedRequest(`/profile/photos/${encodeURIComponent(photoId)}/main`, { method: 'PUT' });
+}
+export function reorderProfilePhotos(photoIds: string[]): Promise<SavedProfilePhoto[]> {
+  return authenticatedRequest('/profile/photos/order', { method: 'PUT', body: JSON.stringify({ photoIds }) });
 }
 export function removeProfilePhoto(photoId: string): Promise<SavedProfilePhoto[]> {
   return authenticatedRequest(`/profile/photos/${encodeURIComponent(photoId)}`, { method: 'DELETE' });
@@ -276,6 +305,7 @@ export async function uploadMedia(
   let stage = 'upload-entry';
   const isVideo = mediaType === 'AGE_INTERVIEW_VIDEO';
   let videoFile: File | null = null;
+  let photoFile: File | null = null;
   let reservationId: string | undefined;
   const uriPath = uri.split(/[?#]/, 1)[0] ?? uri;
   const uriExtension = /\.([a-z0-9]+)$/i.exec(uriPath)?.[1]?.toLowerCase() ?? null;
@@ -308,12 +338,25 @@ export async function uploadMedia(
         throw new Error('The recorded video file is invalid. Please record again.');
       }
     } else {
-      stage = 'photo-uri-fetch';
-      const localFile = await fetch(uri);
-      logVideoUploadDebug(stage, { responseOk: localFile.ok, responseStatus: localFile.status });
-      if (!localFile.ok) throw new Error('The selected media file could not be read.');
-      stage = 'photo-blob-read';
-      blob = await localFile.blob();
+      const unreadablePhotoMessage = 'The selected photo is no longer available. Please remove it and select it again.';
+      try {
+        stage = 'photo-native-file-construction';
+        photoFile = new File(uri);
+
+        stage = 'photo-file-existence-validation';
+        const exists = photoFile.exists;
+        logVideoUploadDebug(stage, { exists });
+        if (!exists) throw new Error(unreadablePhotoMessage);
+
+        stage = 'photo-file-size-validation';
+        const photoSize = photoFile.size;
+        logVideoUploadDebug(stage, { sizeBytes: photoSize });
+        if (!Number.isFinite(photoSize) || photoSize <= 0) throw new Error(unreadablePhotoMessage);
+
+        blob = photoFile;
+      } catch {
+        throw new Error(unreadablePhotoMessage);
+      }
     }
 
     stage = 'reservation-token-retrieval';
@@ -337,113 +380,45 @@ export async function uploadMedia(
     if (!token) throw reportAuthenticationExpiry();
 
     onProgress?.(0);
-    stage = isVideo ? 'native-file-upload' : 'xhr-upload';
+    stage = 'native-file-upload';
     logVideoUploadDebug(stage, {
       started: true,
       correlationId: reservationId,
-      transport: isVideo ? 'expo-file-system-native' : 'react-native-xhr',
+      transport: 'expo-file-system-native',
       fileSizeBytes: blob.size,
       contentType: 'application/octet-stream',
     });
     const uploadUrl = apiUrl(`/media/storage-reservations/${reservation.reservationId}/content`);
     let result: MediaUploadResult;
-    if (isVideo) {
-      const uploadResponse = await videoFile!.upload(uploadUrl, {
-        httpMethod: 'POST',
-        uploadType: UploadType.BINARY_CONTENT,
-        headers: {
-          Authorization: `Bearer ${token}`,
-          'Content-Type': 'application/octet-stream',
-        },
-        mimeType: videoFile!.type,
-        onProgress: ({ bytesSent, totalBytes }) => {
-          if (totalBytes > 0) onProgress?.(Math.min(1, bytesSent / totalBytes));
-        },
-      });
-      stage = 'native-upload-response-handling';
-      let payload: Record<string, unknown> = {};
-      try { payload = JSON.parse(uploadResponse.body) as Record<string, unknown>; } catch { /* backend error may have no JSON body */ }
-      const serverMessage = safeUploadDiagnosticText(typeof payload.message === 'string' ? payload.message : uploadResponse.body);
-      logVideoUploadDebug(stage, { httpStatus: uploadResponse.status, serverMessage });
-      if (uploadResponse.status < 200 || uploadResponse.status >= 300) {
-        if (uploadResponse.status === 401) throw reportAuthenticationExpiry();
-        if (uploadResponse.status === 400 && /verification session.*(invalid|expired)/i.test(String(payload.message ?? ''))) {
-          throw new Error('Your verification session has expired. Start a new verification session and record a new video.');
-        }
-        const error = new Error(typeof payload.message === 'string' ? payload.message : `Media upload failed (${uploadResponse.status}).`) as Error & { httpStatus: number };
-        error.httpStatus = uploadResponse.status;
-        throw error;
+    const localFile = isVideo ? videoFile! : photoFile!;
+    const uploadResponse = await localFile.upload(uploadUrl, {
+      httpMethod: 'POST',
+      uploadType: UploadType.BINARY_CONTENT,
+      headers: {
+        Authorization: `Bearer ${token}`,
+        'Content-Type': 'application/octet-stream',
+      },
+      mimeType: isVideo ? videoFile!.type : (photoFile!.type || 'application/octet-stream'),
+      onProgress: ({ bytesSent, totalBytes }) => {
+        if (totalBytes > 0) onProgress?.(Math.min(1, bytesSent / totalBytes));
+      },
+    });
+    stage = 'native-upload-response-handling';
+    let payload: Record<string, unknown> = {};
+    try { payload = JSON.parse(uploadResponse.body) as Record<string, unknown>; } catch { /* backend error may have no JSON body */ }
+    const serverMessage = safeUploadDiagnosticText(typeof payload.message === 'string' ? payload.message : uploadResponse.body);
+    logVideoUploadDebug(stage, { httpStatus: uploadResponse.status, serverMessage });
+    if (uploadResponse.status < 200 || uploadResponse.status >= 300) {
+      if (uploadResponse.status === 401) throw reportAuthenticationExpiry();
+      if (uploadResponse.status === 400 && /verification session.*(invalid|expired)/i.test(String(payload.message ?? ''))) {
+        throw new Error('Your verification session has expired. Start a new verification session and record a new video.');
       }
-      onProgress?.(1);
-      result = payload as MediaUploadResult;
-    } else {
-      result = await new Promise<MediaUploadResult>((resolve, reject) => {
-      stage = 'xhr-construction';
-      const xhr = new XMLHttpRequest();
-      stage = 'xhr-open';
-      xhr.open('POST', uploadUrl);
-      stage = 'xhr-authorization-header';
-      xhr.setRequestHeader('Authorization', `Bearer ${token}`);
-      stage = 'xhr-content-type-header';
-      xhr.setRequestHeader('Content-Type', 'application/octet-stream');
-      stage = 'xhr-content-length-header';
-      xhr.setRequestHeader('Content-Length', String(blob.size));
-      stage = 'xhr-progress-handler';
-      xhr.upload.onprogress = (event) => {
-        if (event.lengthComputable) onProgress?.(Math.min(1, event.loaded / event.total));
-      };
-      xhr.onerror = () => {
-        stage = 'xhr-network-error';
-        const error = new Error('Upload failed. Check your connection and try again.') as Error & { httpStatus: number };
-        error.httpStatus = xhr.status;
-        logVideoUploadDebug(stage, { httpStatus: xhr.status });
-        reject(error);
-      };
-      xhr.onabort = () => {
-        stage = 'xhr-abort';
-        const error = new Error('Upload was interrupted. Please record again and retry.') as Error & { httpStatus: number };
-        error.httpStatus = xhr.status;
-        logVideoUploadDebug(stage, { httpStatus: xhr.status });
-        reject(error);
-      };
-      xhr.onload = () => {
-        stage = 'xhr-response-handling';
-        try {
-          logVideoUploadDebug(stage, { status: xhr.status, responseLength: xhr.responseText?.length ?? null });
-          let payload: Record<string, unknown> = {};
-          try { payload = JSON.parse(xhr.responseText) as Record<string, unknown>; } catch { /* backend error may have no JSON body */ }
-          const serverMessage = safeUploadDiagnosticText(typeof payload.message === 'string' ? payload.message : xhr.responseText);
-          logVideoUploadDebug(stage, { httpStatus: xhr.status, serverMessage });
-          if (xhr.status < 200 || xhr.status >= 300) {
-            if (xhr.status === 401) { reject(reportAuthenticationExpiry()); return; }
-            if (xhr.status === 400 && /verification session.*(invalid|expired)/i.test(String(payload.message ?? ''))) {
-              reject(new Error('Your verification session has expired. Start a new verification session and record a new video.')); return;
-            }
-            logVideoUploadDebug(stage, { accepted: false, status: xhr.status });
-            const error = new Error(typeof payload.message === 'string' ? payload.message : `Media upload failed (${xhr.status}).`) as Error & { httpStatus: number };
-            error.httpStatus = xhr.status;
-            reject(error);
-            return;
-          }
-          onProgress?.(1);
-          logVideoUploadDebug(stage, { accepted: true, assetIdPresent: Boolean(payload.assetId) });
-          resolve(payload as MediaUploadResult);
-        } catch (error) {
-          logVideoUploadError(stage, error, reservationId);
-          reject(error);
-        }
-      };
-      stage = 'xhr-send';
-      logVideoUploadDebug(stage, { started: true, blobSizeBytes: blob.size, blobMimeType: blob.type });
-      try {
-        xhr.send(blob);
-        logVideoUploadDebug('xhr-send', { completed: true });
-      } catch (error) {
-        logVideoUploadError(stage, error, reservationId);
-        reject(error);
-      }
-      });
+      const error = new Error(typeof payload.message === 'string' ? payload.message : `Media upload failed (${uploadResponse.status}).`) as Error & { httpStatus: number };
+      error.httpStatus = uploadResponse.status;
+      throw error;
     }
+    onProgress?.(1);
+    result = payload as MediaUploadResult;
     if (isVideo) logVideoUploadDiagnostic(reservationId!, blob, uri);
     logVideoUploadDebug('upload-complete', { assetIdPresent: Boolean(result.assetId), processingStatus: result.processingStatus });
     return result;

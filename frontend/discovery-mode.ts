@@ -1,9 +1,9 @@
 export type DiscoveryMode = 'algorithmic' | 'browse' | 'kismat';
 
 export const DISCOVERY_MODE_CHOICES: Array<{ id: DiscoveryMode; title: string }> = [
-  { id: 'algorithmic', title: 'Algorithmic Recommendations' },
-  { id: 'browse', title: 'Self Search / Browse' },
-  { id: 'kismat', title: 'KISMAT' },
+  { id: 'algorithmic', title: 'Algorithmic' },
+  { id: 'browse', title: 'Browse' },
+  { id: 'kismat', title: 'Kismat' },
 ];
 
 export function selectDiscoveryMode(_current: DiscoveryMode | null, next: DiscoveryMode): DiscoveryMode {

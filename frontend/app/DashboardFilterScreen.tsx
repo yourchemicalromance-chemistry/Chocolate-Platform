@@ -25,9 +25,9 @@ type DashboardFilterScreenProps = {
 
 const FILTER_OPTIONS: Record<DashboardFilterType, string[]> = {
     discovery: [
-        'Algorithmic Recommendations',
-        'Self Search / Browse',
-        'KISMAT',
+        'Algorithmic',
+        'Browse',
+        'Kismat',
     ],
     intent: [
         'Serious Relationship',

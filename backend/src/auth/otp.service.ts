@@ -25,7 +25,7 @@ export class OtpService {
 
   async sendEmail(userId: string) {
     const user = await this.prisma.user.findUnique({ where: { id: userId }, select: { email: true, emailVerified: true, accountStatus: true } });
-    if (!user || user.accountStatus === 'PENDING_DELETION') throw new UnauthorizedException('Authentication is required.');
+    if (!user || user.accountStatus !== 'ACTIVE') throw new UnauthorizedException('Authentication is required.');
     if (user.emailVerified) return { status: 'already_verified' as const, resendAfterSeconds: 0 };
     const { id, code } = await this.issue(userId, 'EMAIL');
     try {
@@ -49,7 +49,7 @@ export class OtpService {
 
   async sendMobile(userId: string) {
     const user = await this.prisma.user.findUnique({ where: { id: userId }, select: { mobileNumber: true, accountStatus: true } });
-    if (!user || user.accountStatus === 'PENDING_DELETION') throw new UnauthorizedException('Authentication is required.');
+    if (!user || user.accountStatus !== 'ACTIVE') throw new UnauthorizedException('Authentication is required.');
     const { id, code } = await this.issue(userId, 'MOBILE');
     try {
       await this.smsProvider.send(user.mobileNumber, code);
@@ -68,7 +68,7 @@ export class OtpService {
 
   async requestPasswordReset(identifier: string) {
     const user = await this.findRecoveryUser(identifier);
-    if (user && user.accountStatus !== 'PENDING_DELETION') {
+    if (user && user.accountStatus === 'ACTIVE') {
       let challengeId: string | undefined;
       try {
         const { id, code } = await this.issue(user.id, 'EMAIL', PASSWORD_RESET_PURPOSE);
@@ -89,7 +89,7 @@ export class OtpService {
 
   async verifyPasswordResetOtp(identifier: string, code: string) {
     const user = await this.findRecoveryUser(identifier);
-    if (!user || user.accountStatus === 'PENDING_DELETION') {
+    if (!user || user.accountStatus !== 'ACTIVE') {
       throw new UnauthorizedException('The code is invalid or expired.');
     }
     await this.verify(user.id, 'EMAIL', code, PASSWORD_RESET_PURPOSE);

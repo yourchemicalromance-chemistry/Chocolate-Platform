@@ -1,11 +1,20 @@
 import { describe, expect, it, vi } from 'vitest';
 import {
+  DISCOVERY_MODE_CHOICES,
   profilesForDiscoveryMode,
   saveModeThenContinue,
   selectDiscoveryMode,
 } from './discovery-mode';
 
 describe('discovery mode selection', () => {
+  it('shows the updated dashboard labels while preserving backend mode values', () => {
+    expect(DISCOVERY_MODE_CHOICES).toEqual([
+      { id: 'algorithmic', title: 'Algorithmic' },
+      { id: 'browse', title: 'Browse' },
+      { id: 'kismat', title: 'Kismat' },
+    ]);
+  });
+
   it('replaces the previous selection with one of the supported modes', () => {
     expect(selectDiscoveryMode('algorithmic', 'kismat')).toBe('kismat');
   });

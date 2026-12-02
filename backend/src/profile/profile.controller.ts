@@ -4,7 +4,7 @@ import { JwtAuthGuard } from '../media/jwt-auth.guard.js';
 import { ProfileService } from './profile.service.js';
 import { UpdateIntentsDto } from './dto/update-intents.dto.js';
 import { UpdateDiscoveryModesDto } from './dto/update-discovery-modes.dto.js';
-import { AddProfilePhotoDto, UpdateBasicsDto, UpdateChemistryDto, UpdateStoryDto } from './dto/profile-onboarding.dto.js';
+import { AddProfilePhotoDto, ReorderProfilePhotosDto, UpdateBasicsDto, UpdateChemistryDto, UpdateStoryDto } from './dto/profile-onboarding.dto.js';
 
 @Controller('profile')
 @UseGuards(JwtAuthGuard)
@@ -18,6 +18,7 @@ export class ProfileController {
   @Put('chemistry') updateChemistry(@Req() request: AuthenticatedRequest, @Body() input: UpdateChemistryDto) { return this.profileService.updateChemistry(request.user.id, input); }
   @Post('photos') addPhoto(@Req() request: AuthenticatedRequest, @Body() input: AddProfilePhotoDto) { return this.profileService.addPhoto(request.user.id, input.assetId); }
   @Get('photos') listPhotos(@Req() request: AuthenticatedRequest) { return this.profileService.listPhotos(request.user.id); }
+  @Put('photos/order') reorderPhotos(@Req() request: AuthenticatedRequest, @Body() input: ReorderProfilePhotosDto) { return this.profileService.reorderPhotos(request.user.id, input.photoIds); }
   @Put('photos/:photoId/main') setMainPhoto(@Req() request: AuthenticatedRequest, @Param('photoId', new ParseUUIDPipe()) photoId: string) { return this.profileService.setMainPhoto(request.user.id, photoId); }
   @Delete('photos/:photoId') deletePhoto(@Req() request: AuthenticatedRequest, @Param('photoId', new ParseUUIDPipe()) photoId: string) { return this.profileService.deletePhoto(request.user.id, photoId); }
   @Post('complete') complete(@Req() request: AuthenticatedRequest) { return this.profileService.complete(request.user.id); }

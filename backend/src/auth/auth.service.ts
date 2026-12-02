@@ -94,7 +94,7 @@ export class AuthService {
     const user = await this.prisma.user.findFirst({ where: lookup });
     if (
       !user ||
-      user.accountStatus === 'PENDING_DELETION' ||
+      user.accountStatus !== 'ACTIVE' ||
       !user.passwordHash ||
       !(await argon2.verify(user.passwordHash, input.password))
     ) {
@@ -135,6 +135,8 @@ export class AuthService {
 
     const passwordHash = await argon2.hash(input.newPassword, { type: argon2.argon2id });
     await this.prisma.$transaction(async (tx) => {
+      const user = await tx.user.findUnique({ where: { id: token.userId }, select: { accountStatus: true } });
+      if (!user || user.accountStatus !== 'ACTIVE') throw new UnauthorizedException('The reset session is invalid or expired.');
       const consumed = await tx.passwordResetToken.updateMany({
         where: { id: token.id, usedAt: null, expiresAt: { gt: new Date() } },
         data: { usedAt: new Date() },

@@ -50,6 +50,14 @@ describe('auth API integration', () => {
         }));
     });
 
+    it('requests a synthetic-only discovery impression reset with the authenticated session', async () => {
+        fetchMock.mockResolvedValue({ ok: true, json: async () => ({ resetCount: 4 }) });
+        await expect(api.resetSyntheticDiscoveryImpressions()).resolves.toEqual({ resetCount: 4 });
+        expect(fetchMock).toHaveBeenCalledWith('https://api.example.test/discovery/reset-synthetic-impressions', expect.objectContaining({
+            method: 'POST', headers: expect.objectContaining({ Authorization: 'Bearer secure-app-jwt' }),
+        }));
+    });
+
     it('posts the entered code and returns verification success', async () => {
         fetchMock.mockResolvedValue({ ok: true, json: async () => ({ verified: true, emailVerified: true }) });
         await expect(api.verifyEmailOtp('123456')).resolves.toEqual({ verified: true, emailVerified: true });
@@ -221,6 +229,41 @@ describe('auth API integration', () => {
         expect(uploadFile).toHaveBeenCalledWith(expect.any(String), expect.objectContaining({ uploadType: 0 }));
     });
 
+    it('uploads a cached profile photo with Expo File.upload and the existing reservation contract', async () => {
+        fileState.type = 'image/jpeg';
+        fetchMock.mockResolvedValueOnce({ ok: true, json: async () => ({ reservationId: 'photo-reservation' }) });
+        uploadFile.mockResolvedValueOnce({ status: 201, body: JSON.stringify({ assetId: 'photo-asset', mediaType: 'PROFILE_PHOTO', processingStatus: 'READY' }), headers: {} });
+
+        await expect(api.uploadMedia('file:///cache/profile-photo.jpg', 'PROFILE_PHOTO'))
+            .resolves.toMatchObject({ assetId: 'photo-asset', mediaType: 'PROFILE_PHOTO' });
+
+        expect(fetchMock).toHaveBeenCalledOnce();
+        expect(fetchMock).toHaveBeenCalledWith('https://api.example.test/media/storage-reservations', expect.objectContaining({
+            method: 'POST',
+            headers: expect.objectContaining({ Authorization: 'Bearer secure-app-jwt' }),
+            body: JSON.stringify({ mediaType: 'PROFILE_PHOTO', contentLength: 128 * 1024 }),
+        }));
+        expect(uploadFile).toHaveBeenCalledWith('https://api.example.test/media/storage-reservations/photo-reservation/content', expect.objectContaining({
+            httpMethod: 'POST', uploadType: 0,
+            headers: expect.objectContaining({ Authorization: 'Bearer secure-app-jwt', 'Content-Type': 'application/octet-stream' }),
+            mimeType: 'image/jpeg',
+        }));
+    });
+
+    it.each([
+        ['missing', false, 128 * 1024],
+        ['empty', true, 0],
+    ])('rejects a %s profile photo before creating a reservation', async (_label, exists, size) => {
+        fileState.exists = exists;
+        fileState.size = size;
+
+        await expect(api.uploadMedia('file:///cache/profile-photo.jpg', 'PROFILE_PHOTO'))
+            .rejects.toThrow('The selected photo is no longer available. Please remove it and select it again.');
+
+        expect(fetchMock).not.toHaveBeenCalled();
+        expect(uploadFile).not.toHaveBeenCalled();
+    });
+
     it('explains that an expired verification challenge needs a new session and recording', async () => {
         fetchMock.mockResolvedValueOnce({ ok: false, status: 400, json: async () => ({ message: 'Verification session is invalid or expired.' }) });
         await expect(api.uploadMedia('file:///private/video.mp4', 'AGE_INTERVIEW_VIDEO', { id: 'expired-session', challengeToken: 'challenge' }))
@@ -332,17 +375,34 @@ describe('auth API integration', () => {
         await api.updateDiscoveryPrivacy({ undiscoverableEnabled: true });
         expect(fetchMock.mock.calls[1][0]).toBe('https://api.example.test/discovery/privacy');
         expect(fetchMock.mock.calls[1][1].method).toBe('PUT');
+        fetchMock.mockResolvedValueOnce({ ok: true, json: async () => ({ areaExclusionEnabled: true, areaExclusionZones: [{ id: 'zone-1', areaLabel: 'Chennai', latitude: 13, longitude: 80, radiusKm: 25 }] }) });
+        await api.updateDiscoveryPrivacy({ areaExclusionEnabled: true, areaExclusionZones: [{ areaLabel: 'Chennai', latitude: 13, longitude: 80, radiusKm: 25 }] });
+        expect(JSON.parse(fetchMock.mock.calls[2][1].body)).toEqual({ areaExclusionEnabled: true, areaExclusionZones: [{ areaLabel: 'Chennai', latitude: 13, longitude: 80, radiusKm: 25 }] });
     });
 
-    it('posts profile actions and manual location search through authenticated APIs', async () => {
+    it('posts private Likes and Chocolate actions through the authenticated action API', async () => {
         fetchMock.mockResolvedValue({ ok: true, json: async () => ({ action: 'LIKE', mutualMatch: false }) });
         await api.recordProfileAction('profile-id', 'LIKE');
         expect(fetchMock.mock.calls[0][0]).toBe('https://api.example.test/discovery/profiles/profile-id/actions');
         expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toEqual({ action: 'LIKE' });
+        fetchMock.mockResolvedValue({ ok: true, json: async () => ({ action: 'CHOCOLATE', mutualMatch: false }) });
+        await api.recordProfileAction('profile-id', 'CHOCOLATE');
+        expect(JSON.parse(fetchMock.mock.calls[1][1].body)).toEqual({ action: 'CHOCOLATE' });
         fetchMock.mockResolvedValue({ ok: true, json: async () => [] });
-        await api.searchDiscoveryLocation({ latitude: 13, longitude: 80, locationLabel: 'Chennai', radiusKm: 50 });
-        expect(fetchMock.mock.calls[1][0]).toBe('https://api.example.test/discovery/location-search');
-        expect(fetchMock.mock.calls[1][1].headers.Authorization).toBe('Bearer secure-app-jwt');
+        await expect(api.searchDiscoveryLocation({ latitude: 13, longitude: 80, locationLabel: 'Chennai', radiusKm: 50 })).resolves.toEqual([]);
+        expect(fetchMock.mock.calls[2][0]).toBe('https://api.example.test/discovery/location-search');
+        expect(fetchMock.mock.calls[2][1].headers.Authorization).toBe('Bearer secure-app-jwt');
+        expect(JSON.parse(fetchMock.mock.calls[2][1].body)).toEqual({ latitude: 13, longitude: 80, locationLabel: 'Chennai', radiusKm: 50 });
+    });
+
+    it('posts direct user search to its authenticated endpoint without putting the query in the URL', async () => {
+        fetchMock.mockResolvedValue({ ok: true, json: async () => [] });
+        await expect(api.searchDirectDiscoveryUsers('+91 98765 43210')).resolves.toEqual([]);
+        expect(fetchMock).toHaveBeenCalledWith('https://api.example.test/discovery/direct-search', expect.objectContaining({
+            method: 'POST',
+            headers: expect.objectContaining({ Authorization: 'Bearer secure-app-jwt' }),
+            body: JSON.stringify({ query: '+91 98765 43210' }),
+        }));
     });
 
     it('loads authenticated feed, stats, matches, saved profiles and profile details', async () => {
@@ -371,5 +431,26 @@ describe('auth API integration', () => {
         fetchMock.mockResolvedValue({ ok: true, json: async () => ({ areaLabel: 'Chennai', radiusKm: 25 }) });
         await expect(api.getNearbyPreference()).resolves.toMatchObject({ radiusKm: 25 });
         expect(fetchMock.mock.calls[1][0]).toBe('https://api.example.test/discovery/nearby');
+    });
+
+    it('uses authenticated paginated discovery filters and social safety endpoints', async () => {
+        fetchMock.mockResolvedValue({ ok: true, json: async () => [] });
+        await api.getDiscoveryFeed('browse', 'books', 2, 15, { minAge: 25, maxAge: 40, genderIdentity: 'Woman' });
+        expect(fetchMock.mock.calls.at(-1)?.[0]).toBe('https://api.example.test/discovery/feed?mode=browse&query=books&minAge=25&maxAge=40&genderIdentity=Woman&page=2&pageSize=15');
+        await api.getIncomingDiscoveryChocolates();
+        expect(fetchMock.mock.calls.at(-1)?.[0]).toBe('https://api.example.test/discovery/chocolates/incoming?page=0&pageSize=30');
+        await api.getDiscoveryNotifications();
+        expect(fetchMock.mock.calls.at(-1)?.[0]).toBe('https://api.example.test/discovery/notifications?page=0&pageSize=30');
+        await api.markDiscoveryNotificationRead('notification-id');
+        expect(fetchMock.mock.calls.at(-1)?.[1]).toMatchObject({ method: 'POST', headers: expect.objectContaining({ Authorization: 'Bearer secure-app-jwt' }) });
+        await api.unmatchDiscoveryProfile('match-id');
+        expect(fetchMock.mock.calls.at(-1)?.[1].method).toBe('DELETE');
+        await api.blockDiscoveryProfile('profile-id');
+        expect(fetchMock.mock.calls.at(-1)?.[0]).toBe('https://api.example.test/discovery/profiles/profile-id/block');
+        await api.reportDiscoveryProfile('profile-id', { category: 'SAFETY_CONCERN', description: 'Please review this profile.' });
+        expect(JSON.parse(fetchMock.mock.calls.at(-1)?.[1].body)).toEqual({ category: 'SAFETY_CONCERN', description: 'Please review this profile.' });
+        await api.reorderProfilePhotos(['photo-1', 'photo-2']);
+        expect(fetchMock.mock.calls.at(-1)?.[0]).toBe('https://api.example.test/profile/photos/order');
+        expect(JSON.parse(fetchMock.mock.calls.at(-1)?.[1].body)).toEqual({ photoIds: ['photo-1', 'photo-2'] });
     });
 });

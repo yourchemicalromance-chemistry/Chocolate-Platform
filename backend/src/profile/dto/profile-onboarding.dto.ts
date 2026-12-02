@@ -1,4 +1,4 @@
-import { ArrayUnique, IsArray, IsIn, IsOptional, IsString, MaxLength, MinLength, IsUUID } from 'class-validator';
+import { ArrayMaxSize, ArrayUnique, IsArray, IsIn, IsOptional, IsString, MaxLength, MinLength, IsUUID } from 'class-validator';
 
 export const GENDERS = ['Woman', 'Man', 'Non-binary', 'Genderqueer', 'Another identity'] as const;
 export const MEETING = ['Women', 'Men', 'Non-binary People', 'Everyone', 'Prefer not to say'] as const;
@@ -15,8 +15,9 @@ export class UpdateBasicsDto {
   @IsOptional() @IsArray() @ArrayUnique() @IsIn(MEETING, { each: true }) interestedIn?: typeof MEETING[number][];
 }
 export class UpdateStoryDto {
-  @IsOptional() @IsString() @MinLength(1) @MaxLength(300) bio?: string;
+  @IsOptional() @IsString() @MaxLength(300) bio?: string | null;
   @IsOptional() @IsIn(PROMPTS) selectedPrompt?: typeof PROMPTS[number] | null;
+  @IsOptional() @IsString() @MaxLength(300) promptAnswer?: string | null;
   @IsOptional() @IsArray() @ArrayUnique() @IsIn(LANGUAGES, { each: true }) languages?: typeof LANGUAGES[number][];
 }
 export class UpdateChemistryDto {
@@ -26,3 +27,4 @@ export class UpdateChemistryDto {
   @IsOptional() @IsArray() @ArrayUnique() @IsIn(CONVERSATION_STYLES, { each: true }) conversationStyles?: typeof CONVERSATION_STYLES[number][];
 }
 export class AddProfilePhotoDto { @IsUUID() assetId!: string; }
+export class ReorderProfilePhotosDto { @IsArray() @ArrayUnique() @ArrayMaxSize(5) @IsUUID('4', { each: true }) photoIds!: string[]; }

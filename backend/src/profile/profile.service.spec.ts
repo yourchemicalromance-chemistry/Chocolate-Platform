@@ -140,7 +140,7 @@ function createOnboardingStore() {
       lifestyles: list('profileLifestyle'),
       values: list('profileValue'),
       conversationStyles: list('profileConversationStyle'),
-      photos: (photos.get(where.userId) ?? []).map(photo => ({
+      photos: [...(photos.get(where.userId) ?? [])].sort((a, b) => a.position - b.position).map(photo => ({
         ...photo,
         asset: { processingStatus: assets.get(photo.assetId)?.processingStatus },
       })),
@@ -166,6 +166,12 @@ function createOnboardingStore() {
     mediaAsset: { findUnique: vi.fn(async ({ where }: any) => assets.get(where.id) ?? null) },
     profilePhoto: {
       count: vi.fn(async ({ where }: any) => (photos.get(where.userId) ?? []).length),
+      findMany: vi.fn(async ({ where, orderBy }: any) => [...(photos.get(where.userId) ?? [])].sort((a, b) => orderBy?.position === 'asc' ? a.position - b.position : 0)),
+      update: vi.fn(async ({ where, data }: any) => {
+        const found = [...photos.values()].flat().find(photo => photo.id === where.id);
+        if (!found) throw new Error('photo missing');
+        Object.assign(found, data); return found;
+      }),
       create: vi.fn(async ({ data }: any) => {
         const created = { id: `photo-${++photoSequence}`, ...data };
         photos.set(data.userId, [...(photos.get(data.userId) ?? []), created]);
@@ -199,7 +205,7 @@ describe('ProfileService three-screen profile creation', () => {
       displayName: 'Ava', genderIdentity: 'Woman', interestedIn: ['Women'],
     } as never);
     await service.updateStory('owner-a', {
-      bio: 'I love quiet mornings.', selectedPrompt: 'My ideal weekend looks like...', languages: ['English', 'Tamil'],
+      bio: 'I love quiet mornings.', selectedPrompt: 'My ideal weekend looks like...', promptAnswer: 'A long walk and a late breakfast.', languages: ['English', 'Tamil'],
     } as never);
     store.assets.set('asset-a', {
       userId: 'owner-a', type: MediaType.PROFILE_PHOTO,
@@ -213,6 +219,7 @@ describe('ProfileService three-screen profile creation', () => {
     await expect(service.getOnboarding('owner-a')).resolves.toMatchObject({
       displayName: 'Ava', genderIdentity: 'Woman', interestedIn: ['Women'],
       bio: 'I love quiet mornings.', selectedPrompt: 'My ideal weekend looks like...',
+      promptAnswer: 'A long walk and a late breakfast.',
       languages: ['English', 'Tamil'], storedLanguages: ['English', 'Tamil'],
       interests: ['Music', 'Travel'], lifestyles: ['Active'], values: ['Honesty'],
       conversationStyles: ['Playful banter'], completed: false,
@@ -236,6 +243,20 @@ describe('ProfileService three-screen profile creation', () => {
       interests: ['Travel'], lifestyles: ['Active'], values: ['Honesty'],
       conversationStyles: ['Playful banter'],
     });
+  });
+
+  it('reorders the complete owned photo set without changing main-photo identity', async () => {
+    const store = createOnboardingStore();
+    store.assets.set('asset-a', { userId: 'owner-a', type: MediaType.PROFILE_PHOTO, processingStatus: MediaProcessingStatus.READY });
+    store.assets.set('asset-b', { userId: 'owner-a', type: MediaType.PROFILE_PHOTO, processingStatus: MediaProcessingStatus.READY });
+    await store.service.addPhoto('owner-a', 'asset-a');
+    await store.service.addPhoto('owner-a', 'asset-b');
+    await store.service.reorderPhotos('owner-a', ['photo-2', 'photo-1']);
+    await expect(store.service.listPhotos('owner-a')).resolves.toMatchObject([
+      { id: 'photo-2', position: 0, isMain: false },
+      { id: 'photo-1', position: 1, isMain: true },
+    ]);
+    await expect(store.service.reorderPhotos('owner-a', ['photo-2'])).rejects.toBeInstanceOf(BadRequestException);
   });
 
   it('isolates each profile and rejects attaching another user’s photo asset', async () => {

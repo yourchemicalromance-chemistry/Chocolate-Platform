@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { validate } from 'class-validator';
-import { DiscoveryFeedQueryDto, DiscoveryPaginationDto, LocationSearchDto, NearbyDiscoveryDto, ProfileActionDto } from './discovery.dto.js';
+import { DirectUserSearchDto, DiscoveryFeedQueryDto, DiscoveryPaginationDto, LocationSearchDto, NearbyDiscoveryDto, ProfileActionDto } from './discovery.dto.js';
 
 describe('Discovery request validation', () => {
   it('accepts only the supported nearby radius values and valid coordinates', async () => {
@@ -17,6 +17,10 @@ describe('Discovery request validation', () => {
     const dto = Object.assign(new ProfileActionDto(), { action: 'BOOST' });
     expect(await validate(dto)).not.toHaveLength(0);
   });
+  it('accepts Chocolate and rejects new legacy Super Like actions', async () => {
+    expect(await validate(Object.assign(new ProfileActionDto(), { action: 'CHOCOLATE' }))).toHaveLength(0);
+    expect(await validate(Object.assign(new ProfileActionDto(), { action: 'SUPER_LIKE' }))).not.toHaveLength(0);
+  });
   it('bounds feed, match and saved-profile pagination', async () => {
     const invalidFeed = Object.assign(new DiscoveryFeedQueryDto(), { mode: 'nearby', page: 10, pageSize: 31 });
     const invalidOther = Object.assign(new DiscoveryPaginationDto(), { page: -1, pageSize: 100 });
@@ -29,6 +33,12 @@ describe('Discovery request validation', () => {
     }
     expect(await validate(new DiscoveryFeedQueryDto())).not.toHaveLength(0);
     expect(await validate(Object.assign(new DiscoveryFeedQueryDto(), { mode: 'nearby' }))).not.toHaveLength(0);
+  });
+
+  it('bounds direct-search input without rejecting invalid numbers as account lookups', async () => {
+    expect(await validate(Object.assign(new DirectUserSearchDto(), { query: '9876543210' }))).toHaveLength(0);
+    expect(await validate(Object.assign(new DirectUserSearchDto(), { query: 'x'.repeat(81) }))).not.toHaveLength(0);
+    expect(await validate(Object.assign(new DirectUserSearchDto(), { query: 1234567890 }))).not.toHaveLength(0);
   });
 });
 import 'reflect-metadata';

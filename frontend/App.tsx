@@ -34,10 +34,11 @@ import { ChocolateLoginScreen } from './Chocolate/app/ChocolateLoginScreen';
 import { ChocolatePasswordRecoveryFlow } from './Chocolate/app/ChocolatePasswordRecoveryFlow';
 import { LocationSearchScreen } from './Chocolate/app/LocationSearchScreen';
 import { NearbyScreen } from './Chocolate/app/NearbyScreen';
-import { signup as signupApi, login as loginApi, googleAuth as googleAuthApi, getAccessToken, getAccountStatus, logout, uploadMedia, createVerificationSession, getVideoReviewAccess, getVideoVerificationStatus, saveDatingIntents, saveDiscoveryModes, getDatingIntents, getDiscoveryModes, getOnboardingProfile, saveProfileBasics, saveProfileStory, saveProfileChemistry, attachProfilePhoto, setMainProfilePhoto, removeProfilePhoto, completeProfile, getDiscoveryPrivacy, updateDiscoveryPrivacy, subscribeToAuthenticationExpiry, isAuthenticationExpiredError, type OnboardingProfile, type DiscoveryProfile, type DiscoveryMode } from './auth-api';
+import { signup as signupApi, login as loginApi, googleAuth as googleAuthApi, getAccessToken, getAccountStatus, logout, uploadMedia, createVerificationSession, getVideoReviewAccess, getVideoVerificationStatus, saveDatingIntents, saveDiscoveryModes, getDatingIntents, getDiscoveryModes, getOnboardingProfile, saveProfileBasics, saveProfileStory, saveProfileChemistry, attachProfilePhoto, setMainProfilePhoto, removeProfilePhoto, completeProfile, getDiscoveryPrivacy, updateDiscoveryPrivacy, subscribeToAuthenticationExpiry, isAuthenticationExpiredError, type OnboardingProfile, type DiscoveryMode } from './auth-api';
 import { resolvePostLoginScreen } from './post-login-routing';
 import { ChocolateVideoVerificationStatusScreen } from './Chocolate/app/ChocolateVideoVerificationStatusScreen';
 import { ChocolateVideoReviewScreen } from './Chocolate/app/ChocolateVideoReviewScreen';
+import { ChocolateKismatScreen } from './Chocolate/app/ChocolateKismatScreen';
 
 
 import {
@@ -61,11 +62,13 @@ import { UserDashboardScreen as ChocolateUserDashboardScreen } from './Chocolate
 import { restoreLanguage } from './Chocolate/localization';
 import { useIdTokenAuthRequest } from 'expo-auth-session/providers/google';
 import { hasGoogleClientIdForPlatform, type GoogleOAuthClientIds } from './google-auth-config';
+import { clearNearbySearchContext, type DiscoverySearchResultSet } from './discovery-search';
 
 import { ProfileBasicsScreen } from './Chocolate/app/ChocolateProfileBasicsScreen';
 import { ProfileBasicsScreen2 } from './Chocolate/app/ChocolateProfileBasicsScreen2';
 import { ProfileBasicsScreen3 } from './Chocolate/app/ChocolateProfileBasicsScreen3';
 import { ChocolateProfileExperienceScreen } from './Chocolate/app/ChocolateProfileExperienceScreen';
+import { ChocolateSavedProfilesScreen } from './Chocolate/app/ChocolateSavedProfilesScreen';
 
 type Screen =
   | 'landing'
@@ -79,6 +82,7 @@ type Screen =
   | 'login'
   | 'forgotPassword'
   | 'userDashboard'
+  | 'kismat'
   | 'videoVerificationStatus'
   | 'videoReviews'
   | 'discover'
@@ -87,6 +91,7 @@ type Screen =
   | 'privacyLock'
   | 'dashboardFilter'
   | 'myProfile'
+  | 'savedProfiles'
   | 'profileDetail';
 
 function alertUnlessSessionExpired(title: string, error: unknown): void {
@@ -168,7 +173,8 @@ function AppContent({ googleAuthConfigured, googleAuth, authRecoveryCount }: { g
   });
 
   const [screen, setScreen] = useState<Screen>('landing');
-  const [activeDiscoveryMode, setActiveDiscoveryMode] = useState('Algorithmic Recommendations');
+  const [activeDiscoveryMode, setActiveDiscoveryMode] = useState('Algorithmic');
+  const [kismatPreviousMode, setKismatPreviousMode] = useState<DiscoveryMode>('algorithmic');
   const [selectedProfileId, setSelectedProfileId] = useState<string | null>(null);
   const [registeredEmail, setRegisteredEmail] = useState('');
   const [emailInitiallyVerified, setEmailInitiallyVerified] = useState(false);
@@ -222,7 +228,7 @@ function AppContent({ googleAuthConfigured, googleAuth, authRecoveryCount }: { g
     const latestVerification = verifications[0];
     setVideoReviewPending(latestVerification?.status === 'PENDING' || latestVerification?.status === 'MANUAL_REVIEW');
     screenHistory.current = [];
-    setActiveDiscoveryMode(mode === 'browse' ? 'Self Search / Browse' : mode === 'kismat' ? 'KISMAT' : 'Algorithmic Recommendations');
+    setActiveDiscoveryMode(mode === 'browse' ? 'Browse' : 'Algorithmic');
     setScreen(resolvePostLoginScreen({ emailVerified: true, profile, intents, modes: mode ? [mode] : [], verifications }));
   }, []);
 
@@ -263,7 +269,7 @@ function AppContent({ googleAuthConfigured, googleAuth, authRecoveryCount }: { g
           setOnboardingProfile(profile);
           const latestVerification = verifications[0];
           setVideoReviewPending(latestVerification?.status === 'PENDING' || latestVerification?.status === 'MANUAL_REVIEW');
-          setActiveDiscoveryMode(mode === 'browse' ? 'Self Search / Browse' : mode === 'kismat' ? 'KISMAT' : 'Algorithmic Recommendations');
+          setActiveDiscoveryMode(mode === 'browse' ? 'Browse' : 'Algorithmic');
           setScreen(resolvePostLoginScreen({ emailVerified: account.emailVerified, profile, intents, modes: mode ? [mode] : [], verifications }));
         })
         .catch((error: unknown) => {
@@ -312,6 +318,11 @@ function AppContent({ googleAuthConfigured, googleAuth, authRecoveryCount }: { g
     setScreen(nextScreen);
   }, [screen]);
 
+  const openKismat = useCallback((previousMode: DiscoveryMode) => {
+    setKismatPreviousMode(previousMode === 'kismat' ? 'algorithmic' : previousMode);
+    navigateTo('kismat');
+  }, [navigateTo]);
+
   const openDiscover = useCallback((profileId?: string) => {
     setSelectedProfileId(profileId ?? null);
     navigateTo('profileDetail');
@@ -340,16 +351,48 @@ function AppContent({ googleAuthConfigured, googleAuth, authRecoveryCount }: { g
       neighbourhoodLockEnabled: false,
       areaExclusionEnabled: false,
       undiscoverableEnabled: false,
-      excludedArea: '',
+      areaExclusionZones: [],
     });
-  const [pendingDiscoveryProfiles, setPendingDiscoveryProfiles] = useState<DiscoveryProfile[] | undefined>();
-  useEffect(() => {
-    if (screen !== 'privacyLock') return;
-    let active = true;
-    void getDiscoveryPrivacy().then(saved => { if (active) setPrivacyLockSettings({ ...saved, excludedArea: saved.excludedArea ?? '' }); })
-      .catch(error => alertUnlessSessionExpired('Unable to load privacy settings', error));
-    return () => { active = false; };
-  }, [screen]);
+  const [privacySettingsLoading, setPrivacySettingsLoading] = useState(false);
+  const [privacySettingsError, setPrivacySettingsError] = useState('');
+  const [pendingDiscoverySearch, setPendingDiscoverySearch] = useState<DiscoverySearchResultSet | undefined>();
+  const [nearbyPreferenceCleared, setNearbyPreferenceCleared] = useState(false);
+  const saveDiscoverySearchResults = useCallback((result: DiscoverySearchResultSet | undefined) => {
+    if (!result) return;
+    setPendingDiscoverySearch(result);
+    if (result.source === 'nearby') setNearbyPreferenceCleared(false);
+  }, []);
+  const clearNearbySearch = useCallback(() => {
+    setNearbyPreferenceCleared(true);
+    setPendingDiscoverySearch(clearNearbySearchContext);
+  }, []);
+  const clearActiveDiscoverySearch = useCallback(() => {
+    setPendingDiscoverySearch(undefined);
+  }, []);
+  const loadPrivacySettings = useCallback(async () => {
+    setPrivacySettingsLoading(true);
+    setPrivacySettingsError('');
+    try {
+      const saved = await getDiscoveryPrivacy();
+      setPrivacyLockSettings({
+        contactLockEnabled: saved.contactLockEnabled,
+        neighbourhoodLockEnabled: saved.neighbourhoodLockEnabled,
+        areaExclusionEnabled: saved.areaExclusionEnabled,
+        undiscoverableEnabled: saved.undiscoverableEnabled,
+        areaExclusionZones: saved.areaExclusionZones ?? [],
+      });
+    } catch (error) {
+      setPrivacySettingsError(error instanceof Error ? error.message : 'Unable to load saved privacy choices.');
+    } finally {
+      setPrivacySettingsLoading(false);
+    }
+  }, []);
+  const openPrivacySettings = useCallback(() => {
+    setPrivacySettingsLoading(true);
+    setPrivacySettingsError('');
+    navigateTo('privacyLock');
+    void loadPrivacySettings();
+  }, [loadPrivacySettings, navigateTo]);
 
   const isModalVisible = screen === 'signup' || screen === 'login' || screen === 'forgotPassword';
 
@@ -437,7 +480,7 @@ function AppContent({ googleAuthConfigured, googleAuth, authRecoveryCount }: { g
       <DiscoveryModeScreen
         onContinue={async (mode) => {
           await saveDiscoveryModes(mode);
-          setActiveDiscoveryMode(mode === 'browse' ? 'Self Search / Browse' : mode === 'kismat' ? 'KISMAT' : 'Algorithmic Recommendations');
+          setActiveDiscoveryMode(mode === 'browse' ? 'Browse' : 'Algorithmic');
           navigateTo('profileBasics');
         }}
       />
@@ -527,6 +570,14 @@ function AppContent({ googleAuthConfigured, googleAuth, authRecoveryCount }: { g
     return <ChocolateProfileExperienceScreen key="my-profile" mode="mine" onBack={goBack} />;
   }
 
+  if (screen === 'savedProfiles') {
+    return <ChocolateSavedProfilesScreen onBack={goBack} onOpenProfile={openDiscover} />;
+  }
+
+  if (screen === 'kismat') {
+    return <ChocolateKismatScreen onBack={goBack} previousMode={kismatPreviousMode} />;
+  }
+
   if (screen === 'profileDetail') {
     return <ChocolateProfileExperienceScreen key={selectedProfileId ?? 'missing-profile'} mode="other" targetId={selectedProfileId ?? undefined} onBack={goBack} />;
   }
@@ -557,17 +608,21 @@ function AppContent({ googleAuthConfigured, googleAuth, authRecoveryCount }: { g
           });
         }}
         onOpenNearby={() => navigateTo('nearby')}
+        onOpenKismat={openKismat}
+        onDiscoveryModeChange={setActiveDiscoveryMode}
         onOpenProfile={() => navigateTo('myProfile')}
         onOpenOtherProfile={(profileId) => openDiscover(profileId)}
+        onOpenSavedProfiles={() => navigateTo('savedProfiles')}
         onOpenLocationSearch={() => navigateTo('locationSearch')}
-        onOpenPrivacyLock={() => navigateTo('privacyLock')}
+        onOpenPrivacyLock={openPrivacySettings}
         onOpenDashboardFilter={(filterType) => {
           setActiveDashboardFilter(filterType);
           navigateTo('dashboardFilter');
         }}
         activeDiscoveryMode={activeDiscoveryMode}
         activeSearchIntent={activeSearchIntent}
-        initialDiscoveryProfiles={pendingDiscoveryProfiles}
+        initialDiscoverySearch={pendingDiscoverySearch}
+        onReturnToNormalFeed={clearActiveDiscoverySearch}
         isVideoReviewer={isVideoReviewer}
         videoReviewPending={videoReviewPending}
         onOpenVideoVerification={() => navigateTo('videoVerificationStatus')}
@@ -588,7 +643,7 @@ function AppContent({ googleAuthConfigured, googleAuth, authRecoveryCount }: { g
         const latestVerification = verifications[0];
         setVideoReviewPending(latestVerification?.status === 'PENDING' || latestVerification?.status === 'MANUAL_REVIEW');
         screenHistory.current = [];
-        setActiveDiscoveryMode(mode === 'browse' ? 'Self Search / Browse' : mode === 'kismat' ? 'KISMAT' : 'Algorithmic Recommendations');
+        setActiveDiscoveryMode(mode === 'browse' ? 'Browse' : 'Algorithmic');
         setScreen(resolvePostLoginScreen({ emailVerified: emailInitiallyVerified, profile, intents, modes: mode ? [mode] : [], verifications }));
       }}
     />
@@ -609,7 +664,13 @@ function AppContent({ googleAuthConfigured, googleAuth, authRecoveryCount }: { g
         onSelect={(option) => { void (async () => {
           try {
             if (activeDashboardFilter === 'discovery') {
-              const ids: Record<string, DiscoveryMode> = { 'Algorithmic Recommendations': 'algorithmic', 'Self Search / Browse': 'browse', KISMAT: 'kismat' };
+              if (option === 'Kismat') {
+                const previous = activeDiscoveryMode === 'Browse' ? 'browse' : activeDiscoveryMode === 'Kismat' ? 'algorithmic' : 'algorithmic';
+                setKismatPreviousMode(previous);
+                setScreen('kismat');
+                return;
+              }
+              const ids: Record<string, DiscoveryMode> = { Algorithmic: 'algorithmic', Browse: 'browse', Kismat: 'kismat' };
               const id = ids[option]; if (!id) throw new Error('Unknown discovery mode.');
               await saveDiscoveryModes(id); setActiveDiscoveryMode(option);
             } else {
@@ -625,11 +686,17 @@ function AppContent({ googleAuthConfigured, googleAuth, authRecoveryCount }: { g
   }
 
   if (screen === 'nearby') {
-    return <NearbyScreen onBack={goBack} onResults={setPendingDiscoveryProfiles} />;
+    return <NearbyScreen
+      onBack={goBack}
+      onResults={saveDiscoverySearchResults}
+      onClearNearbySearch={clearNearbySearch}
+      activeSearch={pendingDiscoverySearch}
+      nearbyPreferenceCleared={nearbyPreferenceCleared}
+    />;
   }
 
   if (screen === 'locationSearch') {
-    return <LocationSearchScreen onBack={goBack} onResults={setPendingDiscoveryProfiles} />;
+    return <LocationSearchScreen onBack={goBack} onResults={saveDiscoverySearchResults} activeSearch={pendingDiscoverySearch} />;
   }
 
   if (screen === 'privacyLock') {
@@ -638,9 +705,20 @@ function AppContent({ googleAuthConfigured, googleAuth, authRecoveryCount }: { g
         onBack={goBack}
         settings={privacyLockSettings}
         onSettingsChange={setPrivacyLockSettings}
+        loading={privacySettingsLoading}
+        loadError={privacySettingsError}
+        onRetryLoad={() => { void loadPrivacySettings(); }}
         onSaveSettings={async (settings, extra) => {
-          await updateDiscoveryPrivacy({ ...settings, excludedArea: settings.excludedArea || null, ...extra });
-          setPrivacyLockSettings(settings);
+          const saved = await updateDiscoveryPrivacy({ ...settings, ...extra });
+          const persistedSettings: PrivacyLockSettings = {
+            contactLockEnabled: saved.contactLockEnabled,
+            neighbourhoodLockEnabled: saved.neighbourhoodLockEnabled,
+            areaExclusionEnabled: saved.areaExclusionEnabled,
+            undiscoverableEnabled: saved.undiscoverableEnabled,
+            areaExclusionZones: saved.areaExclusionZones ?? [],
+          };
+          setPrivacyLockSettings(persistedSettings);
+          return persistedSettings;
         }}
       />
     );
