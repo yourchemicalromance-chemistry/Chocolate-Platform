@@ -1,9 +1,43 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { areMeetingPreferencesCompatible, DiscoveryPrivacyService, normalizeContact, validateContactLockSecret } from './discovery-privacy.service.js';
+import { areDiscoveryPreferencesCompatible, areMeetingPreferencesCompatible, DiscoveryPrivacyService, normalizeContact, resolveEffectiveDiscoveryGenderPreference, validateContactLockSecret } from './discovery-privacy.service.js';
+const AUTHORIZED_SYNTHETIC_PROFILE_VIEWER_ID = '00000000-0000-4000-8000-000000000001';
 import { ServiceUnavailableException } from '@nestjs/common';
 
 describe('DiscoveryPrivacyService', () => {
-  afterEach(() => { delete process.env.CONTACT_LOCK_HMAC_SECRET; });
+  it('applies temporary gender selection while preserving candidate-side meeting preference', () => {
+    const candidate = (gender: string, preferences: string[]) => areDiscoveryPreferencesCompatible(['Women'], 'Man', preferences, gender, [gender]);
+    expect(candidate('Man', ['Men'])).toBe(true);
+    expect(candidate('Woman', ['Men'])).toBe(true);
+    expect(candidate('Non-binary', ['Men'])).toBe(true);
+    expect(candidate('Man', ['Everyone'])).toBe(true);
+    expect(candidate('Man', ['Women'])).toBe(false);
+    expect(areDiscoveryPreferencesCompatible(['Women'], 'Man', ['Men'], 'Woman', ['Man'])).toBe(false);
+    expect(areDiscoveryPreferencesCompatible(['Women'], 'Man', ['Women'], 'Woman', ['Man'])).toBe(false);
+  });
+  it('uses saved bilateral meeting preferences when the temporary selection is Any', () => {
+    expect(areDiscoveryPreferencesCompatible(['Women'], 'Man', ['Men'], 'Woman')).toBe(true);
+    expect(areDiscoveryPreferencesCompatible(['Men'], 'Man', ['Men'], 'Woman')).toBe(false);
+  });
+  it.each([
+    ['Women', ['Man'], true, 'Man', ['Everyone'], true],
+    ['Women', [], true, 'Woman', ['Men'], true],
+    ['Women', [], true, 'Man', ['Men'], true],
+    ['Men', ['Woman'], true, 'Woman', ['Men'], true],
+    ['Everyone', ['Man'], true, 'Man', ['Men'], true],
+    ['Women', ['Man'], false, 'Man', ['Men'], true],
+    ['Women', [], false, 'Woman', ['Men'], true],
+    ['Women', [], false, 'Man', ['Women'], false],
+  ])('resolves saved %s and dashboard identities %j (applied=%s) for candidate %s', (saved, selected, applied, targetGender, targetPreference, expected) => {
+    const matches = areDiscoveryPreferencesCompatible([saved], 'Man', targetPreference, targetGender, selected, applied);
+    expect(matches).toBe(expected);
+  });
+  it('treats explicit dashboard Any as an override while preserving candidate reciprocity', () => {
+    expect(resolveEffectiveDiscoveryGenderPreference(['Women'], [], true)).toEqual({ source: 'dashboard', value: ['Everyone'] });
+    expect(areDiscoveryPreferencesCompatible(['Women'], 'Man', ['Men'], 'Man', [], true)).toBe(true);
+    expect(areDiscoveryPreferencesCompatible(['Women'], 'Man', ['Women'], 'Man', [], true)).toBe(false);
+    expect(areDiscoveryPreferencesCompatible(['Women'], 'Man', ['Men'], 'Woman', [], false)).toBe(true);
+  });
+  afterEach(() => { delete process.env.CONTACT_LOCK_HMAC_SECRET; delete process.env.SYNTHETIC_PROFILE_VIEWER_USER_IDS; });
   it('normalizes emails and phone values for matching without retaining raw input', () => {
     expect(normalizeContact(' Ada@Example.test ')).toBe('email:ada@example.test');
     expect(normalizeContact('+91 (98765) 43210')).toBe('phone:+919876543210');
@@ -46,14 +80,17 @@ describe('DiscoveryPrivacyService', () => {
   it('keeps general self-profile visibility unchanged', async () => {
     const userBlockFind = vi.fn();
     const profileFind = vi.fn();
+    const userFind = vi.fn().mockResolvedValue({ isSynthetic: false });
     const service = new DiscoveryPrivacyService({
       userBlock: { findFirst: userBlockFind },
       profile: { findUnique: profileFind },
+      user: { findUnique: userFind },
     } as never);
 
     await expect(service.canAccessProfile('viewer-id', 'viewer-id')).resolves.toBe(true);
     expect(userBlockFind).not.toHaveBeenCalled();
     expect(profileFind).not.toHaveBeenCalled();
+    expect(userFind).toHaveBeenCalledExactlyOnceWith({ where: { id: 'viewer-id' }, select: { isSynthetic: true } });
   });
   it('uses server-side visibility filters before authorizing profile media', async () => {
     process.env.CONTACT_LOCK_HMAC_SECRET = 'r4ndom-long-contact-secret-material-9X!q';
@@ -77,6 +114,75 @@ describe('DiscoveryPrivacyService', () => {
     expect(sql).toContain("'AGE_INTERVIEW_VIDEO'");
     expect(sql).toContain("'PROFILE_PHOTO'");
   });
+  it('allows synthetic profile detail and media visibility only for the one authorized viewer', async () => {
+    process.env.CONTACT_LOCK_HMAC_SECRET = 'r4ndom-long-contact-secret-material-9X!q';
+    const adult = new Date(); adult.setFullYear(adult.getFullYear() - 30);
+    const base = {
+      completedAt: new Date(), displayName: 'Profile', genderIdentity: 'Woman', interestedIn: [{ value: 'Everyone' }],
+      owner: { accountStatus: 'ACTIVE', dateOfBirth: adult, email: null, mobileNumber: null, isSynthetic: false, humanVerifications: [{ id: 'verified' }] },
+      photos: [{ id: 'photo' }],
+    };
+    const profiles = (viewerId: string) => vi.fn(async ({ where }: { where: { userId: string } }) =>
+      where.userId === viewerId ? base : { ...base, owner: { ...base.owner, isSynthetic: true } },
+    );
+    const rawDenied = vi.fn(async () => [{ allowed: true }]);
+    const deniedService = new DiscoveryPrivacyService({
+      userBlock: { findFirst: vi.fn().mockResolvedValue(null) }, profile: { findUnique: profiles('ordinary-viewer') }, $queryRaw: rawDenied,
+    } as never);
+    await expect(deniedService.canAccessProfile('ordinary-viewer', 'synthetic-profile')).resolves.toBe(false);
+    expect(rawDenied).not.toHaveBeenCalled();
+
+    const rawAllowed = vi.fn(async () => [{ allowed: true }]);
+    process.env.SYNTHETIC_PROFILE_VIEWER_USER_IDS = AUTHORIZED_SYNTHETIC_PROFILE_VIEWER_ID;
+    const allowedService = new DiscoveryPrivacyService({
+      userBlock: { findFirst: vi.fn().mockResolvedValue(null) }, profile: { findUnique: profiles(AUTHORIZED_SYNTHETIC_PROFILE_VIEWER_ID) }, $queryRaw: rawAllowed,
+    } as never);
+    await expect(allowedService.canAccessProfile(AUTHORIZED_SYNTHETIC_PROFILE_VIEWER_ID, 'synthetic-profile')).resolves.toBe(true);
+    expect(rawAllowed).toHaveBeenCalledOnce();
+  });
+  it('applies the batch QA exception to direct profile and media eligibility without verification records', async () => {
+    process.env.CONTACT_LOCK_HMAC_SECRET = 'r4ndom-long-contact-secret-material-9X!q';
+    process.env.SYNTHETIC_PROFILE_VIEWER_USER_IDS = AUTHORIZED_SYNTHETIC_PROFILE_VIEWER_ID;
+    const adult = new Date(); adult.setFullYear(adult.getFullYear() - 30);
+    const viewer = {
+      completedAt: new Date(), genderIdentity: 'Woman', interestedIn: [{ value: 'Everyone' }],
+      owner: { accountStatus: 'ACTIVE', dateOfBirth: adult, email: null, mobileNumber: null, isSynthetic: false },
+    };
+    const target = {
+      completedAt: new Date(), displayName: 'Synthetic QA', genderIdentity: 'Man', interestedIn: [{ value: 'Everyone' }],
+      owner: { accountStatus: 'ACTIVE', dateOfBirth: adult, isSynthetic: true, syntheticBatchId: 'chocolate-discovery-60-v1', humanVerifications: [] },
+      photos: [{ id: 'ready-photo' }],
+    };
+    const profileFind = vi.fn(async ({ where }: { where: { userId: string } }) => where.userId === AUTHORIZED_SYNTHETIC_PROFILE_VIEWER_ID ? viewer : target);
+    const raw = vi.fn(async (_query: TemplateStringsArray, ..._values: unknown[]) => [{ allowed: true }]);
+    const service = new DiscoveryPrivacyService({
+      userBlock: { findFirst: vi.fn().mockResolvedValue(null) }, profile: { findUnique: profileFind }, $queryRaw: raw,
+    } as never);
+    await expect(service.canAccessProfile(AUTHORIZED_SYNTHETIC_PROFILE_VIEWER_ID, 'synthetic-target')).resolves.toBe(true);
+    expect(target.owner.humanVerifications).toEqual([]);
+    expect(raw.mock.calls[0][0].join(' ')).toContain('u."syntheticBatchId"');
+    expect(raw.mock.calls[0]).toContain(true);
+    expect(raw.mock.calls[0]).toContain('chocolate-discovery-60-v1');
+
+    const wrongBatch = { ...target, owner: { ...target.owner, syntheticBatchId: 'another-batch' } };
+    const deniedRaw = vi.fn(async () => [{ allowed: true }]);
+    const denied = new DiscoveryPrivacyService({
+      userBlock: { findFirst: vi.fn().mockResolvedValue(null) },
+      profile: { findUnique: vi.fn(async ({ where }: { where: { userId: string } }) => where.userId === AUTHORIZED_SYNTHETIC_PROFILE_VIEWER_ID ? viewer : wrongBatch) },
+      $queryRaw: deniedRaw,
+    } as never);
+    await expect(denied.canAccessProfile(AUTHORIZED_SYNTHETIC_PROFILE_VIEWER_ID, 'synthetic-target')).resolves.toBe(false);
+    expect(deniedRaw).not.toHaveBeenCalled();
+  });
+  it('does not allow synthetic accounts to view genuine profiles', async () => {
+    const adult = new Date(); adult.setFullYear(adult.getFullYear() - 30);
+    const syntheticViewer = { completedAt: new Date(), interestedIn: [{ value: 'Everyone' }], genderIdentity: 'Woman', owner: { accountStatus: 'ACTIVE', dateOfBirth: adult, isSynthetic: true } };
+    const service = new DiscoveryPrivacyService({
+      userBlock: { findFirst: vi.fn().mockResolvedValue(null) },
+      profile: { findUnique: vi.fn().mockResolvedValue(syntheticViewer) },
+    } as never);
+    await expect(service.canAccessProfile('synthetic-account', 'genuine-account')).resolves.toBe(false);
+  });
   it('hides a profile immediately when either user has blocked the other', async () => {
     const profileFind = vi.fn();
     const service = new DiscoveryPrivacyService({
@@ -91,6 +197,17 @@ describe('DiscoveryPrivacyService', () => {
     expect(areMeetingPreferencesCompatible(['Everyone'], 'Woman', ['Women'], 'Woman')).toBe(true);
     expect(areMeetingPreferencesCompatible(['Men'], 'Woman', ['Women'], 'Man')).toBe(true);
     expect(areMeetingPreferencesCompatible(['Women'], 'Woman', ['Men'], 'Woman')).toBe(false);
+  });
+  it('keeps bilateral compatibility independent of sexual orientation', () => {
+    const viewer = { genderIdentity: 'Woman', interestedIn: ['Men'], sexualOrientation: 'LESBIAN' };
+    const target = { genderIdentity: 'Man', interestedIn: ['Women'], sexualOrientation: 'GAY' };
+    const compatible = () => areMeetingPreferencesCompatible(viewer.interestedIn, viewer.genderIdentity, target.interestedIn, target.genderIdentity);
+    expect(compatible()).toBe(true);
+    viewer.sexualOrientation = 'PREFER_NOT_TO_SAY';
+    target.sexualOrientation = 'ANOTHER';
+    expect(compatible()).toBe(true);
+    target.interestedIn = ['Men'];
+    expect(compatible()).toBe(false);
   });
   it.each([
     ['inactive account', { accountStatus: 'SUSPENDED' }, {}],

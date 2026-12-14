@@ -58,6 +58,25 @@ describe('auth API integration', () => {
         }));
     });
 
+    it.each(['serious', 'casual', 'flirting', 'exploring', 'marriage'] as const)('sends intent %s and age bounds to the discovery snapshot API', async intent => {
+        fetchMock.mockResolvedValue({ ok: true, json: async () => ({
+            snapshotId: 'snapshot-id', profiles: [], nextCursor: null, exhausted: true, positionOrdinal: 0, positionRevision: 0,
+        }) });
+        await api.startDiscoveryFeedSnapshot({
+            mode: 'algorithmic', intent, pageSize: 30,
+            filters: { minAge: 25, maxAge: 35 }, action: 'refresh', requestId: 'request-id-12345678',
+        });
+
+        const expectedBody = {
+            mode: 'algorithmic', intent, minAge: 25, maxAge: 35,
+            pageSize: 30, action: 'refresh', requestId: 'request-id-12345678',
+        };
+        expect(fetchMock).toHaveBeenCalledWith('https://api.example.test/discovery/feed-snapshots', expect.objectContaining({
+            method: 'POST',
+            body: JSON.stringify(expectedBody),
+        }));
+    });
+
     it('posts the entered code and returns verification success', async () => {
         fetchMock.mockResolvedValue({ ok: true, json: async () => ({ verified: true, emailVerified: true }) });
         await expect(api.verifyEmailOtp('123456')).resolves.toEqual({ verified: true, emailVerified: true });
@@ -137,6 +156,51 @@ describe('auth API integration', () => {
         ]);
     });
 
+    it('requests a discovery feed with both the saved mode and requested intent', async () => {
+        fetchMock.mockResolvedValueOnce({ ok: true, json: async () => [] });
+        await expect(api.getDiscoveryFeed('browse', undefined, 0, 30, {}, 'serious')).resolves.toEqual([]);
+        const requestUrl = new URL(fetchMock.mock.calls[0][0]);
+        expect(requestUrl.pathname).toBe('/discovery/feed');
+        expect(requestUrl.searchParams.get('mode')).toBe('browse');
+        expect(requestUrl.searchParams.get('intent')).toBe('serious');
+    });
+
+    it('starts and continues an authenticated persistent feed snapshot with opaque continuation tokens', async () => {
+        const page = { snapshotId: 'snapshot-id', profiles: [], nextCursor: 'opaque-cursor', exhausted: false, positionOrdinal: 0, positionRevision: 0 };
+        fetchMock.mockResolvedValueOnce({ ok: true, json: async () => page });
+        await expect(api.startDiscoveryFeedSnapshot({
+            mode: 'algorithmic', intent: 'casual', pageSize: 30, filters: { minAge: 25, maxAge: 40 }, action: 'resume', requestId: 'request-key-0123456789',
+        })).resolves.toEqual(page);
+        expect(fetchMock.mock.calls[0]).toMatchObject([
+            'https://api.example.test/discovery/feed-snapshots',
+            expect.objectContaining({ method: 'POST', headers: expect.objectContaining({ Authorization: 'Bearer secure-app-jwt' }) }),
+        ]);
+        expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toEqual({
+            mode: 'algorithmic', intent: 'casual', minAge: 25, maxAge: 40, pageSize: 30, action: 'resume', requestId: 'request-key-0123456789',
+        });
+
+        fetchMock.mockResolvedValueOnce({ ok: true, json: async () => ({ ...page, profiles: [{ id: 'profile-id' }] }) });
+        await expect(api.continueDiscoveryFeedSnapshot('snapshot-id', 'opaque-cursor')).resolves.toMatchObject({ profiles: [{ id: 'profile-id' }] });
+        expect(fetchMock.mock.calls[1]).toMatchObject([
+            'https://api.example.test/discovery/feed-snapshots/snapshot-id/pages',
+            expect.objectContaining({ method: 'POST', body: JSON.stringify({ cursor: 'opaque-cursor' }) }),
+        ]);
+
+        fetchMock.mockResolvedValueOnce({ ok: true, json: async () => ({ positionOrdinal: 3, positionRevision: 7 }) });
+        await expect(api.updateDiscoveryFeedSnapshotPosition('snapshot-id', 'profile-id', 7)).resolves.toEqual({ positionOrdinal: 3, positionRevision: 7 });
+        expect(fetchMock.mock.calls[2]).toMatchObject([
+            'https://api.example.test/discovery/feed-snapshots/snapshot-id/position',
+            expect.objectContaining({ method: 'PUT', body: JSON.stringify({ profileId: 'profile-id', positionRevision: 7 }) }),
+        ]);
+    });
+
+    it.each(['serious', 'casual', 'flirting', 'exploring', 'marriage'] as const)('sends no dashboard gender override for %s', async intent => {
+        fetchMock.mockResolvedValue({ ok: true, json: async () => ({ snapshotId: 'snapshot-id', profiles: [], nextCursor: null, exhausted: true, positionOrdinal: 0, positionRevision: 0 }) });
+        await api.startDiscoveryFeedSnapshot({ mode: 'algorithmic', intent, filters: {}, action: 'refresh', requestId: `cleared-filter-${intent}-000001` });
+        expect(JSON.parse(fetchMock.mock.calls.at(-1)![1].body)).toMatchObject({ intent });
+        expect(JSON.parse(fetchMock.mock.calls.at(-1)![1].body)).not.toHaveProperty('genderFilterApplied');
+    });
+
     it('loads, saves, and completes the saved onboarding profile', async () => {
         const profile = { displayName: 'Ava', genderIdentity: null, interestedIn: ['Women'], bio: 'Hello', selectedPrompt: null, languages: ['English'], interests: ['Music'], lifestyles: ['Active'], values: ['Honesty'], conversationStyles: ['Playful banter'], photos: [], completed: false };
         fetchMock.mockResolvedValueOnce({ ok: true, json: async () => profile });
@@ -169,6 +233,17 @@ describe('auth API integration', () => {
 
         fetchMock.mockResolvedValueOnce({ ok: false, status: 400, json: async () => ({ message: 'Please add a short bio.' }) });
         await expect(api.saveProfileStory({ bio: '' })).rejects.toThrow('Please add a short bio.');
+    });
+
+    it('saves orientation independently and supports the profile visibility preference', async () => {
+        fetchMock.mockResolvedValueOnce({ ok: true, json: async () => ({ sexualOrientation: 'QUEER', interestedIn: ['Women'] }) });
+        await api.saveProfileBasics({ sexualOrientation: 'QUEER' });
+        expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toEqual({ sexualOrientation: 'QUEER' });
+        fetchMock.mockResolvedValueOnce({ ok: true, json: async () => ({ showSexualOrientation: true }) });
+        await api.updateDiscoveryPrivacy({ showSexualOrientation: true });
+        expect(fetchMock.mock.calls[1]).toMatchObject(['https://api.example.test/discovery/privacy', expect.objectContaining({
+            method: 'PUT', body: JSON.stringify({ showSexualOrientation: true }),
+        })]);
     });
 
     it('attaches, reorders, and removes saved profile photos', async () => {
@@ -422,6 +497,32 @@ describe('auth API integration', () => {
         expect(fetchMock.mock.calls.at(-1)?.[1].method).toBe('POST');
         await api.removeSavedDiscoveryProfile('target-id');
         expect(fetchMock.mock.calls.at(-1)?.[1].method).toBe('DELETE');
+    });
+
+    it('loads and saves persistent Browse preferences with the authenticated discovery API', async () => {
+        const response = {
+            preferences: { minAge: 24, maxAge: 38, interests: ['Travel', 'Books'], lifestyles: ['Active'] },
+            availableOptions: { interests: ['Travel', 'Books'], lifestyles: ['Active'] },
+        };
+        fetchMock.mockResolvedValue({ ok: true, json: async () => response });
+        await expect(api.getBrowsePreferences()).resolves.toEqual(response);
+        expect(fetchMock.mock.calls.at(-1)?.[0]).toBe('https://api.example.test/discovery/browse-preferences');
+        expect(fetchMock.mock.calls.at(-1)?.[1].headers.Authorization).toBe('Bearer secure-app-jwt');
+        await expect(api.saveBrowsePreferences(response.preferences)).resolves.toEqual(response);
+        expect(fetchMock.mock.calls.at(-1)?.[0]).toBe('https://api.example.test/discovery/browse-preferences');
+        expect(fetchMock.mock.calls.at(-1)?.[1]).toMatchObject({
+            method: 'PUT',
+            body: JSON.stringify(response.preferences),
+            headers: expect.objectContaining({ Authorization: 'Bearer secure-app-jwt' }),
+        });
+        const cleared = { ...response.preferences, interests: [], lifestyles: [] };
+        await api.saveBrowsePreferences(cleared);
+        expect(fetchMock.mock.calls.at(-1)?.[0]).toBe('https://api.example.test/discovery/browse-preferences');
+        expect(fetchMock.mock.calls.at(-1)?.[1]).toMatchObject({
+            method: 'PUT',
+            body: JSON.stringify(cleared),
+            headers: expect.objectContaining({ Authorization: 'Bearer secure-app-jwt' }),
+        });
     });
 
     it('restores saved location and nearby radius preferences without returning coordinates', async () => {

@@ -11,6 +11,7 @@ import {
   ParseUUIDPipe,
   Patch,
   Post,
+  Query,
   Req,
   Res,
   StreamableFile,
@@ -127,8 +128,10 @@ export class MediaController {
   @Header('Cache-Control', 'private, no-store')
   @Header('X-Content-Type-Options', 'nosniff')
   async readDiscoveryPhoto(@Req() request: AuthenticatedRequest, @Param('targetId', new ParseUUIDPipe()) targetId: string,
-    @Param('assetId', new ParseUUIDPipe()) assetId: string, @Res({ passthrough: true }) response: Response): Promise<StreamableFile> {
-    const media = await this.mediaService.getDiscoveryProfilePhoto(request.user.id, targetId, assetId);
+    @Param('assetId', new ParseUUIDPipe()) assetId: string, @Query('genderIdentities') genderIdentities: string | undefined,
+    @Query('genderFilterApplied') genderFilterApplied: string | undefined, @Res({ passthrough: true }) response: Response): Promise<StreamableFile> {
+    const selected = genderIdentities?.split(',').filter(Boolean);
+    const media = await this.mediaService.getDiscoveryProfilePhoto(request.user.id, targetId, assetId, selected, genderFilterApplied === 'true');
     response.setHeader('Cache-Control', 'private, no-store, no-cache, max-age=0, must-revalidate');
     response.setHeader('Pragma', 'no-cache'); response.setHeader('Expires', '0'); response.setHeader('Vary', 'Authorization');
     response.setHeader('Cross-Origin-Resource-Policy', 'same-origin'); response.setHeader('Content-Disposition', 'inline');

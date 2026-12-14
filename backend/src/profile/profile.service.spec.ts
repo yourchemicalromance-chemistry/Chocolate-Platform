@@ -82,7 +82,7 @@ describe('ProfileService onboarding language values', () => {
   it('keeps stored language selections separate from the onboarding display defaults', async () => {
     const profile = {
       displayName: 'Ava', genderIdentity: null, bio: null, selectedPrompt: null, completedAt: null,
-      owner: { dateOfBirth: new Date('1990-01-01') }, interestedIn: [], languages: [], interests: [],
+      owner: { dateOfBirth: new Date('1990-01-01'), privacySettings: { showSexualOrientation: false } }, interestedIn: [], languages: [], interests: [],
       lifestyles: [], values: [], conversationStyles: [], photos: [],
     };
     const findUnique = vi.fn().mockResolvedValue(profile);
@@ -119,7 +119,7 @@ function createOnboardingStore() {
   };
   const upsertProfile = vi.fn(async ({ where, create, update }: any) => {
     const base = profiles.get(where.userId) ?? {
-      userId: where.userId, displayName: null, genderIdentity: null,
+      userId: where.userId, displayName: null, genderIdentity: null, sexualOrientation: null,
       bio: null, selectedPrompt: null, completedAt: null,
     };
     const definedData = Object.fromEntries(Object.entries({ ...create, ...update }).filter(([, value]) => value !== undefined));
@@ -133,7 +133,7 @@ function createOnboardingStore() {
     const list = (collection: string) => valuesFor(collection, where.userId).map(value => ({ value }));
     return {
       ...profile,
-      owner: { dateOfBirth: new Date('1990-01-01T00:00:00.000Z') },
+      owner: { dateOfBirth: new Date('1990-01-01T00:00:00.000Z'), privacySettings: { showSexualOrientation: false } },
       interestedIn: list('profileMeetingPreference'),
       languages: list('profileLanguage'),
       interests: list('profileInterest'),
@@ -198,6 +198,24 @@ function createOnboardingStore() {
 }
 
 describe('ProfileService three-screen profile creation', () => {
+  it.each(['HETEROSEXUAL', 'GAY', 'LESBIAN', 'BISEXUAL', 'PANSEXUAL', 'ASEXUAL', 'QUEER', 'QUESTIONING', 'ANOTHER', 'PREFER_NOT_TO_SAY'] as const)('stores and returns %s without changing meeting preferences', async sexualOrientation => {
+    const store = createOnboardingStore();
+    await store.service.updateBasics('owner-a', { displayName: 'Ava', genderIdentity: 'Woman', interestedIn: ['Women'], sexualOrientation } as never);
+    await expect(store.service.getOnboarding('owner-a')).resolves.toMatchObject({ sexualOrientation, interestedIn: ['Women'] });
+
+    await store.service.updateBasics('owner-a', { sexualOrientation: 'QUEER' } as never);
+    await expect(store.service.getOnboarding('owner-a')).resolves.toMatchObject({ sexualOrientation: 'QUEER', interestedIn: ['Women'] });
+  });
+
+  it('preserves an omitted orientation and clears it only when explicitly set to null', async () => {
+    const store = createOnboardingStore();
+    await store.service.updateBasics('owner-a', { interestedIn: ['Men'], sexualOrientation: 'BISEXUAL' } as never);
+    await store.service.updateBasics('owner-a', { displayName: 'Ava' } as never);
+    await expect(store.service.getOnboarding('owner-a')).resolves.toMatchObject({ sexualOrientation: 'BISEXUAL', interestedIn: ['Men'] });
+    await store.service.updateBasics('owner-a', { sexualOrientation: null } as never);
+    await expect(store.service.getOnboarding('owner-a')).resolves.toMatchObject({ sexualOrientation: null, interestedIn: ['Men'] });
+  });
+
   it('saves and returns the Screen 1, Screen 2, and Screen 3 fields for restoration', async () => {
     const store = createOnboardingStore();
     const { service } = store;
@@ -279,6 +297,7 @@ describe('ProfileService three-screen profile creation', () => {
     await expect(service.complete('owner-a')).rejects.toBeInstanceOf(BadRequestException);
     await service.updateBasics('owner-a', { displayName: 'Ava', interestedIn: ['Everyone'] } as never);
     await service.updateStory('owner-a', { bio: 'A complete sentence.', languages: ['English'] } as never);
+    await expect(service.getOnboarding('owner-a')).resolves.toMatchObject({ sexualOrientation: null, showSexualOrientation: false });
     store.assets.set('asset-a', {
       userId: 'owner-a', type: MediaType.PROFILE_PHOTO,
       processingStatus: MediaProcessingStatus.READY,

@@ -72,6 +72,10 @@ export const ModelName = {
   AreaExclusionZone: 'AreaExclusionZone',
   ProfileContactHash: 'ProfileContactHash',
   DiscoverySearchPreference: 'DiscoverySearchPreference',
+  BrowsePreference: 'BrowsePreference',
+  DiscoveryFeedSnapshot: 'DiscoveryFeedSnapshot',
+  DiscoveryFeedSnapshotPage: 'DiscoveryFeedSnapshotPage',
+  DiscoveryFeedSnapshotCursor: 'DiscoveryFeedSnapshotCursor',
   ProfileReaction: 'ProfileReaction',
   ProfileReactionHistory: 'ProfileReactionHistory',
   SavedProfile: 'SavedProfile',
@@ -132,6 +136,7 @@ export const ProfileScalarFieldEnum = {
   userId: 'userId',
   displayName: 'displayName',
   genderIdentity: 'genderIdentity',
+  sexualOrientation: 'sexualOrientation',
   bio: 'bio',
   selectedPrompt: 'selectedPrompt',
   promptAnswer: 'promptAnswer',
@@ -306,6 +311,7 @@ export const ProfilePrivacySettingScalarFieldEnum = {
   neighbourhoodLockEnabled: 'neighbourhoodLockEnabled',
   areaExclusionEnabled: 'areaExclusionEnabled',
   undiscoverableEnabled: 'undiscoverableEnabled',
+  showSexualOrientation: 'showSexualOrientation',
   excludedArea: 'excludedArea',
   updatedAt: 'updatedAt'
 } as const
@@ -342,6 +348,62 @@ export const DiscoverySearchPreferenceScalarFieldEnum = {
 } as const
 
 export type DiscoverySearchPreferenceScalarFieldEnum = (typeof DiscoverySearchPreferenceScalarFieldEnum)[keyof typeof DiscoverySearchPreferenceScalarFieldEnum]
+
+
+export const BrowsePreferenceScalarFieldEnum = {
+  userId: 'userId',
+  minAge: 'minAge',
+  maxAge: 'maxAge',
+  interests: 'interests',
+  lifestyles: 'lifestyles',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type BrowsePreferenceScalarFieldEnum = (typeof BrowsePreferenceScalarFieldEnum)[keyof typeof BrowsePreferenceScalarFieldEnum]
+
+
+export const DiscoveryFeedSnapshotScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  mode: 'mode',
+  filterFingerprint: 'filterFingerprint',
+  scoreVersion: 'scoreVersion',
+  orderedItems: 'orderedItems',
+  filterInputs: 'filterInputs',
+  pageSize: 'pageSize',
+  positionOrdinal: 'positionOrdinal',
+  positionRevision: 'positionRevision',
+  active: 'active',
+  idempotencyKey: 'idempotencyKey',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type DiscoveryFeedSnapshotScalarFieldEnum = (typeof DiscoveryFeedSnapshotScalarFieldEnum)[keyof typeof DiscoveryFeedSnapshotScalarFieldEnum]
+
+
+export const DiscoveryFeedSnapshotPageScalarFieldEnum = {
+  id: 'id',
+  snapshotId: 'snapshotId',
+  requestKey: 'requestKey',
+  startOrdinal: 'startOrdinal',
+  nextOrdinal: 'nextOrdinal',
+  profileIds: 'profileIds',
+  createdAt: 'createdAt'
+} as const
+
+export type DiscoveryFeedSnapshotPageScalarFieldEnum = (typeof DiscoveryFeedSnapshotPageScalarFieldEnum)[keyof typeof DiscoveryFeedSnapshotPageScalarFieldEnum]
+
+
+export const DiscoveryFeedSnapshotCursorScalarFieldEnum = {
+  snapshotId: 'snapshotId',
+  tokenHash: 'tokenHash',
+  nextOrdinal: 'nextOrdinal',
+  createdAt: 'createdAt'
+} as const
+
+export type DiscoveryFeedSnapshotCursorScalarFieldEnum = (typeof DiscoveryFeedSnapshotCursorScalarFieldEnum)[keyof typeof DiscoveryFeedSnapshotCursorScalarFieldEnum]
 
 
 export const ProfileReactionScalarFieldEnum = {

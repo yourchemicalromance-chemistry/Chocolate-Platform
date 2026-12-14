@@ -69,6 +69,22 @@ export const ModerationActionType = {
 export type ModerationActionType = (typeof ModerationActionType)[keyof typeof ModerationActionType]
 
 
+export const SexualOrientation = {
+  HETEROSEXUAL: 'HETEROSEXUAL',
+  GAY: 'GAY',
+  LESBIAN: 'LESBIAN',
+  BISEXUAL: 'BISEXUAL',
+  PANSEXUAL: 'PANSEXUAL',
+  ASEXUAL: 'ASEXUAL',
+  QUEER: 'QUEER',
+  QUESTIONING: 'QUESTIONING',
+  ANOTHER: 'ANOTHER',
+  PREFER_NOT_TO_SAY: 'PREFER_NOT_TO_SAY'
+} as const
+
+export type SexualOrientation = (typeof SexualOrientation)[keyof typeof SexualOrientation]
+
+
 export const OtpChannel = {
   EMAIL: 'EMAIL',
   MOBILE: 'MOBILE'

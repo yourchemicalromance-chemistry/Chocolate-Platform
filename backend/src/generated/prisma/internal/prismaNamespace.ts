@@ -418,6 +418,10 @@ export const ModelName = {
   AreaExclusionZone: 'AreaExclusionZone',
   ProfileContactHash: 'ProfileContactHash',
   DiscoverySearchPreference: 'DiscoverySearchPreference',
+  BrowsePreference: 'BrowsePreference',
+  DiscoveryFeedSnapshot: 'DiscoveryFeedSnapshot',
+  DiscoveryFeedSnapshotPage: 'DiscoveryFeedSnapshotPage',
+  DiscoveryFeedSnapshotCursor: 'DiscoveryFeedSnapshotCursor',
   ProfileReaction: 'ProfileReaction',
   ProfileReactionHistory: 'ProfileReactionHistory',
   SavedProfile: 'SavedProfile',
@@ -445,7 +449,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "profile" | "profileMeetingPreference" | "profileLanguage" | "profileInterest" | "profileLifestyle" | "profileValue" | "profileConversationStyle" | "profilePhoto" | "datingIntentSelection" | "discoveryModeSelection" | "match" | "notification" | "userBlock" | "userReport" | "moderationAction" | "profileGeoLocation" | "profilePrivacySetting" | "areaExclusionZone" | "profileContactHash" | "discoverySearchPreference" | "profileReaction" | "profileReactionHistory" | "savedProfile" | "otpChallenge" | "passwordResetToken" | "mediaAsset" | "verificationSession" | "humanVerification" | "verificationNotification" | "mediaStorageQuota" | "mediaStorageReservation" | "mediaDeletionJob"
+    modelProps: "user" | "profile" | "profileMeetingPreference" | "profileLanguage" | "profileInterest" | "profileLifestyle" | "profileValue" | "profileConversationStyle" | "profilePhoto" | "datingIntentSelection" | "discoveryModeSelection" | "match" | "notification" | "userBlock" | "userReport" | "moderationAction" | "profileGeoLocation" | "profilePrivacySetting" | "areaExclusionZone" | "profileContactHash" | "discoverySearchPreference" | "browsePreference" | "discoveryFeedSnapshot" | "discoveryFeedSnapshotPage" | "discoveryFeedSnapshotCursor" | "profileReaction" | "profileReactionHistory" | "savedProfile" | "otpChallenge" | "passwordResetToken" | "mediaAsset" | "verificationSession" | "humanVerification" | "verificationNotification" | "mediaStorageQuota" | "mediaStorageReservation" | "mediaDeletionJob"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -2003,6 +2007,302 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    BrowsePreference: {
+      payload: Prisma.$BrowsePreferencePayload<ExtArgs>
+      fields: Prisma.BrowsePreferenceFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.BrowsePreferenceFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BrowsePreferencePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.BrowsePreferenceFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BrowsePreferencePayload>
+        }
+        findFirst: {
+          args: Prisma.BrowsePreferenceFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BrowsePreferencePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.BrowsePreferenceFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BrowsePreferencePayload>
+        }
+        findMany: {
+          args: Prisma.BrowsePreferenceFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BrowsePreferencePayload>[]
+        }
+        create: {
+          args: Prisma.BrowsePreferenceCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BrowsePreferencePayload>
+        }
+        createMany: {
+          args: Prisma.BrowsePreferenceCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.BrowsePreferenceCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BrowsePreferencePayload>[]
+        }
+        delete: {
+          args: Prisma.BrowsePreferenceDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BrowsePreferencePayload>
+        }
+        update: {
+          args: Prisma.BrowsePreferenceUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BrowsePreferencePayload>
+        }
+        deleteMany: {
+          args: Prisma.BrowsePreferenceDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.BrowsePreferenceUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.BrowsePreferenceUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BrowsePreferencePayload>[]
+        }
+        upsert: {
+          args: Prisma.BrowsePreferenceUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BrowsePreferencePayload>
+        }
+        aggregate: {
+          args: Prisma.BrowsePreferenceAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateBrowsePreference>
+        }
+        groupBy: {
+          args: Prisma.BrowsePreferenceGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BrowsePreferenceGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.BrowsePreferenceCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BrowsePreferenceCountAggregateOutputType> | number
+        }
+      }
+    }
+    DiscoveryFeedSnapshot: {
+      payload: Prisma.$DiscoveryFeedSnapshotPayload<ExtArgs>
+      fields: Prisma.DiscoveryFeedSnapshotFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.DiscoveryFeedSnapshotFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DiscoveryFeedSnapshotPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.DiscoveryFeedSnapshotFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DiscoveryFeedSnapshotPayload>
+        }
+        findFirst: {
+          args: Prisma.DiscoveryFeedSnapshotFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DiscoveryFeedSnapshotPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.DiscoveryFeedSnapshotFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DiscoveryFeedSnapshotPayload>
+        }
+        findMany: {
+          args: Prisma.DiscoveryFeedSnapshotFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DiscoveryFeedSnapshotPayload>[]
+        }
+        create: {
+          args: Prisma.DiscoveryFeedSnapshotCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DiscoveryFeedSnapshotPayload>
+        }
+        createMany: {
+          args: Prisma.DiscoveryFeedSnapshotCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.DiscoveryFeedSnapshotCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DiscoveryFeedSnapshotPayload>[]
+        }
+        delete: {
+          args: Prisma.DiscoveryFeedSnapshotDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DiscoveryFeedSnapshotPayload>
+        }
+        update: {
+          args: Prisma.DiscoveryFeedSnapshotUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DiscoveryFeedSnapshotPayload>
+        }
+        deleteMany: {
+          args: Prisma.DiscoveryFeedSnapshotDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.DiscoveryFeedSnapshotUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.DiscoveryFeedSnapshotUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DiscoveryFeedSnapshotPayload>[]
+        }
+        upsert: {
+          args: Prisma.DiscoveryFeedSnapshotUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DiscoveryFeedSnapshotPayload>
+        }
+        aggregate: {
+          args: Prisma.DiscoveryFeedSnapshotAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateDiscoveryFeedSnapshot>
+        }
+        groupBy: {
+          args: Prisma.DiscoveryFeedSnapshotGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DiscoveryFeedSnapshotGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.DiscoveryFeedSnapshotCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DiscoveryFeedSnapshotCountAggregateOutputType> | number
+        }
+      }
+    }
+    DiscoveryFeedSnapshotPage: {
+      payload: Prisma.$DiscoveryFeedSnapshotPagePayload<ExtArgs>
+      fields: Prisma.DiscoveryFeedSnapshotPageFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.DiscoveryFeedSnapshotPageFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DiscoveryFeedSnapshotPagePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.DiscoveryFeedSnapshotPageFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DiscoveryFeedSnapshotPagePayload>
+        }
+        findFirst: {
+          args: Prisma.DiscoveryFeedSnapshotPageFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DiscoveryFeedSnapshotPagePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.DiscoveryFeedSnapshotPageFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DiscoveryFeedSnapshotPagePayload>
+        }
+        findMany: {
+          args: Prisma.DiscoveryFeedSnapshotPageFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DiscoveryFeedSnapshotPagePayload>[]
+        }
+        create: {
+          args: Prisma.DiscoveryFeedSnapshotPageCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DiscoveryFeedSnapshotPagePayload>
+        }
+        createMany: {
+          args: Prisma.DiscoveryFeedSnapshotPageCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.DiscoveryFeedSnapshotPageCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DiscoveryFeedSnapshotPagePayload>[]
+        }
+        delete: {
+          args: Prisma.DiscoveryFeedSnapshotPageDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DiscoveryFeedSnapshotPagePayload>
+        }
+        update: {
+          args: Prisma.DiscoveryFeedSnapshotPageUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DiscoveryFeedSnapshotPagePayload>
+        }
+        deleteMany: {
+          args: Prisma.DiscoveryFeedSnapshotPageDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.DiscoveryFeedSnapshotPageUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.DiscoveryFeedSnapshotPageUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DiscoveryFeedSnapshotPagePayload>[]
+        }
+        upsert: {
+          args: Prisma.DiscoveryFeedSnapshotPageUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DiscoveryFeedSnapshotPagePayload>
+        }
+        aggregate: {
+          args: Prisma.DiscoveryFeedSnapshotPageAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateDiscoveryFeedSnapshotPage>
+        }
+        groupBy: {
+          args: Prisma.DiscoveryFeedSnapshotPageGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DiscoveryFeedSnapshotPageGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.DiscoveryFeedSnapshotPageCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DiscoveryFeedSnapshotPageCountAggregateOutputType> | number
+        }
+      }
+    }
+    DiscoveryFeedSnapshotCursor: {
+      payload: Prisma.$DiscoveryFeedSnapshotCursorPayload<ExtArgs>
+      fields: Prisma.DiscoveryFeedSnapshotCursorFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.DiscoveryFeedSnapshotCursorFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DiscoveryFeedSnapshotCursorPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.DiscoveryFeedSnapshotCursorFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DiscoveryFeedSnapshotCursorPayload>
+        }
+        findFirst: {
+          args: Prisma.DiscoveryFeedSnapshotCursorFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DiscoveryFeedSnapshotCursorPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.DiscoveryFeedSnapshotCursorFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DiscoveryFeedSnapshotCursorPayload>
+        }
+        findMany: {
+          args: Prisma.DiscoveryFeedSnapshotCursorFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DiscoveryFeedSnapshotCursorPayload>[]
+        }
+        create: {
+          args: Prisma.DiscoveryFeedSnapshotCursorCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DiscoveryFeedSnapshotCursorPayload>
+        }
+        createMany: {
+          args: Prisma.DiscoveryFeedSnapshotCursorCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.DiscoveryFeedSnapshotCursorCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DiscoveryFeedSnapshotCursorPayload>[]
+        }
+        delete: {
+          args: Prisma.DiscoveryFeedSnapshotCursorDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DiscoveryFeedSnapshotCursorPayload>
+        }
+        update: {
+          args: Prisma.DiscoveryFeedSnapshotCursorUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DiscoveryFeedSnapshotCursorPayload>
+        }
+        deleteMany: {
+          args: Prisma.DiscoveryFeedSnapshotCursorDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.DiscoveryFeedSnapshotCursorUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.DiscoveryFeedSnapshotCursorUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DiscoveryFeedSnapshotCursorPayload>[]
+        }
+        upsert: {
+          args: Prisma.DiscoveryFeedSnapshotCursorUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DiscoveryFeedSnapshotCursorPayload>
+        }
+        aggregate: {
+          args: Prisma.DiscoveryFeedSnapshotCursorAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateDiscoveryFeedSnapshotCursor>
+        }
+        groupBy: {
+          args: Prisma.DiscoveryFeedSnapshotCursorGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DiscoveryFeedSnapshotCursorGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.DiscoveryFeedSnapshotCursorCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DiscoveryFeedSnapshotCursorCountAggregateOutputType> | number
+        }
+      }
+    }
     ProfileReaction: {
       payload: Prisma.$ProfileReactionPayload<ExtArgs>
       fields: Prisma.ProfileReactionFieldRefs
@@ -2960,6 +3260,7 @@ export const ProfileScalarFieldEnum = {
   userId: 'userId',
   displayName: 'displayName',
   genderIdentity: 'genderIdentity',
+  sexualOrientation: 'sexualOrientation',
   bio: 'bio',
   selectedPrompt: 'selectedPrompt',
   promptAnswer: 'promptAnswer',
@@ -3134,6 +3435,7 @@ export const ProfilePrivacySettingScalarFieldEnum = {
   neighbourhoodLockEnabled: 'neighbourhoodLockEnabled',
   areaExclusionEnabled: 'areaExclusionEnabled',
   undiscoverableEnabled: 'undiscoverableEnabled',
+  showSexualOrientation: 'showSexualOrientation',
   excludedArea: 'excludedArea',
   updatedAt: 'updatedAt'
 } as const
@@ -3170,6 +3472,62 @@ export const DiscoverySearchPreferenceScalarFieldEnum = {
 } as const
 
 export type DiscoverySearchPreferenceScalarFieldEnum = (typeof DiscoverySearchPreferenceScalarFieldEnum)[keyof typeof DiscoverySearchPreferenceScalarFieldEnum]
+
+
+export const BrowsePreferenceScalarFieldEnum = {
+  userId: 'userId',
+  minAge: 'minAge',
+  maxAge: 'maxAge',
+  interests: 'interests',
+  lifestyles: 'lifestyles',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type BrowsePreferenceScalarFieldEnum = (typeof BrowsePreferenceScalarFieldEnum)[keyof typeof BrowsePreferenceScalarFieldEnum]
+
+
+export const DiscoveryFeedSnapshotScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  mode: 'mode',
+  filterFingerprint: 'filterFingerprint',
+  scoreVersion: 'scoreVersion',
+  orderedItems: 'orderedItems',
+  filterInputs: 'filterInputs',
+  pageSize: 'pageSize',
+  positionOrdinal: 'positionOrdinal',
+  positionRevision: 'positionRevision',
+  active: 'active',
+  idempotencyKey: 'idempotencyKey',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type DiscoveryFeedSnapshotScalarFieldEnum = (typeof DiscoveryFeedSnapshotScalarFieldEnum)[keyof typeof DiscoveryFeedSnapshotScalarFieldEnum]
+
+
+export const DiscoveryFeedSnapshotPageScalarFieldEnum = {
+  id: 'id',
+  snapshotId: 'snapshotId',
+  requestKey: 'requestKey',
+  startOrdinal: 'startOrdinal',
+  nextOrdinal: 'nextOrdinal',
+  profileIds: 'profileIds',
+  createdAt: 'createdAt'
+} as const
+
+export type DiscoveryFeedSnapshotPageScalarFieldEnum = (typeof DiscoveryFeedSnapshotPageScalarFieldEnum)[keyof typeof DiscoveryFeedSnapshotPageScalarFieldEnum]
+
+
+export const DiscoveryFeedSnapshotCursorScalarFieldEnum = {
+  snapshotId: 'snapshotId',
+  tokenHash: 'tokenHash',
+  nextOrdinal: 'nextOrdinal',
+  createdAt: 'createdAt'
+} as const
+
+export type DiscoveryFeedSnapshotCursorScalarFieldEnum = (typeof DiscoveryFeedSnapshotCursorScalarFieldEnum)[keyof typeof DiscoveryFeedSnapshotCursorScalarFieldEnum]
 
 
 export const ProfileReactionScalarFieldEnum = {
@@ -3461,6 +3819,20 @@ export type ListEnumAccountStatusFieldRefInput<$PrismaModel> = FieldRefInputType
 
 
 /**
+ * Reference to a field of type 'SexualOrientation'
+ */
+export type EnumSexualOrientationFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SexualOrientation'>
+    
+
+
+/**
+ * Reference to a field of type 'SexualOrientation[]'
+ */
+export type ListEnumSexualOrientationFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SexualOrientation[]'>
+    
+
+
+/**
  * Reference to a field of type 'MatchStatus'
  */
 export type EnumMatchStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MatchStatus'>
@@ -3527,6 +3899,20 @@ export type EnumModerationActionTypeFieldRefInput<$PrismaModel> = FieldRefInputT
  * Reference to a field of type 'ModerationActionType[]'
  */
 export type ListEnumModerationActionTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ModerationActionType[]'>
+    
+
+
+/**
+ * Reference to a field of type 'Json'
+ */
+export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
+    
+
+
+/**
+ * Reference to a field of type 'QueryMode'
+ */
+export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
     
 
 
@@ -3639,20 +4025,6 @@ export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, '
  * Reference to a field of type 'Float[]'
  */
 export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float[]'>
-    
-
-
-/**
- * Reference to a field of type 'Json'
- */
-export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
-    
-
-
-/**
- * Reference to a field of type 'QueryMode'
- */
-export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
     
 
 
@@ -3897,6 +4269,10 @@ export type GlobalOmitConfig = {
   areaExclusionZone?: Prisma.AreaExclusionZoneOmit
   profileContactHash?: Prisma.ProfileContactHashOmit
   discoverySearchPreference?: Prisma.DiscoverySearchPreferenceOmit
+  browsePreference?: Prisma.BrowsePreferenceOmit
+  discoveryFeedSnapshot?: Prisma.DiscoveryFeedSnapshotOmit
+  discoveryFeedSnapshotPage?: Prisma.DiscoveryFeedSnapshotPageOmit
+  discoveryFeedSnapshotCursor?: Prisma.DiscoveryFeedSnapshotCursorOmit
   profileReaction?: Prisma.ProfileReactionOmit
   profileReactionHistory?: Prisma.ProfileReactionHistoryOmit
   savedProfile?: Prisma.SavedProfileOmit

@@ -10,6 +10,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
 import { Readable } from 'node:stream';
+import { SUPPORTED_SYNTHETIC_IMPORT_BATCH_ID, SYNTHETIC_BATCH_IMPORT_CAPABILITY } from './synthetic-batch-import.capability.js';
 
 describe('MediaService access and quota controls', () => {
   let service: MediaService;
@@ -158,6 +159,53 @@ describe('MediaService access and quota controls', () => {
     });
     await expect(service.getPrivateMedia('other-user', 'asset-id')).rejects.toBeInstanceOf(ForbiddenException);
     expect(storage.permanentPath).not.toHaveBeenCalled();
+  });
+
+  it('does not let a reviewer retrieve media owned by a synthetic profile', async () => {
+    process.env.CHOCOLATE_REVIEWER_USER_ID = 'reviewer-id';
+    prisma.mediaAsset.findUnique.mockResolvedValue({
+      id: 'asset-id', userId: 'synthetic-owner', type: MediaType.AGE_INTERVIEW_VIDEO,
+      processingStatus: 'READY', storageKey: 'videos/synthetic-owner/file.mp4', owner: { isSynthetic: true },
+    });
+    await expect(service.getPrivateMedia('reviewer-id', 'asset-id')).rejects.toMatchObject({ status: 404 });
+    expect(storage.permanentPath).not.toHaveBeenCalled();
+  });
+
+  it('does not allow synthetic accounts to create new verification media sessions', async () => {
+    prisma.user.findUnique.mockResolvedValue({ accountStatus: 'ACTIVE', isSynthetic: true });
+    await expect(service.createVerificationSession('synthetic-account')).rejects.toBeInstanceOf(ForbiddenException);
+  });
+
+  it('keeps ordinary synthetic API reservations denied while allowing only the in-process batch capability for its owned profile', async () => {
+    const syntheticUserId = '00000000-0000-4000-8000-000000000001';
+    prisma.user.findUnique.mockResolvedValue({
+      accountStatus: 'ACTIVE', isSynthetic: true, syntheticBatchId: SUPPORTED_SYNTHETIC_IMPORT_BATCH_ID,
+      profile: { userId: syntheticUserId },
+    });
+    await expect(service.reserveUpload(syntheticUserId, { mediaType: MediaType.PROFILE_PHOTO, contentLength: 1024 }))
+      .rejects.toMatchObject({ status: 403, message: 'Synthetic accounts cannot create media.' });
+    const reserveCore = vi.spyOn(service as any, 'reserveUploadCore').mockResolvedValue({ reservationId: 'reservation-id' });
+
+    await expect(service.reserveSyntheticBatchUpload(Symbol('forged'), syntheticUserId, SUPPORTED_SYNTHETIC_IMPORT_BATCH_ID,
+      { mediaType: MediaType.PROFILE_PHOTO, contentLength: 1024 }))
+      .rejects.toMatchObject({ status: 403 });
+    await expect(service.reserveSyntheticBatchUpload(SYNTHETIC_BATCH_IMPORT_CAPABILITY, syntheticUserId, 'another-batch',
+      { mediaType: MediaType.PROFILE_PHOTO, contentLength: 1024 }))
+      .rejects.toMatchObject({ status: 403 });
+    await expect(service.reserveSyntheticBatchUpload(SYNTHETIC_BATCH_IMPORT_CAPABILITY, syntheticUserId, SUPPORTED_SYNTHETIC_IMPORT_BATCH_ID,
+      { mediaType: MediaType.PROFILE_PHOTO, contentLength: 1024, reservationId: '00000000-0000-4000-8000-000000000010', assetId: '00000000-0000-4000-8000-000000000011' }))
+      .resolves.toMatchObject({ reservationId: 'reservation-id' });
+    expect(reserveCore).toHaveBeenCalledExactlyOnceWith(syntheticUserId,
+      { mediaType: MediaType.PROFILE_PHOTO, contentLength: 1024, reservationId: '00000000-0000-4000-8000-000000000010', assetId: '00000000-0000-4000-8000-000000000011' }, SUPPORTED_SYNTHETIC_IMPORT_BATCH_ID,
+      { reservationId: '00000000-0000-4000-8000-000000000010', assetId: '00000000-0000-4000-8000-000000000011' });
+  });
+
+  it('rejects the importer capability when the database user/profile/batch tuple does not match', async () => {
+    prisma.user.findUnique.mockResolvedValue({ accountStatus: 'ACTIVE', isSynthetic: true, syntheticBatchId: 'other-batch', profile: { userId: 'user-id' } });
+    await expect(service.reserveSyntheticBatchUpload(SYNTHETIC_BATCH_IMPORT_CAPABILITY, 'user-id', SUPPORTED_SYNTHETIC_IMPORT_BATCH_ID,
+      { mediaType: MediaType.PROFILE_PHOTO, contentLength: 1024, reservationId: '00000000-0000-4000-8000-000000000010', assetId: '00000000-0000-4000-8000-000000000011' }))
+      .rejects.toMatchObject({ status: 403 });
+    expect(prisma.$transaction).not.toHaveBeenCalled();
   });
 
   it('denies discovery photo retrieval across profile visibility boundaries', async () => {

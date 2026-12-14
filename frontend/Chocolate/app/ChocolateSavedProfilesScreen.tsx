@@ -21,7 +21,7 @@ const GOLD = '#D5B58C';
 
 type Props = {
   onBack: () => void;
-  onOpenProfile: (profileId: string) => void;
+  onOpenProfile: (profileId: string, isSyntheticTarget?: boolean) => void;
 };
 
 export function ChocolateSavedProfilesScreen({ onBack, onOpenProfile }: Props) {
@@ -152,7 +152,7 @@ export function ChocolateSavedProfilesScreen({ onBack, onOpenProfile }: Props) {
               <Pressable
                 accessibilityRole="button"
                 accessibilityLabel={`Open ${profile.name}, age ${profile.age}`}
-                onPress={() => onOpenProfile(profile.id)}
+                onPress={() => onOpenProfile(profile.id, profile.cardMarker === 'Ⓢ')}
                 style={styles.profileButton}
               >
                 <View style={styles.photoWrap}>

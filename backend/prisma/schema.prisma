@@ -48,6 +48,7 @@ model User {
   areaExclusionZones      AreaExclusionZone[]
   contactHashes           ProfileContactHash[]
   discoveryPreference     DiscoverySearchPreference?
+  browsePreference        BrowsePreference?
   reactionsSent           ProfileReaction[]          @relation("ReactionActor")
   reactionsReceived       ProfileReaction[]          @relation("ReactionTarget")
   reactionEventsSent      ProfileReactionHistory[]   @relation("ReactionEventActor")
@@ -68,6 +69,7 @@ model User {
   moderationActionsReceived ModerationAction[]         @relation("ModerationTarget")
   otpChallenges           OtpChallenge[]
   passwordResetTokens     PasswordResetToken[]
+  discoveryFeedSnapshots DiscoveryFeedSnapshot[]
 
   @@index([syntheticBatchId])
 }
@@ -76,6 +78,7 @@ model Profile {
   userId             String                     @id @db.Uuid
   displayName        String?                    @db.VarChar(30)
   genderIdentity     String?
+  sexualOrientation  SexualOrientation?
   bio                String?                    @db.VarChar(300)
   selectedPrompt     String?
   promptAnswer       String?                    @db.VarChar(300)
@@ -324,10 +327,24 @@ model ProfilePrivacySetting {
   neighbourhoodLockEnabled Boolean                                @default(false)
   areaExclusionEnabled     Boolean                                @default(false)
   undiscoverableEnabled    Boolean                                @default(false)
+  showSexualOrientation     Boolean                                @default(false)
   excludedArea             String?                                @db.VarChar(120)
   excludedLocation         Unsupported("geography(Point, 4326)")?
   updatedAt                DateTime                               @updatedAt
   owner                    User                                   @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+enum SexualOrientation {
+  HETEROSEXUAL
+  GAY
+  LESBIAN
+  BISEXUAL
+  PANSEXUAL
+  ASEXUAL
+  QUEER
+  QUESTIONING
+  ANOTHER
+  PREFER_NOT_TO_SAY
 }
 
 model AreaExclusionZone {
@@ -360,6 +377,65 @@ model DiscoverySearchPreference {
   radiusKm  Int                                    @default(50)
   updatedAt DateTime                               @updatedAt
   owner     User                                   @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model BrowsePreference {
+  userId      String   @id @db.Uuid
+  minAge      Int      @default(18)
+  maxAge      Int      @default(100)
+  interests   String[] @default([])
+  lifestyles  String[] @default([])
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @default(now()) @updatedAt
+  owner       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model DiscoveryFeedSnapshot {
+  id                    String                       @id @default(uuid()) @db.Uuid
+  userId                String                       @db.Uuid
+  mode                  String                       @db.VarChar(20)
+  filterFingerprint     String                       @db.VarChar(64)
+  scoreVersion          String                       @db.VarChar(40)
+  orderedItems          Json
+  filterInputs          Json
+  pageSize              Int
+  positionOrdinal       Int                          @default(0)
+  positionRevision      Int                          @default(0)
+  active                Boolean                      @default(true)
+  idempotencyKey        String                       @db.VarChar(64)
+  createdAt             DateTime                     @default(now())
+  updatedAt             DateTime                     @updatedAt
+  owner                 User                         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  pages                 DiscoveryFeedSnapshotPage[]
+  cursors               DiscoveryFeedSnapshotCursor[]
+
+  @@unique([userId, idempotencyKey])
+  @@index([userId, mode, active, updatedAt])
+}
+
+model DiscoveryFeedSnapshotPage {
+  id                String                @id @default(uuid()) @db.Uuid
+  snapshotId        String                @db.Uuid
+  requestKey        String                @db.VarChar(64)
+  startOrdinal      Int
+  nextOrdinal       Int
+  profileIds        Json
+  createdAt         DateTime              @default(now())
+  snapshot          DiscoveryFeedSnapshot @relation(fields: [snapshotId], references: [id], onDelete: Cascade)
+
+  @@unique([snapshotId, requestKey])
+  @@index([snapshotId, startOrdinal])
+}
+
+model DiscoveryFeedSnapshotCursor {
+  snapshotId        String                @db.Uuid
+  tokenHash         String                @db.VarChar(64)
+  nextOrdinal       Int
+  createdAt         DateTime              @default(now())
+  snapshot          DiscoveryFeedSnapshot @relation(fields: [snapshotId], references: [id], onDelete: Cascade)
+
+  @@id([snapshotId, tokenHash])
+  @@index([snapshotId, nextOrdinal])
 }
 
 model ProfileReaction {

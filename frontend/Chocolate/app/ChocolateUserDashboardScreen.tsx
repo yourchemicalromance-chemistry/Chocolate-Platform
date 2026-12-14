@@ -1,18 +1,22 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
     Alert,
     ActivityIndicator,
     Dimensions,
+    Animated,
     Modal,
+    PanResponder,
     Pressable,
     ScrollView,
     StatusBar,
     StyleSheet,
     TextInput,
     View,
+    useWindowDimensions,
 } from 'react-native';
 
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { GestureHandlerRootView, ScrollView as GestureHandlerScrollView } from 'react-native-gesture-handler';
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 
@@ -21,29 +25,53 @@ import { Text } from '../../components/Text';
 import { AuthenticatedProfilePhoto } from '../../components/AuthenticatedProfilePhoto';
 import { ChocolatePieceIcon } from '../components/ChocolatePieceIcon';
 import { ChocolateLogo } from '../components/ChocolateLogo/ChocolateLogo';
-import { getDiscoveryFeed, searchDirectDiscoveryUsers, resetSyntheticDiscoveryImpressions, getDiscoveryStats, getDiscoveryMatches, getIncomingDiscoveryChocolates, getDiscoveryNotifications, markDiscoveryNotificationRead, unmatchDiscoveryProfile, getDiscoverySaved, getDiscoveryPhotoUrl, getVideoAccessHeaders, getDatingIntents, saveDatingIntents, getDiscoveryModes, saveDiscoveryModes, recordProfileAction, saveDiscoveryProfile, removeSavedDiscoveryProfile, type DiscoveryMode, type DiscoveryMatch, type DiscoveryNotification, type IncomingDiscoveryChocolate, type DiscoveryProfile, type DiscoveryFeedFilters } from '../../auth-api';
+import { CompatibilitySummary } from '../components/CompatibilityPresentation';
+import { getDiscoveryFeed, startDiscoveryFeedSnapshot, continueDiscoveryFeedSnapshot, updateDiscoveryFeedSnapshotPosition, searchDirectDiscoveryUsers, resetSyntheticDiscoveryImpressions, getDiscoveryStats, getDiscoveryMatches, getIncomingDiscoveryChocolates, getDiscoveryNotifications, markDiscoveryNotificationRead, unmatchDiscoveryProfile, getDiscoverySaved, getDiscoveryPhotoUrl, getVideoAccessHeaders, getDatingIntents, saveDatingIntents, getDiscoveryModes, saveDiscoveryModes, getBrowsePreferences, saveBrowsePreferences, recordProfileAction, saveDiscoveryProfile, removeSavedDiscoveryProfile, type DatingIntent, type DiscoveryMode, type DiscoveryMatch, type DiscoveryNotification, type IncomingDiscoveryChocolate, type DiscoveryProfile, type DiscoveryFeedFilters, type DashboardDiscoveryFilters, type BrowsePreferenceValues, type DiscoveryCompatibility } from '../../auth-api';
 import { DISCOVERY_MODE_CHOICES, profilesForDiscoveryMode } from '../../discovery-mode';
 import { getSearchDistanceLabel, uniqueDiscoveryProfiles, type DiscoverySearchResultSet } from '../../discovery-search';
+import { DEFAULT_DISCOVERY_INTENT, replaceDiscoveryProfiles, resolveSavedDashboardIntent } from '../../discovery-refresh';
+import {
+    DASHBOARD_DISCOVERY_ACTION_WIDTH,
+    DASHBOARD_DISCOVERY_CONTROL_GAP,
+    getDashboardDiscoveryDropdownLayout,
+    getDashboardDiscoveryPillWidth,
+    getNotificationDrawerWidth,
+} from '../../dashboard-controls-layout';
+import { appendUniqueDiscoveryProfiles, DISCOVERY_FEED_PAGE_SIZE, isDiscoveryFeedPageExhausted } from '../../discovery-feed-pagination';
+import { filterPassedProfiles } from '../../discovery-removal';
+import { persistBrowsePreferencesAndRefreshIfLatest, toggleBrowsePreference, visibleBrowsePreferenceChips } from '../../browse-preferences';
+import { INTERESTS, LIFESTYLES } from '../profile-preference-options';
+import { isCurrentDiscoveryRequest } from '../../discovery-request-generation';
 
 type DashboardFilterType = 'discovery' | 'intent';
+type SocialPanel = 'chocolates' | 'matches' | 'savedProfiles' | 'notifications';
 
 type DashboardProps = {
     onLogout?: () => void;
     onOpenProfile?: () => void;
-    onOpenOtherProfile?: (profileId: string) => void;
+    onOpenOtherProfile?: (profileId: string, isSyntheticTarget?: boolean) => void;
+    onOpenSavedProfile?: (profileId: string, isSyntheticTarget?: boolean) => void;
+    resumeSocialPanel?: 'savedProfiles' | null;
+    onSocialPanelResumeConsumed?: () => void;
+    savedProfilesScrollPosition?: number;
+    onSavedProfilesScrollPositionChange?: (position: number) => void;
+    passedProfileIds?: string[];
     onOpenSavedProfiles?: () => void;
     onOpenNearby?: () => void;
     onOpenLocationSearch?: () => void;
-    onOpenKismat?: (previousMode: DiscoveryMode) => void;
+    onOpenKismat?: (previousMode: DiscoveryMode, filters?: DiscoveryFeedFilters) => void;
     onDiscoveryModeChange?: (mode: string) => void;
     onOpenPrivacyLock?: () => void;
     onOpenDashboardFilter?: (filterType: DashboardFilterType) => void;
+    onDashboardFiltersInvoked?: () => void;
     onOpenVideoVerification?: () => void;
     onOpenVideoReviews?: () => void;
     isVideoReviewer?: boolean;
     videoReviewPending?: boolean;
     activeDiscoveryMode?: string;
     activeSearchIntent?: string;
+    activeDiscoveryFilters?: DashboardDiscoveryFilters;
+    onDiscoveryFiltersChange?: (filters: DashboardDiscoveryFilters) => void;
     initialDiscoverySearch?: DiscoverySearchResultSet;
     onReturnToNormalFeed?: () => void;
 };
@@ -62,7 +90,7 @@ type Profile = {
     verified?: boolean;
     cardMarker?: 'Ⓢ';
     matchId?: string;
-};
+} & DiscoveryCompatibility;
 
 type IconName = React.ComponentProps<typeof Ionicons>['name'];
 
@@ -75,19 +103,21 @@ const CREAM = '#FFF0DF';
 const PROFILE_CARD_WIDTH = Math.min(Dimensions.get('window').width * 0.72, 310);
 const PROFILE_CARD_GAP = 14;
 const CARD_SNAP_INTERVAL = PROFILE_CARD_WIDTH + PROFILE_CARD_GAP;
+const SAVED_PROFILES_PAGE_SIZE = 30;
 
 const DISCOVERY_MODE_ICONS: Record<DiscoveryMode, IconName> = {
     algorithmic: 'flame-outline',
     browse: 'people-outline',
     kismat: 'sparkles-outline',
 };
-const DISCOVERY_MODE_OPTIONS = DISCOVERY_MODE_CHOICES.map(option => ({
+const DISCOVERY_MODE_OPTIONS = DISCOVERY_MODE_CHOICES.filter(option => option.id !== 'kismat').map(option => ({
     ...option,
     icon: DISCOVERY_MODE_ICONS[option.id],
 }));
 
 const modeTitle = (mode: DiscoveryMode) => DISCOVERY_MODE_OPTIONS.find(option => option.id === mode)!.title;
 const modeId = (title: string): DiscoveryMode | undefined => DISCOVERY_MODE_OPTIONS.find(option => option.title === title)?.id;
+const newFeedRequestId = () => `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}-${Math.random().toString(36).slice(2)}`;
 
 const SEARCH_INTENT_OPTIONS = [
     { id: 'serious', title: 'Serious Relationship', icon: 'heart-outline' as IconName },
@@ -97,6 +127,11 @@ const SEARCH_INTENT_OPTIONS = [
     { id: 'marriage', title: 'Marriage', icon: 'infinite-outline' as IconName },
 ] as const;
 
+const PROFILE_BROWSE_PREFERENCE_OPTIONS = {
+    interests: INTERESTS.map(({ label }) => label),
+    lifestyles: LIFESTYLES.map(({ label }) => label),
+};
+
 const drawerItems = [
     { label: 'Home', icon: 'home-outline' },
     { label: 'Kismat', icon: 'sparkles-outline' },
@@ -105,7 +140,7 @@ const drawerItems = [
     { label: 'Premium', icon: 'diamond-outline' },
     { label: 'Appearance', icon: 'color-palette-outline' },
     { label: 'Settings', icon: 'settings-outline' },
-    { label: 'Safety & Privacy', icon: 'shield-checkmark-outline' },
+    { label: 'Privacy Controls', icon: 'shield-checkmark-outline' },
     { label: 'Video Verification', icon: 'videocam-outline' },
     { label: 'Help & Support', icon: 'help-circle-outline' },
     { label: 'Log Out', icon: 'log-out-outline' },
@@ -159,6 +194,12 @@ export function UserDashboardScreen({
     onLogout,
     onOpenProfile,
     onOpenOtherProfile,
+    onOpenSavedProfile,
+    resumeSocialPanel,
+    onSocialPanelResumeConsumed,
+    savedProfilesScrollPosition = 0,
+    onSavedProfilesScrollPositionChange,
+    passedProfileIds = [],
     onOpenSavedProfiles,
     onOpenNearby,
     onOpenLocationSearch,
@@ -166,44 +207,88 @@ export function UserDashboardScreen({
     onDiscoveryModeChange,
     onOpenPrivacyLock,
     onOpenDashboardFilter,
+    onDashboardFiltersInvoked,
     onOpenVideoVerification,
     onOpenVideoReviews,
     isVideoReviewer = false,
     videoReviewPending = false,
     activeDiscoveryMode = 'Algorithmic',
     activeSearchIntent = 'Serious Relationship',
+    activeDiscoveryFilters = {},
+    onDiscoveryFiltersChange,
     initialDiscoverySearch,
     onReturnToNormalFeed,
 }: DashboardProps) {
+    const { width: windowWidth } = useWindowDimensions();
+    const discoveryPillWidth = getDashboardDiscoveryPillWidth(windowWidth);
+    const discoveryDropdownLayout = getDashboardDiscoveryDropdownLayout(windowWidth);
+    const discoveryFiltersDropdownWidth = Math.min(300, Math.max(0, windowWidth - spacing.md * 2));
+    const notificationDrawerWidth = getNotificationDrawerWidth(windowWidth);
     const [drawerVisible, setDrawerVisible] = useState(false);
     const [activeTab, setActiveTab] = useState('Home');
     const [likedProfiles, setLikedProfiles] = useState<string[]>([]);
     const [chocolateSentProfiles, setChocolateSentProfiles] = useState<string[]>([]);
     const [savedProfiles, setSavedProfiles] = useState<string[]>([]);
-    const [passedProfiles, setPassedProfiles] = useState<string[]>([]);
     const [partnerSearchQuery, setPartnerSearchQuery] = useState('');
     const [partnerSearchLoading, setPartnerSearchLoading] = useState(false);
     const [partnerSearchError, setPartnerSearchError] = useState(false);
-    const [feedFilters, setFeedFilters] = useState<DiscoveryFeedFilters>({});
+    const [feedFilters, setFeedFilters] = useState<DashboardDiscoveryFilters>(activeDiscoveryFilters);
     const [filterVisible, setFilterVisible] = useState(false);
-    const [filterMinAge, setFilterMinAge] = useState('');
-    const [filterMaxAge, setFilterMaxAge] = useState('');
-    const [filterGender, setFilterGender] = useState('');
+    const [filterMinAge, setFilterMinAge] = useState(activeDiscoveryFilters.minAge?.toString() ?? '');
+    const [filterMaxAge, setFilterMaxAge] = useState(activeDiscoveryFilters.maxAge?.toString() ?? '');
     const [intentDropdownVisible, setIntentDropdownVisible] = useState(false);
     const [selectedSearchIntent, setSelectedSearchIntent] = useState(activeSearchIntent);
     const [discoveryDropdownVisible, setDiscoveryDropdownVisible] = useState(false);
     const [selectedDiscoveryMode, setSelectedDiscoveryMode] = useState(activeDiscoveryMode);
+    const selectedDiscoveryModeRef = useRef(activeDiscoveryMode);
+    const partnerSearchQueryRef = useRef(partnerSearchQuery);
+    const [browsePreferencesExpanded, setBrowsePreferencesExpanded] = useState(false);
+    const [browseInterestsExpanded, setBrowseInterestsExpanded] = useState(false);
+    const [browseLifestyleExpanded, setBrowseLifestyleExpanded] = useState(false);
+    const [browsePreferences, setBrowsePreferences] = useState<BrowsePreferenceValues>({ minAge: 18, maxAge: 100, interests: [], lifestyles: [] });
+    const browsePreferencesRef = useRef<BrowsePreferenceValues>({ minAge: 18, maxAge: 100, interests: [], lifestyles: [] });
+    const [browsePreferenceOptions, setBrowsePreferenceOptions] = useState<{ interests: string[]; lifestyles: string[] }>(PROFILE_BROWSE_PREFERENCE_OPTIONS);
+    const [browsePreferencesLoaded, setBrowsePreferencesLoaded] = useState(false);
+    const [browsePreferencesSaving, setBrowsePreferencesSaving] = useState(false);
+    const browsePreferencesVersion = useRef(0);
+    const browsePreferencesTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+    const browsePreferencesSaveQueue = useRef<Promise<unknown>>(Promise.resolve());
+    const dashboardActive = useRef(true);
+    useEffect(() => {
+        dashboardActive.current = true;
+        return () => {
+            dashboardActive.current = false;
+            if (browsePreferencesTimer.current) {
+                clearTimeout(browsePreferencesTimer.current);
+                browsePreferencesTimer.current = null;
+                const save = browsePreferencesSaveQueue.current
+                    .catch(() => undefined)
+                    .then(() => saveBrowsePreferences(browsePreferencesRef.current));
+                browsePreferencesSaveQueue.current = save;
+                void save.catch(() => undefined);
+            }
+        };
+    }, []);
+    const [isDiscoveryRefreshing, setIsDiscoveryRefreshing] = useState(false);
+    const [discoveryRefreshError, setDiscoveryRefreshError] = useState('');
     const [notificationVisible, setNotificationVisible] = useState(false);
-    const [socialPanel, setSocialPanel] = useState<'chocolates' | 'matches' | 'notifications'>('notifications');
+    const [socialPanel, setSocialPanel] = useState<SocialPanel>('notifications');
     const [incomingChocolates, setIncomingChocolates] = useState<IncomingDiscoveryChocolate[]>([]);
     const [respondingToChocolateId, setRespondingToChocolateId] = useState<string | null>(null);
     const [notificationRows, setNotificationRows] = useState<DiscoveryNotification[]>([]);
     const [socialBusy, setSocialBusy] = useState(false);
     const [socialError, setSocialError] = useState('');
+    const [savedSocialProfiles, setSavedSocialProfiles] = useState<DiscoveryProfile[]>([]);
+    const [savedSocialPage, setSavedSocialPage] = useState(0);
+    const [savedSocialHasMore, setSavedSocialHasMore] = useState(false);
+    const [savedSocialLoadingMore, setSavedSocialLoadingMore] = useState(false);
+    const [savedSocialLoadError, setSavedSocialLoadError] = useState('');
+    const [savedSocialRemovingId, setSavedSocialRemovingId] = useState<string | null>(null);
     // New, UI-only state for the deck and the collapsed plan list
     const [deckIndex, setDeckIndex] = useState(0);
     const [plansOpen, setPlansOpen] = useState(false);
     const [profiles, setProfiles] = useState<Profile[]>([]);
+    const [activeSnapshotId, setActiveSnapshotId] = useState<string | null>(null);
     const [mutualMatches, setMutualMatches] = useState<Profile[]>([]);
     const [matchesLoading, setMatchesLoading] = useState(true);
     const [matchesRefreshing, setMatchesRefreshing] = useState(false);
@@ -214,24 +299,50 @@ export function UserDashboardScreen({
     const [isLoadingProfiles, setIsLoadingProfiles] = useState(true);
     const [profileActionBusy, setProfileActionBusy] = useState(false);
     const carouselRef = useRef<ScrollView>(null);
+    const savedSocialScrollRef = useRef<ScrollView>(null);
+    const restoreSavedSocialScrollRef = useRef(resumeSocialPanel === 'savedProfiles');
     const [carouselReady, setCarouselReady] = useState(false);
     const actionLock = useRef(false);
     const modeChangeLock = useRef(false);
     const skipAutoRefresh = useRef(false);
     const partnerSearchLock = useRef(false);
-    const swipeActioned = useRef(new Set<string>());
+    const partnerSearchGeneration = useRef(0);
     const feedPage = useRef(0);
     const feedExhausted = useRef(false);
     const pageLoadLock = useRef(false);
     const feedVersion = useRef(0);
+    const activeSnapshotIdRef = useRef<string | null>(null);
+    const feedCursor = useRef<string | null>(null);
+    const feedPositionRevision = useRef(0);
+    const positionRequestVersion = useRef(0);
+    const savedIntentRef = useRef<DatingIntent | undefined>(undefined);
+    const [socialDrawerProgress] = useState(() => new Animated.Value(0));
     const matchRequestId = useRef(0);
     const matchesLoaded = useRef(false);
     const unmatchingMatchIdsRef = useRef(new Set<string>());
-    const refreshFeed = useCallback(async (query?: string, modeTitle = selectedDiscoveryMode) => {
+    const invalidateFeedRequests = () => {
+        feedVersion.current += 1;
+        pageLoadLock.current = false;
+        feedPage.current = 0;
+        feedExhausted.current = false;
+        feedCursor.current = null;
+        feedPositionRevision.current = 0;
+        positionRequestVersion.current += 1;
+        activeSnapshotIdRef.current = null;
+        setActiveSnapshotId(null);
+    };
+    const refreshFeed = useCallback(async (
+        query?: string,
+        modeTitle = selectedDiscoveryMode,
+        filters: DashboardDiscoveryFilters = feedFilters,
+        intent: DatingIntent | undefined = savedIntentRef.current,
+        snapshotAction: 'resume' | 'refresh' = 'resume',
+    ) => {
         const isPartnerSearch = Boolean(query);
         if (isPartnerSearch && partnerSearchLock.current) return;
         const mode = modeId(modeTitle);
         if (!mode) throw new Error('Select a discovery mode before refreshing the feed.');
+        const partnerGeneration = isPartnerSearch ? ++partnerSearchGeneration.current : undefined;
         if (isPartnerSearch) {
             partnerSearchLock.current = true;
             setPartnerSearchLoading(true);
@@ -240,38 +351,170 @@ export function UserDashboardScreen({
         const version = ++feedVersion.current;
         pageLoadLock.current = true;
         try {
+            const snapshot = !query && mode !== 'kismat'
+                ? await startDiscoveryFeedSnapshot({ mode, intent, pageSize: DISCOVERY_FEED_PAGE_SIZE, filters, action: snapshotAction, requestId: newFeedRequestId() })
+                : null;
             const rows = query
                 ? await searchDirectDiscoveryUsers(query)
-                : await getDiscoveryFeed(mode, undefined, 0, 30, feedFilters);
-            if (version !== feedVersion.current) return;
+                : snapshot?.profiles ?? await getDiscoveryFeed(mode, undefined, 0, DISCOVERY_FEED_PAGE_SIZE, filters, intent);
+            if (!isCurrentDiscoveryRequest(version, feedVersion.current) || (isPartnerSearch && partnerGeneration !== partnerSearchGeneration.current)) return;
+            if (snapshot) {
+                activeSnapshotIdRef.current = snapshot.snapshotId;
+                positionRequestVersion.current += 1;
+                setActiveSnapshotId(snapshot.snapshotId);
+                feedCursor.current = snapshot.nextCursor;
+                feedPositionRevision.current = snapshot.positionRevision;
+            } else {
+                activeSnapshotIdRef.current = null;
+                setActiveSnapshotId(null);
+                feedCursor.current = null;
+            }
             const mapped = query ? rows : profilesForDiscoveryMode(rows, mode);
             setProfiles(mapped.map(row => ({ ...row, image: getDiscoveryPhotoUrl(row.image), distance: row.distanceBand ?? 'Distance hidden' })));
             feedPage.current = 0;
-            feedExhausted.current = !!query || mode === 'kismat' || rows.length < 30;
+            feedExhausted.current = snapshot ? snapshot.exhausted : !!query || mode === 'kismat' || isDiscoveryFeedPageExhausted(rows);
             setDeckIndex(0);
             setCarouselReady(false);
         } catch (error) {
-            if (isPartnerSearch) setPartnerSearchError(true);
+            if (isPartnerSearch && partnerGeneration === partnerSearchGeneration.current) setPartnerSearchError(true);
             throw error;
         } finally {
-            if (version === feedVersion.current) pageLoadLock.current = false;
-            if (isPartnerSearch) {
+            if (isCurrentDiscoveryRequest(version, feedVersion.current)) pageLoadLock.current = false;
+            if (isPartnerSearch && partnerGeneration === partnerSearchGeneration.current) {
                 partnerSearchLock.current = false;
                 setPartnerSearchLoading(false);
             }
         }
-    }, [selectedDiscoveryMode, feedFilters]);
+    }, [selectedDiscoveryMode, feedFilters, setDeckIndex]);
+    const scheduleBrowsePreferencesUpdate = (next: BrowsePreferenceValues) => {
+        if (modeChangeLock.current) return;
+        browsePreferencesRef.current = next;
+        setBrowsePreferences(next);
+        const version = ++browsePreferencesVersion.current;
+        if (selectedDiscoveryModeRef.current.toLowerCase() === 'browse') invalidateFeedRequests();
+        if (browsePreferencesTimer.current) clearTimeout(browsePreferencesTimer.current);
+        setBrowsePreferencesSaving(true);
+        browsePreferencesTimer.current = setTimeout(() => {
+            browsePreferencesTimer.current = null;
+            const persist = () => {
+                const save = browsePreferencesSaveQueue.current
+                    .catch(() => undefined)
+                    .then(() => saveBrowsePreferences(next));
+                browsePreferencesSaveQueue.current = save;
+                return save;
+            };
+            const completion = persistBrowsePreferencesAndRefreshIfLatest(
+                version,
+                () => browsePreferencesVersion.current,
+                persist,
+                () => dashboardActive.current && selectedDiscoveryModeRef.current.toLowerCase() === 'browse' && !partnerSearchQueryRef.current.trim() && !initialDiscoverySearch
+                    ? refreshFeed(undefined, 'Browse')
+                    : Promise.resolve(),
+            );
+            void completion.catch(error => {
+                if (dashboardActive.current && version === browsePreferencesVersion.current) {
+                    Alert.alert('Browse preferences not saved', error instanceof Error ? error.message : 'Please try again.');
+                }
+            }).finally(() => {
+                if (dashboardActive.current && version === browsePreferencesVersion.current) setBrowsePreferencesSaving(false);
+            });
+        }, 450);
+    };
+    const toggleBrowseInterest = (value: string) => {
+        scheduleBrowsePreferencesUpdate({
+            ...browsePreferencesRef.current,
+            interests: toggleBrowsePreference(browsePreferencesRef.current.interests, value),
+        });
+    };
+    const toggleBrowseLifestyle = (value: string) => {
+        scheduleBrowsePreferencesUpdate({
+            ...browsePreferencesRef.current,
+            lifestyles: toggleBrowsePreference(browsePreferencesRef.current.lifestyles, value),
+        });
+    };
+    const visibleBrowseInterests = visibleBrowsePreferenceChips(
+        browseInterestsExpanded,
+        browsePreferenceOptions.interests,
+        browsePreferences.interests,
+    );
+    const visibleBrowseLifestyles = visibleBrowsePreferenceChips(
+        browseLifestyleExpanded,
+        browsePreferenceOptions.lifestyles,
+        browsePreferences.lifestyles,
+    );
+    const renderBrowsePreferenceHorizontalList = (
+        options: Array<{ label: string; selected: boolean }>,
+        onToggle: (label: string) => void,
+    ) => {
+        return (
+            <GestureHandlerScrollView
+                scrollEnabled
+                horizontal
+                nestedScrollEnabled
+                directionalLockEnabled
+                showsHorizontalScrollIndicator={false}
+                keyboardShouldPersistTaps="handled"
+                style={styles.browsePreferenceHorizontalScroll}
+                contentContainerStyle={styles.browsePreferenceHorizontalContent}
+            >
+                {options.map((option, index) => (
+                    <React.Fragment key={option.label}>
+                        <Pressable
+                            accessibilityRole="button"
+                            accessibilityLabel={option.label}
+                            accessibilityState={{ selected: option.selected, disabled: !browsePreferencesLoaded }}
+                            disabled={!browsePreferencesLoaded}
+                            onPress={() => onToggle(option.label)}
+                            style={styles.browsePreferenceHorizontalOption}
+                        >
+                            <Text variant="caption" color={CREAM} numberOfLines={1} style={styles.browsePreferenceOptionText}>{option.label}</Text>
+                            {option.selected ? <Ionicons name="checkmark" size={14} color={GOLD} /> : null}
+                        </Pressable>
+                        {index < options.length - 1 ? (
+                            <Text variant="caption" color="rgba(248,220,198,0.48)" style={styles.browsePreferenceOptionSeparator}>·</Text>
+                        ) : null}
+                    </React.Fragment>
+                ))}
+            </GestureHandlerScrollView>
+        );
+    };
     const handlePartnerSearchChange = (value: string) => {
         if (partnerSearchLock.current) return;
+        partnerSearchQueryRef.current = value;
         setPartnerSearchQuery(value);
         setPartnerSearchError(false);
         if (value.trim().length === 1) {
+            partnerSearchGeneration.current += 1;
             feedVersion.current += 1;
             pageLoadLock.current = false;
             setProfiles([]);
             setDeckIndex(0);
             feedExhausted.current = true;
         }
+    };
+    const refreshAfterDashboardFiltersChange = (filters: DashboardDiscoveryFilters) => {
+        partnerSearchGeneration.current += 1;
+        partnerSearchLock.current = false;
+        partnerSearchQueryRef.current = '';
+        setPartnerSearchQuery('');
+        setPartnerSearchLoading(false);
+        setPartnerSearchError(false);
+        invalidateFeedRequests();
+        skipAutoRefresh.current = true;
+        setProfiles([]);
+        setDeckIndex(0);
+        setIsLoadingProfiles(true);
+        const refresh = refreshFeed(undefined, selectedDiscoveryMode, filters, savedIntentRef.current, 'refresh');
+        const requestVersion = feedVersion.current;
+        void refresh
+            .catch(error => {
+                if (isCurrentDiscoveryRequest(requestVersion, feedVersion.current)) {
+                    setDiscoveryRefreshError(error instanceof Error ? error.message : 'Unable to refresh discovery.');
+                }
+            })
+            .finally(() => {
+                if (isCurrentDiscoveryRequest(requestVersion, feedVersion.current)) setIsLoadingProfiles(false);
+            });
     };
     const returnToNormalFeed = useCallback(() => {
         onReturnToNormalFeed?.();
@@ -284,7 +527,7 @@ export function UserDashboardScreen({
         void refreshFeed(partnerSearchQuery.trim() || undefined).catch(error => {
             Alert.alert('Unable to load the normal feed', error instanceof Error ? error.message : 'Please try again.');
         }).finally(() => setIsLoadingProfiles(false));
-    }, [onReturnToNormalFeed, partnerSearchQuery, refreshFeed]);
+    }, [onReturnToNormalFeed, partnerSearchQuery, refreshFeed, setDeckIndex]);
     const loadMatches = useCallback(async () => {
         const requestId = ++matchRequestId.current;
         try {
@@ -308,7 +551,41 @@ export function UserDashboardScreen({
         void loadMatches();
     };
     useEffect(() => {
+        if (!notificationVisible) return;
+        socialDrawerProgress.setValue(0);
+        const animation = Animated.timing(socialDrawerProgress, {
+            toValue: 1,
+            duration: 260,
+            useNativeDriver: true,
+        });
+        animation.start();
+        return () => animation.stop();
+    }, [notificationVisible, socialDrawerProgress]);
+    const closeSocialDrawer = useCallback(() => {
+        Animated.timing(socialDrawerProgress, { toValue: 0, duration: 210, useNativeDriver: true })
+            .start(({ finished }) => { if (finished) setNotificationVisible(false); });
+    }, [socialDrawerProgress]);
+    const socialDrawerPanResponder = useMemo(() => PanResponder.create({
+        onMoveShouldSetPanResponder: (_event, gesture) => gesture.dx > 8 && Math.abs(gesture.dx) > Math.abs(gesture.dy) * 1.2,
+        onPanResponderMove: (_event, gesture) => {
+            if (gesture.dx > 0) socialDrawerProgress.setValue(Math.max(0, 1 - gesture.dx / notificationDrawerWidth));
+        },
+        onPanResponderRelease: (_event, gesture) => {
+            if (gesture.dx > notificationDrawerWidth * 0.24 || gesture.vx > 0.7) {
+                closeSocialDrawer();
+            } else {
+                Animated.spring(socialDrawerProgress, { toValue: 1, useNativeDriver: true, damping: 22, stiffness: 190 }).start();
+            }
+        },
+        onPanResponderTerminate: () => {
+            Animated.spring(socialDrawerProgress, { toValue: 1, useNativeDriver: true, damping: 22, stiffness: 190 }).start();
+        },
+    }), [closeSocialDrawer, notificationDrawerWidth, socialDrawerProgress]);
+    const socialDrawerBackdropOpacity = socialDrawerProgress.interpolate({ inputRange: [0, 1], outputRange: [0, 0.58] });
+    const socialDrawerTranslateX = socialDrawerProgress.interpolate({ inputRange: [0, 1], outputRange: [notificationDrawerWidth, 0] });
+    useEffect(() => {
         let active = true;
+        let initialContextVersion = feedVersion.current;
         const convert = (row: DiscoveryProfile): Profile => ({
             ...row,
             image: getDiscoveryPhotoUrl(row.image),
@@ -317,38 +594,86 @@ export function UserDashboardScreen({
                 : row.distanceBand ?? 'Distance hidden',
         });
         void getVideoAccessHeaders().then(headers => { if (active) setImageHeaders(headers); }).catch(() => undefined);
+        void getBrowsePreferences().then(response => {
+            if (!active) return;
+            browsePreferencesRef.current = response.preferences;
+            setBrowsePreferences(response.preferences);
+            setBrowsePreferenceOptions({
+                interests: response.availableOptions?.interests?.length ? response.availableOptions.interests : PROFILE_BROWSE_PREFERENCE_OPTIONS.interests,
+                lifestyles: response.availableOptions?.lifestyles?.length ? response.availableOptions.lifestyles : PROFILE_BROWSE_PREFERENCE_OPTIONS.lifestyles,
+            });
+            setBrowsePreferencesLoaded(true);
+        }).catch(() => {
+            if (active) setBrowsePreferencesLoaded(true);
+        });
         void Promise.resolve().then(async () => {
             if (!active) return;
             if (initialDiscoverySearch !== undefined) {
-                setProfiles(uniqueDiscoveryProfiles(initialDiscoverySearch.profiles).map(convert));
+                const profiles = uniqueDiscoveryProfiles(initialDiscoverySearch.profiles);
+                setProfiles(profiles.map(convert));
                 feedPage.current = 0;
                 feedExhausted.current = true;
                 setDeckIndex(0);
                 return;
             }
-            const modes = await getDiscoveryModes().catch(() => null);
+            initialContextVersion = feedVersion.current;
+            const [modes, savedIntents] = await Promise.all([
+                getDiscoveryModes().catch(() => null),
+                getDatingIntents().catch(() => null),
+            ]);
+            if (!active || initialContextVersion !== feedVersion.current) return;
+            if (!savedIntents) throw new Error('Your saved dating intent could not be loaded. Please try again.');
+            const preferredIntent = SEARCH_INTENT_OPTIONS.find(option => option.title === activeSearchIntent)?.id;
+            let savedIntent = resolveSavedDashboardIntent(savedIntents.intents, preferredIntent);
+            if (!savedIntent) {
+                savedIntent = preferredIntent ?? DEFAULT_DISCOVERY_INTENT;
+                const initialized = await saveDatingIntents([savedIntent]);
+                if (!active || initialContextVersion !== feedVersion.current) return;
+                if (!initialized.intents.includes(savedIntent)) throw new Error('Your default dating intent was not confirmed. Please try again.');
+            }
+            savedIntentRef.current = savedIntent;
+            const savedIntentChoice = SEARCH_INTENT_OPTIONS.find(option => option.id === savedIntent);
+            if (savedIntentChoice) setSelectedSearchIntent(savedIntentChoice.title);
             const preferredMode = modes?.mode ?? modeId(selectedDiscoveryMode) ?? 'algorithmic';
             const savedMode = preferredMode === 'kismat' ? 'algorithmic' : preferredMode;
             if (preferredMode === 'kismat') await saveDiscoveryModes('algorithmic');
+            if (!active || initialContextVersion !== feedVersion.current) return;
             setSelectedDiscoveryMode(modeTitle(savedMode));
+            selectedDiscoveryModeRef.current = modeTitle(savedMode);
             onDiscoveryModeChange?.(modeTitle(savedMode));
-            const feed = await getDiscoveryFeed(savedMode, undefined, 0, 30, feedFilters);
-            if (active) {
-                setProfiles(profilesForDiscoveryMode(feed, savedMode).map(convert));
-                feedPage.current = 0; feedExhausted.current = feed.length < 30;
+            const feed = await startDiscoveryFeedSnapshot({
+                mode: savedMode,
+                intent: savedIntent,
+                pageSize: DISCOVERY_FEED_PAGE_SIZE,
+                filters: feedFilters,
+                action: 'resume',
+                requestId: newFeedRequestId(),
+            });
+            if (active && initialContextVersion === feedVersion.current) {
+                activeSnapshotIdRef.current = feed.snapshotId;
+                positionRequestVersion.current += 1;
+                setActiveSnapshotId(feed.snapshotId);
+                feedCursor.current = feed.nextCursor;
+                feedPositionRevision.current = feed.positionRevision;
+                const profiles = profilesForDiscoveryMode(feed.profiles, savedMode);
+                setProfiles(profiles.map(convert));
+                feedPage.current = 0;
+                feedExhausted.current = feed.exhausted;
+                setDeckIndex(0);
             }
-        }).catch(error => { if (active) Alert.alert('Unable to load discovery', error instanceof Error ? error.message : 'Please try again.'); })
-            .finally(() => { if (active) { skipAutoRefresh.current = true; setIsLoadingProfiles(false); } });
+        }).catch(error => {
+            if (active && initialContextVersion === feedVersion.current) Alert.alert('Unable to load discovery', error instanceof Error ? error.message : 'Please try again.');
+        }).finally(() => {
+            if (!active) return;
+            if (initialContextVersion === feedVersion.current) skipAutoRefresh.current = true;
+            if (!modeChangeLock.current) setIsLoadingProfiles(false);
+        });
         void getDiscoveryStats().then(value => { if (active) setDiscoveryStats(value); }).catch(() => undefined);
         void getDiscoveryNotifications().then(value => { if (active) setNotificationRows(value); }).catch(() => undefined);
         // Matches already start in their loading state; this updates only after the API promise settles.
         // eslint-disable-next-line react-hooks/set-state-in-effect
         void loadMatches();
         void getDiscoverySaved().then(value => { if (active) setSavedProfiles(value.map(profile => profile.id)); }).catch(() => undefined);
-        void getDatingIntents().then(value => {
-            const intent = SEARCH_INTENT_OPTIONS.find(option => option.id === value.intents[0]);
-            if (active && intent) setSelectedSearchIntent(intent.title);
-        }).catch(() => undefined);
         return () => { active = false; matchRequestId.current += 1; };
     // Initial feed and supporting lists load once; mode/query refreshes use the effect below.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -363,25 +688,83 @@ export function UserDashboardScreen({
         return () => clearTimeout(timer);
     }, [partnerSearchQuery, selectedDiscoveryMode, isLoadingProfiles, refreshFeed, initialDiscoverySearch]);
 
-    const selectMode = async (mode: DiscoveryMode) => {
+    const selectMode = async (mode: DiscoveryMode, keepDropdownOpen = false) => {
         if (modeChangeLock.current) return;
         modeChangeLock.current = true;
         const title = modeTitle(mode);
         const changed = title !== selectedDiscoveryMode;
-        if (changed) skipAutoRefresh.current = true;
         try {
             await saveDiscoveryModes(mode);
-            setSelectedDiscoveryMode(title);
-            onDiscoveryModeChange?.(title);
-            setDiscoveryDropdownVisible(false);
+        } catch (error) {
+            Alert.alert('Unable to save discovery mode', error instanceof Error ? error.message : 'Please try again.');
+            modeChangeLock.current = false;
+            return;
+        }
+        if (changed) {
+            skipAutoRefresh.current = true;
+            invalidateFeedRequests();
+            setProfiles([]);
+            setDeckIndex(0);
+            setCarouselReady(false);
+            setIsLoadingProfiles(true);
+            setIsDiscoveryRefreshing(true);
+            setDiscoveryRefreshError('');
+        }
+        selectedDiscoveryModeRef.current = title;
+        setSelectedDiscoveryMode(title);
+        onDiscoveryModeChange?.(title);
+        if (!keepDropdownOpen) setDiscoveryDropdownVisible(false);
+        try {
             await refreshFeed(partnerSearchQuery.trim() || undefined, title);
         } catch (error) {
-            if (changed) skipAutoRefresh.current = false;
-            Alert.alert('Unable to save discovery mode', error instanceof Error ? error.message : 'Please try again.');
-        } finally { modeChangeLock.current = false; }
+            if (mode === 'browse') setBrowsePreferencesExpanded(false);
+            setDiscoveryRefreshError(error instanceof Error ? error.message : 'Please try again.');
+            Alert.alert('Unable to refresh discovery', error instanceof Error ? error.message : 'Please try again.');
+        } finally {
+            if (changed) {
+                setIsLoadingProfiles(false);
+                setIsDiscoveryRefreshing(false);
+            }
+            modeChangeLock.current = false;
+        }
     };
 
-    const showSocialPanel = async (panel: 'chocolates' | 'matches' | 'notifications') => {
+    const refreshDiscoveryFeed = async () => {
+        if (modeChangeLock.current || isLoadingProfiles || isDiscoveryRefreshing) return;
+        skipAutoRefresh.current = true;
+        invalidateFeedRequests();
+        setProfiles([]);
+        setDeckIndex(0);
+        setCarouselReady(false);
+        setIsLoadingProfiles(true);
+        setIsDiscoveryRefreshing(true);
+        setDiscoveryRefreshError('');
+        const mode = modeId(selectedDiscoveryMode);
+        const refreshSnapshot = mode === 'algorithmic' || mode === 'browse';
+        if (refreshSnapshot && partnerSearchQuery.trim()) setPartnerSearchQuery('');
+        const refresh = refreshFeed(
+            refreshSnapshot ? undefined : partnerSearchQuery.trim() || undefined,
+            selectedDiscoveryMode,
+            feedFilters,
+            savedIntentRef.current,
+            'refresh',
+        );
+        const requestVersion = feedVersion.current;
+        try {
+            await refresh;
+        } catch (error) {
+            if (isCurrentDiscoveryRequest(requestVersion, feedVersion.current)) {
+                setDiscoveryRefreshError(error instanceof Error ? error.message : 'Please try again.');
+            }
+        } finally {
+            if (isCurrentDiscoveryRequest(requestVersion, feedVersion.current)) {
+                setIsLoadingProfiles(false);
+                setIsDiscoveryRefreshing(false);
+            }
+        }
+    };
+
+    const showSocialPanel = async (panel: SocialPanel) => {
         setSocialPanel(panel); setNotificationVisible(true); setSocialError('');
         if (panel === 'matches') {
             setSocialBusy(false);
@@ -392,9 +775,71 @@ export function UserDashboardScreen({
         try {
             if (panel === 'chocolates') setIncomingChocolates(await getIncomingDiscoveryChocolates());
             if (panel === 'notifications') setNotificationRows(await getDiscoveryNotifications());
+            if (panel === 'savedProfiles') {
+                const profiles = await getDiscoverySaved(0, SAVED_PROFILES_PAGE_SIZE);
+                setSavedSocialProfiles(profiles);
+                setSavedSocialPage(0);
+                setSavedSocialHasMore(profiles.length === SAVED_PROFILES_PAGE_SIZE);
+                setSavedSocialLoadError('');
+            }
         } catch (error) { setSocialError(error instanceof Error ? error.message : 'Unable to load this list.'); }
         finally { setSocialBusy(false); }
     };
+
+    const loadMoreSavedSocialProfiles = async () => {
+        if (savedSocialLoadingMore || !savedSocialHasMore) return;
+        const nextPage = savedSocialPage + 1;
+        setSavedSocialLoadingMore(true);
+        setSavedSocialLoadError('');
+        try {
+            const profiles = await getDiscoverySaved(nextPage, SAVED_PROFILES_PAGE_SIZE);
+            setSavedSocialProfiles(current => {
+                const existing = new Set(current.map(profile => profile.id));
+                return [...current, ...profiles.filter(profile => !existing.has(profile.id))];
+            });
+            setSavedSocialPage(nextPage);
+            setSavedSocialHasMore(profiles.length === SAVED_PROFILES_PAGE_SIZE);
+        } catch (error) {
+            setSavedSocialLoadError(error instanceof Error ? error.message : 'More saved profiles could not be loaded.');
+        } finally {
+            setSavedSocialLoadingMore(false);
+        }
+    };
+
+    const unsaveSocialProfile = async (profile: DiscoveryProfile) => {
+        if (savedSocialRemovingId) return;
+        setSavedSocialRemovingId(profile.id);
+        setSavedSocialLoadError('');
+        try {
+            await removeSavedDiscoveryProfile(profile.id);
+            setSavedSocialProfiles(current => current.filter(row => row.id !== profile.id));
+            setSavedProfiles(current => current.filter(id => id !== profile.id));
+        } catch (error) {
+            setSavedSocialLoadError(error instanceof Error ? error.message : 'This profile could not be removed.');
+        } finally {
+            setSavedSocialRemovingId(null);
+        }
+    };
+
+    useEffect(() => {
+        if (!resumeSocialPanel) return;
+        const frame = requestAnimationFrame(() => {
+            void showSocialPanel(resumeSocialPanel);
+            onSocialPanelResumeConsumed?.();
+        });
+        return () => cancelAnimationFrame(frame);
+        // showSocialPanel is intentionally captured for this one-time navigation return.
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [resumeSocialPanel, onSocialPanelResumeConsumed]);
+
+    useEffect(() => {
+        if (!restoreSavedSocialScrollRef.current || socialPanel !== 'savedProfiles' || savedSocialProfiles.length === 0) return;
+        const frame = requestAnimationFrame(() => {
+            savedSocialScrollRef.current?.scrollTo({ y: savedProfilesScrollPosition, animated: false });
+            restoreSavedSocialScrollRef.current = false;
+        });
+        return () => cancelAnimationFrame(frame);
+    }, [savedProfilesScrollPosition, savedSocialProfiles.length, socialPanel]);
 
     const unmatch = async (match: Profile) => {
         if (!match.matchId || unmatchingMatchIdsRef.current.has(match.matchId)) return;
@@ -426,6 +871,7 @@ export function UserDashboardScreen({
     };
 
     const applyFeedFilters = () => {
+        if (modeChangeLock.current) return;
         const minAge = filterMinAge.trim() ? Number(filterMinAge) : undefined;
         const maxAge = filterMaxAge.trim() ? Number(filterMaxAge) : undefined;
         if ((minAge !== undefined && (!Number.isInteger(minAge) || minAge < 18 || minAge > 100)) ||
@@ -434,8 +880,26 @@ export function UserDashboardScreen({
             Alert.alert('Check age range', 'Choose whole-number ages from 18 to 100, with the minimum no higher than the maximum.');
             return;
         }
-        setFeedFilters({ ...(minAge !== undefined ? { minAge } : {}), ...(maxAge !== undefined ? { maxAge } : {}), ...(filterGender ? { genderIdentity: filterGender } : {}) });
-        setPassedProfiles([]); setDeckIndex(0); setFilterVisible(false);
+        onDashboardFiltersInvoked?.();
+        const nextFilters = {
+            ...(minAge !== undefined ? { minAge } : {}),
+            ...(maxAge !== undefined ? { maxAge } : {}),
+        };
+        setFeedFilters(nextFilters);
+        onDiscoveryFiltersChange?.(nextFilters);
+        setFilterVisible(false);
+        refreshAfterDashboardFiltersChange(nextFilters);
+    };
+
+    const clearFeedFilters = () => {
+        if (modeChangeLock.current) return;
+        onDashboardFiltersInvoked?.();
+        setFilterMinAge('');
+        setFilterMaxAge('');
+        setFeedFilters({});
+        onDiscoveryFiltersChange?.({});
+        setFilterVisible(false);
+        refreshAfterDashboardFiltersChange({});
     };
 
     const openFeature = (feature: string) => {
@@ -447,7 +911,7 @@ export function UserDashboardScreen({
         }
 
         if (feature === 'Kismat' || feature === 'KISMAT' || feature === 'Kismat Connect') {
-            onOpenKismat?.(modeId(selectedDiscoveryMode) === 'kismat' ? 'algorithmic' : modeId(selectedDiscoveryMode) ?? 'algorithmic');
+            onOpenKismat?.(modeId(selectedDiscoveryMode) === 'kismat' ? 'algorithmic' : modeId(selectedDiscoveryMode) ?? 'algorithmic', feedFilters);
             return;
         }
 
@@ -458,7 +922,7 @@ export function UserDashboardScreen({
         if (feature === 'Likes' || feature === 'Chocolate') { void showSocialPanel('chocolates'); return; }
         if (feature === 'Saved Profiles') { onOpenSavedProfiles?.(); return; }
 
-        if (feature === 'Safety & Privacy') { onOpenPrivacyLock?.(); return; }
+        if (feature === 'Privacy Controls') { onOpenPrivacyLock?.(); return; }
         if (feature === 'Video Verification') { onOpenVideoVerification?.(); return; }
 
         if (feature === 'Log Out') {
@@ -482,7 +946,7 @@ export function UserDashboardScreen({
         );
     };
 
-    const visibleProfiles = profiles.filter((profile) => !passedProfiles.includes(profile.id));
+    const visibleProfiles = filterPassedProfiles(profiles, passedProfileIds);
     const deckSize = visibleProfiles.length;
     const safeIndex = deckSize ? deckIndex % deckSize : 0;
     const current = deckSize ? visibleProfiles[safeIndex] : undefined;
@@ -490,34 +954,53 @@ export function UserDashboardScreen({
         ? [visibleProfiles[deckSize - 1], ...visibleProfiles, visibleProfiles[0]]
         : visibleProfiles;
     const loadNextPage = async () => {
-        if (partnerSearchQuery.trim() || pageLoadLock.current || feedExhausted.current || modeId(selectedDiscoveryMode) === 'kismat') return;
+        if (partnerSearchQuery.trim() || pageLoadLock.current || feedExhausted.current || modeId(selectedDiscoveryMode) === 'kismat' || modeChangeLock.current || browsePreferencesSaving || isLoadingProfiles) return;
         const mode = modeId(selectedDiscoveryMode);
         if (!mode) return;
         pageLoadLock.current = true;
         const version = feedVersion.current;
         const nextPage = feedPage.current + 1;
         try {
-            const rows = await getDiscoveryFeed(mode, undefined, nextPage, 30, feedFilters);
-            if (version !== feedVersion.current) return;
-            const mapped = profilesForDiscoveryMode(rows, mode).map(row => ({ ...row, image: getDiscoveryPhotoUrl(row.image), distance: row.distanceBand ?? 'Distance hidden' }));
-            setProfiles(currentProfiles => {
-                const seen = new Set(currentProfiles.map(profile => profile.id));
-                return [...currentProfiles, ...mapped.filter(profile => !seen.has(profile.id))];
-            });
+            const snapshotId = activeSnapshotId;
+            const cursor = feedCursor.current;
+            if (!snapshotId || !cursor) {
+                feedExhausted.current = true;
+                return;
+            }
+            const response = await continueDiscoveryFeedSnapshot(snapshotId, cursor);
+            if (!isCurrentDiscoveryRequest(version, feedVersion.current)) return;
+            const mapped = profilesForDiscoveryMode(response.profiles, mode).map(row => ({ ...row, image: getDiscoveryPhotoUrl(row.image), distance: row.distanceBand ?? 'Distance hidden' }));
+            setProfiles(currentProfiles => appendUniqueDiscoveryProfiles(currentProfiles, mapped));
+            feedCursor.current = response.nextCursor;
+            feedPositionRevision.current = Math.max(feedPositionRevision.current, response.positionRevision);
             feedPage.current = nextPage;
-            if (rows.length < 30) feedExhausted.current = true;
+            if (response.exhausted || !response.nextCursor) feedExhausted.current = true;
         } catch (error) {
             Alert.alert('Unable to load more profiles', error instanceof Error ? error.message : 'Please try again.');
-        } finally { if (version === feedVersion.current) pageLoadLock.current = false; }
+        } finally { if (isCurrentDiscoveryRequest(version, feedVersion.current)) pageLoadLock.current = false; }
     };
+    useEffect(() => {
+        if (!activeSnapshotId || !current?.id || current.compatibilityPercentage === undefined) return;
+        const requestVersion = ++positionRequestVersion.current;
+        const revision = Math.max(feedPositionRevision.current + 1, requestVersion);
+        feedPositionRevision.current = revision;
+        const requestedSnapshotId = activeSnapshotId;
+        void updateDiscoveryFeedSnapshotPosition(requestedSnapshotId, current.id, revision)
+            .then(result => {
+                if (requestedSnapshotId === activeSnapshotIdRef.current && requestVersion === positionRequestVersion.current) {
+                    feedPositionRevision.current = Math.max(feedPositionRevision.current, result.positionRevision);
+                }
+            })
+            .catch(() => undefined);
+    }, [activeSnapshotId, current?.id, current?.compatibilityPercentage]);
     useEffect(() => {
         if (!isLoadingProfiles && profiles.length > 0 && deckIndex >= profiles.length - 5) void loadNextPage();
     // Page fetch is intentionally triggered when the active card approaches the loaded tail.
     // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [deckIndex, profiles.length, isLoadingProfiles, selectedDiscoveryMode, partnerSearchQuery]);
-    const performAction = async (profile: Profile, action: 'LIKE' | 'CHOCOLATE' | 'PASS' | 'VIEW') => {
+    const performAction = async (profile: Profile, action: 'LIKE' | 'CHOCOLATE' | 'VIEW') => {
         if (action === 'VIEW') {
-            onOpenOtherProfile?.(profile.id);
+            onOpenOtherProfile?.(profile.id, profile.cardMarker === 'Ⓢ');
             void recordProfileAction(profile.id, 'VIEW').catch(() => undefined);
             return;
         }
@@ -525,9 +1008,6 @@ export function UserDashboardScreen({
         actionLock.current = true; setProfileActionBusy(true);
         try {
             const result = await recordProfileAction(profile.id, action);
-            if (action === 'PASS') {
-                setPassedProfiles(current => current.includes(profile.id) ? current : [...current, profile.id]);
-            }
             if (action === 'LIKE') {
                 setLikedProfiles(current => current.includes(profile.id) ? current : [...current, profile.id]);
                 setSavedProfiles(current => current.includes(profile.id) ? current : [...current, profile.id]);
@@ -593,16 +1073,14 @@ export function UserDashboardScreen({
     const resetDeck = async () => {
         try {
             await resetSyntheticDiscoveryImpressions();
-            await refreshFeed();
-            // The server retains every genuine-account PASS. Clearing this local
-            // deck filter is safe after refresh because those rows remain excluded there.
-            setPassedProfiles([]);
+            await refreshFeed(undefined, selectedDiscoveryMode, feedFilters, savedIntentRef.current, 'refresh');
         } catch (error) { Alert.alert('Unable to reset demo profiles', error instanceof Error ? error.message : 'Please try again.'); }
     };
 
 
 
     return (
+        <GestureHandlerRootView style={styles.gestureHandlerRoot}>
         <SafeAreaView style={styles.screen} edges={['top']}>
             <StatusBar barStyle="light-content" backgroundColor={ESPRESSO} />
             <LinearGradient
@@ -636,12 +1114,17 @@ export function UserDashboardScreen({
 
                 <View style={styles.headerActions}>
                     <Pressable
+                        style={styles.discoveryRefreshButton}
                         accessibilityRole="button"
-                        accessibilityLabel="Privacy settings"
-                        onPress={() => onOpenPrivacyLock?.()}
-                        style={styles.headerIcon}
+                        accessibilityLabel="Refresh discovery"
+                        hitSlop={8}
+                        accessibilityState={{ disabled: isDiscoveryRefreshing || isLoadingProfiles, busy: isDiscoveryRefreshing }}
+                        disabled={isDiscoveryRefreshing || isLoadingProfiles}
+                        onPress={() => { void refreshDiscoveryFeed(); }}
                     >
-                        <Ionicons name="shield-checkmark-outline" size={23} color={COCOA} />
+                        {isDiscoveryRefreshing
+                            ? <ActivityIndicator size="small" color={GOLD} />
+                            : <Ionicons name="refresh-outline" size={18} color={GOLD} />}
                     </Pressable>
 
                     <Pressable accessibilityRole="button" accessibilityLabel="Notifications" onPress={() => void showSocialPanel('notifications')} style={styles.headerIcon}>
@@ -663,11 +1146,17 @@ export function UserDashboardScreen({
 
             <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
                 {/* Context pills — what you're looking for, and how */}
-                <View style={styles.contextRow}>
-                    <View style={styles.intentDropdownAnchor}>
+                <View style={styles.contextPillsRow}>
+                    <View style={[
+                        styles.intentDropdownAnchor,
+                        { width: discoveryPillWidth },
+                    ]}>
                         <Pressable
+                            disabled={isDiscoveryRefreshing}
                             style={styles.contextPill}
                             onPress={() => {
+                                setFilterVisible(false);
+                                setBrowsePreferencesExpanded(false);
                                 setDiscoveryDropdownVisible(false);
                                 setIntentDropdownVisible((visible) => !visible);
                             }}
@@ -683,7 +1172,7 @@ export function UserDashboardScreen({
                                 pointerEvents="none"
                             />
                             <Ionicons name="heart-outline" size={13} color={CREAM} />
-                            <Text variant="label" color={CREAM} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.72} style={styles.contextText}>
+                            <Text variant="label" color={CREAM} numberOfLines={2} style={styles.contextText}>
                                 {selectedSearchIntent}
                             </Text>
                             <Ionicons name={intentDropdownVisible ? 'chevron-up' : 'chevron-down'} size={12} color={GOLD} />
@@ -711,80 +1200,42 @@ export function UserDashboardScreen({
                                             <Pressable
                                                 key={option.id}
                                                 style={[styles.intentDropdownOption, selected && styles.intentDropdownOptionSelected]}
-                                                onPress={() => { void (async () => {
-                                                    try { await saveDatingIntents([option.id]); setSelectedSearchIntent(option.title); setIntentDropdownVisible(false); }
-                                                    catch (error) { Alert.alert('Unable to save search intent', error instanceof Error ? error.message : 'Please try again.'); }
-                                                })(); }}
-                                                accessibilityRole="button"
-                                                accessibilityState={{ selected }}
-                                            >
-                                                <Ionicons name={option.icon} size={15} color={CREAM} />
-                                                <Text variant="label" color={CREAM} style={styles.intentDropdownOptionText}>
-                                                    {option.title}
-                                                </Text>
-                                                {selected && <Ionicons name="checkmark" size={15} color={GOLD} />}
-                                            </Pressable>
-                                        );
-                                    })}
-                                </View>
-                            </>
-                        )}
-                    </View>
-
-                    <View style={styles.discoveryDropdownAnchor}>
-                        <Pressable
-                            style={styles.contextPill}
-                            onPress={() => {
-                                setIntentDropdownVisible(false);
-                                setDiscoveryDropdownVisible((visible) => !visible);
-                            }}
-                            accessibilityRole="button"
-                            accessibilityLabel={`Discovery mode: ${selectedDiscoveryMode}. Show discovery modes`}
-                            accessibilityState={{ expanded: discoveryDropdownVisible }}
-                        >
-                            <LinearGradient
-                                colors={['#2B1A12', '#21140E', ESPRESSO]}
-                                start={{ x: 0, y: 0 }}
-                                end={{ x: 1, y: 1 }}
-                                style={StyleSheet.absoluteFill}
-                                pointerEvents="none"
-                            />
-                            <Ionicons name="compass-outline" size={13} color={CREAM} />
-                            <Text variant="label" color={CREAM} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.72} style={styles.contextText}>
-                                {selectedDiscoveryMode}
-                            </Text>
-                            <Ionicons name={discoveryDropdownVisible ? 'chevron-up' : 'chevron-down'} size={12} color={GOLD} />
-                        </Pressable>
-
-                        {discoveryDropdownVisible && (
-                            <>
-                                <Pressable
-                                    style={styles.discoveryDropdownDismiss}
-                                    onPress={() => setDiscoveryDropdownVisible(false)}
-                                    accessibilityRole="button"
-                                    accessibilityLabel="Close discovery mode menu"
-                                />
-                                <View style={styles.discoveryDropdown}>
-                                    <LinearGradient
-                                        colors={['#2B1A12', '#21140E', ESPRESSO]}
-                                        start={{ x: 0, y: 0 }}
-                                        end={{ x: 1, y: 1 }}
-                                        style={StyleSheet.absoluteFill}
-                                        pointerEvents="none"
-                                    />
-                                    {DISCOVERY_MODE_OPTIONS.map((option) => {
-                                        const selected = selectedDiscoveryMode === option.title;
-                                        return (
-                                            <Pressable
-                                                key={option.id}
-                                                style={[styles.intentDropdownOption, selected && styles.intentDropdownOptionSelected]}
                                                 onPress={() => {
-                                                    if (option.id === 'kismat') {
-                                                        setDiscoveryDropdownVisible(false);
-                                                        onOpenKismat?.(modeId(selectedDiscoveryMode) === 'kismat' ? 'algorithmic' : modeId(selectedDiscoveryMode) ?? 'algorithmic');
-                                                        return;
-                                                    }
-                                                    void selectMode(option.id);
+                                                    if (modeChangeLock.current) return;
+                                                    void (async () => {
+                                                        modeChangeLock.current = true;
+                                                        try {
+                                                            const response = await saveDatingIntents([option.id]);
+                                                            if (!response.intents.includes(option.id)) throw new Error('The selected dating intent was not confirmed.');
+                                                            savedIntentRef.current = option.id;
+                                                            setSelectedSearchIntent(option.title);
+                                                            setIntentDropdownVisible(false);
+
+                                                            if (!partnerSearchQueryRef.current.trim() && !initialDiscoverySearch) {
+                                                                invalidateFeedRequests();
+                                                                setProfiles([]);
+                                                                setDeckIndex(0);
+                                                                setCarouselReady(false);
+                                                                setDiscoveryRefreshError('');
+                                                                skipAutoRefresh.current = true;
+                                                                setIsLoadingProfiles(true);
+                                                                setIsDiscoveryRefreshing(true);
+                                                                try {
+                                                                    await refreshFeed(undefined, selectedDiscoveryMode);
+                                                                } catch (error) {
+                                                                    setDiscoveryRefreshError(error instanceof Error ? error.message : 'Please try again.');
+                                                                    Alert.alert('Unable to refresh discovery', error instanceof Error ? error.message : 'Please try again.');
+                                                                } finally {
+                                                                    setIsLoadingProfiles(false);
+                                                                    setIsDiscoveryRefreshing(false);
+                                                                }
+                                                            }
+                                                        } catch (error) {
+                                                            Alert.alert('Unable to save search intent', error instanceof Error ? error.message : 'Please try again.');
+                                                        } finally {
+                                                            modeChangeLock.current = false;
+                                                        }
+                                                    })();
                                                 }}
                                                 accessibilityRole="button"
                                                 accessibilityState={{ selected }}
@@ -801,28 +1252,233 @@ export function UserDashboardScreen({
                             </>
                         )}
                     </View>
-                    <Pressable
-                        style={styles.dashboardDiscoveryFiltersButton}
-                        accessibilityRole="button"
-                        accessibilityLabel="Dashboard discovery filters"
-                        onPress={() => {
-                            setFilterMinAge(feedFilters.minAge?.toString() ?? '');
-                            setFilterMaxAge(feedFilters.maxAge?.toString() ?? '');
-                            setFilterGender(feedFilters.genderIdentity ?? '');
-                            setFilterVisible(true);
-                        }}
-                        hitSlop={8}
-                    >
-                        <LinearGradient
-                            colors={['#2B1A12', '#21140E', ESPRESSO]}
-                            start={{ x: 0, y: 0 }}
-                            end={{ x: 1, y: 1 }}
-                            style={StyleSheet.absoluteFill}
-                            pointerEvents="none"
-                        />
-                        <Ionicons name="options-outline" size={20} color={GOLD} />
-                    </Pressable>
+
+                    <View style={[
+                        styles.discoveryDropdownAnchor,
+                        { width: discoveryPillWidth },
+                    ]}>
+                        <Pressable
+                            disabled={isDiscoveryRefreshing}
+                            style={styles.contextPill}
+                            onPress={() => {
+                                setFilterVisible(false);
+                                setIntentDropdownVisible(false);
+                                if (discoveryDropdownVisible) setBrowsePreferencesExpanded(false);
+                                setDiscoveryDropdownVisible((visible) => !visible);
+                            }}
+                            accessibilityRole="button"
+                            accessibilityLabel={`Discovery mode: ${selectedDiscoveryMode}. Show discovery modes`}
+                            accessibilityState={{ expanded: discoveryDropdownVisible }}
+                        >
+                            <LinearGradient
+                                colors={['#2B1A12', '#21140E', ESPRESSO]}
+                                start={{ x: 0, y: 0 }}
+                                end={{ x: 1, y: 1 }}
+                                style={StyleSheet.absoluteFill}
+                                pointerEvents="none"
+                            />
+                            <Ionicons name="compass-outline" size={13} color={CREAM} />
+                            <Text variant="label" color={CREAM} numberOfLines={2} style={styles.contextText}>
+                                {selectedDiscoveryMode}
+                            </Text>
+                            <Ionicons name={discoveryDropdownVisible ? 'chevron-up' : 'chevron-down'} size={12} color={GOLD} />
+                        </Pressable>
+
+                        {discoveryDropdownVisible && (
+                            <>
+                                <Pressable
+                                    style={styles.discoveryDropdownDismiss}
+                                    onPress={() => {
+                                        setBrowsePreferencesExpanded(false);
+                                        setDiscoveryDropdownVisible(false);
+                                    }}
+                                    accessibilityRole="button"
+                                    accessibilityLabel="Close discovery mode menu"
+                                />
+                                <View style={[styles.discoveryDropdown, discoveryDropdownLayout]}>
+                                    <LinearGradient
+                                        colors={['#2B1A12', '#21140E', ESPRESSO]}
+                                        start={{ x: 0, y: 0 }}
+                                        end={{ x: 1, y: 1 }}
+                                        style={StyleSheet.absoluteFill}
+                                        pointerEvents="none"
+                                    />
+                                    <ScrollView
+                                        style={styles.discoveryDropdownScroll}
+                                        contentContainerStyle={styles.discoveryDropdownContent}
+                                        showsVerticalScrollIndicator={false}
+                                        keyboardShouldPersistTaps="handled"
+                                        nestedScrollEnabled
+                                    >
+                                        {DISCOVERY_MODE_OPTIONS.map((option) => {
+                                            const selected = selectedDiscoveryMode === option.title;
+                                            const isBrowse = option.id === 'browse';
+                                            return (
+                                                <View key={option.id}>
+                                                    <Pressable
+                                                        style={[styles.intentDropdownOption, selected && styles.discoveryDropdownOptionSelected]}
+                                                        onPress={() => {
+                                                            if (isBrowse) {
+                                                                if (selected) {
+                                                                    setBrowsePreferencesExpanded(expanded => !expanded);
+                                                                } else {
+                                                                    setBrowsePreferencesExpanded(true);
+                                                                    void selectMode('browse', true);
+                                                                }
+                                                                return;
+                                                            }
+                                                            setBrowsePreferencesExpanded(false);
+                                                            void selectMode('algorithmic');
+                                                        }}
+                                                        accessibilityRole="button"
+                                                        accessibilityState={{ selected, ...(isBrowse ? { expanded: browsePreferencesExpanded } : {}) }}
+                                                    >
+                                                        <Ionicons name={option.icon} size={15} color={CREAM} />
+                                                        <Text variant="label" color={CREAM} style={styles.intentDropdownOptionText}>
+                                                            {option.title}
+                                                        </Text>
+                                                        {isBrowse && browsePreferencesSaving ? <ActivityIndicator size="small" color={GOLD} /> : null}
+                                                        {isBrowse ? <Ionicons name={browsePreferencesExpanded ? 'chevron-up' : 'chevron-down'} size={14} color={GOLD} /> : null}
+                                                        {selected && !isBrowse && <Ionicons name="checkmark" size={15} color={GOLD} />}
+                                                    </Pressable>
+                                                    {isBrowse && browsePreferencesExpanded ? (
+                                                        <View style={styles.browsePreferencesSubmenu}>
+                                                            <View style={styles.browsePreferenceSection}>
+                                                                <Pressable
+                                                                    style={styles.browsePreferenceHeading}
+                                                                    accessibilityRole="button"
+                                                                    accessibilityState={{ expanded: browseInterestsExpanded }}
+                                                                    onPress={() => setBrowseInterestsExpanded(expanded => !expanded)}
+                                                                >
+                                                                    <Text variant="caption" color={GOLD}>Interests</Text>
+                                                                    <Ionicons name={browseInterestsExpanded ? 'chevron-up' : 'chevron-down'} size={13} color={GOLD} />
+                                                                </Pressable>
+                                                                {browseInterestsExpanded ? (
+                                                                    renderBrowsePreferenceHorizontalList(visibleBrowseInterests, toggleBrowseInterest)
+                                                                ) : null}
+                                                            </View>
+                                                            <View style={styles.browsePreferenceSection}>
+                                                                <Pressable
+                                                                    style={styles.browsePreferenceHeading}
+                                                                    accessibilityRole="button"
+                                                                    accessibilityState={{ expanded: browseLifestyleExpanded }}
+                                                                    onPress={() => setBrowseLifestyleExpanded(expanded => !expanded)}
+                                                                >
+                                                                    <Text variant="caption" color={GOLD}>Lifestyle</Text>
+                                                                    <Ionicons name={browseLifestyleExpanded ? 'chevron-up' : 'chevron-down'} size={13} color={GOLD} />
+                                                                </Pressable>
+                                                                {browseLifestyleExpanded ? (
+                                                                    renderBrowsePreferenceHorizontalList(visibleBrowseLifestyles, toggleBrowseLifestyle)
+                                                                ) : null}
+                                                            </View>
+                                                        </View>
+                                                    ) : null}
+                                                </View>
+                                            );
+                                        })}
+                                    </ScrollView>
+                                </View>
+                            </>
+                        )}
+                    </View>
+                    <View style={[styles.discoveryFiltersDropdownAnchor, { width: DASHBOARD_DISCOVERY_ACTION_WIDTH }]}>
+                        <Pressable
+                            style={styles.dashboardDiscoveryFiltersButton}
+                            accessibilityRole="button"
+                            accessibilityLabel="Dashboard discovery filters"
+                            accessibilityState={{ expanded: filterVisible }}
+                            onPress={() => {
+                                setFilterMinAge(feedFilters.minAge?.toString() ?? '');
+                                setFilterMaxAge(feedFilters.maxAge?.toString() ?? '');
+                                setIntentDropdownVisible(false);
+                                setDiscoveryDropdownVisible(false);
+                                setBrowsePreferencesExpanded(false);
+                                setFilterVisible(visible => !visible);
+                            }}
+                            hitSlop={8}
+                        >
+                            <LinearGradient
+                                colors={['#2B1A12', '#21140E', ESPRESSO]}
+                                start={{ x: 0, y: 0 }}
+                                end={{ x: 1, y: 1 }}
+                                style={StyleSheet.absoluteFill}
+                                pointerEvents="none"
+                            />
+                            <Ionicons name="options-outline" size={20} color={GOLD} />
+                        </Pressable>
+                        {filterVisible && (
+                            <>
+                                <Pressable
+                                    style={styles.discoveryFiltersDismiss}
+                                    onPress={() => setFilterVisible(false)}
+                                    accessibilityRole="button"
+                                    accessibilityLabel="Close discovery filters"
+                                />
+                                <View style={[
+                                    styles.discoveryDropdown,
+                                    styles.discoveryFiltersDropdown,
+                                    { width: discoveryFiltersDropdownWidth, left: DASHBOARD_DISCOVERY_ACTION_WIDTH - discoveryFiltersDropdownWidth },
+                                ]}>
+                                    <LinearGradient
+                                        colors={['#2B1A12', '#21140E', ESPRESSO]}
+                                        start={{ x: 0, y: 0 }}
+                                        end={{ x: 1, y: 1 }}
+                                        style={StyleSheet.absoluteFill}
+                                        pointerEvents="none"
+                                    />
+                                    <ScrollView
+                                        style={styles.discoveryFiltersScroll}
+                                        contentContainerStyle={styles.discoveryFiltersContent}
+                                        showsVerticalScrollIndicator={false}
+                                        keyboardShouldPersistTaps="handled"
+                                    >
+                                        <View style={styles.filterDropdownTitleRow}>
+                                            <Text variant="label" color={CREAM}>AGE FILTER</Text>
+                                            <Pressable style={styles.filterDropdownClose} onPress={() => setFilterVisible(false)} accessibilityRole="button" accessibilityLabel="Close discovery filters">
+                                                <Ionicons name="close" size={20} color={GOLD} />
+                                            </Pressable>
+                                        </View>
+                                        <View style={styles.ageFilterRow}>
+                                            <View style={styles.ageFilterField}>
+                                                <Text variant="caption" color={GOLD}>MIN AGE</Text>
+                                                <TextInput value={filterMinAge} onChangeText={setFilterMinAge} keyboardType="number-pad" maxLength={3} placeholder="18" placeholderTextColor="#AFA2BC" style={styles.ageFilterInput} />
+                                            </View>
+                                            <View style={styles.ageFilterField}>
+                                                <Text variant="caption" color={GOLD}>MAX AGE</Text>
+                                                <TextInput value={filterMaxAge} onChangeText={setFilterMaxAge} keyboardType="number-pad" maxLength={3} placeholder="Any" placeholderTextColor="#AFA2BC" style={styles.ageFilterInput} />
+                                            </View>
+                                        </View>
+                                        <View style={styles.filterActions}>
+                                            <Pressable style={styles.filterClearButton} onPress={clearFeedFilters} accessibilityRole="button">
+                                                <Text variant="label" color={GOLD} style={styles.filterActionText}>CLEAR</Text>
+                                            </Pressable>
+                                            <Pressable style={styles.filterApply} onPress={applyFeedFilters} accessibilityRole="button">
+                                                <Text variant="label" color={ESPRESSO} style={styles.filterActionText}>APPLY FILTERS</Text>
+                                            </Pressable>
+                                        </View>
+                                    </ScrollView>
+                                </View>
+                            </>
+                        )}
+                    </View>
                 </View>
+
+                {discoveryRefreshError ? (
+                    <View style={styles.discoveryRefreshError}>
+                        <Text variant="caption" color={colors.moonlight.silver} style={styles.discoveryRefreshErrorText}>
+                            Couldn’t refresh discovery. {discoveryRefreshError}
+                        </Text>
+                        <Pressable
+                            accessibilityRole="button"
+                            accessibilityLabel="Retry discovery refresh"
+                            disabled={isDiscoveryRefreshing}
+                            onPress={() => { void refreshDiscoveryFeed(); }}
+                            style={styles.discoveryRefreshRetry}
+                        >
+                            <Text variant="label" color={GOLD}>Retry</Text>
+                        </Pressable>
+                    </View>
+                ) : null}
 
                 {initialDiscoverySearch && (
                     <View style={styles.activeSearchBanner}>
@@ -877,10 +1533,6 @@ export function UserDashboardScreen({
                                 }
 
                                 if (nextIndex >= 0 && nextIndex < deckSize && nextIndex !== safeIndex) {
-                                    if (!likedProfiles.includes(current!.id) && !chocolateSentProfiles.includes(current!.id) && !swipeActioned.current.has(current!.id)) {
-                                        swipeActioned.current.add(current!.id);
-                                        void recordProfileAction(current!.id, 'PASS').catch(error => Alert.alert('Pass not saved', error instanceof Error ? error.message : 'Please try again.'));
-                                    }
                                     setDeckIndex(nextIndex);
                                 }
                             }}
@@ -929,15 +1581,6 @@ export function UserDashboardScreen({
                                         <View style={styles.profileActionRail}>
                                             <Pressable
                                                 accessibilityRole="button"
-                                                accessibilityLabel={`Pass on ${profile.name}`}
-                                                onPress={(event) => { event.stopPropagation(); void performAction(profile, 'PASS'); }}
-                                                disabled={profileActionBusy}
-                                                style={styles.profileActionButton}
-                                            >
-                                                <Ionicons name="close" size={23} color={CREAM} />
-                                            </Pressable>
-                                            <Pressable
-                                                accessibilityRole="button"
                                                 accessibilityLabel={`Like ${profile.name}`}
                                                 onPress={(event) => { event.stopPropagation(); handleLike(profile); }}
                                                 disabled={profileActionBusy}
@@ -980,6 +1623,7 @@ export function UserDashboardScreen({
                                                 </Text>
                                                 {profile.verified && <Ionicons name="checkmark-circle" size={19} color="#E8BE79" />}
                                             </View>
+                                            <CompatibilitySummary result={profile} compact />
                                             <View style={styles.photoProfileMetaLine}>
                                                 <Ionicons name="location-outline" size={14} color="#F8DCC6" />
                                                 <Text style={styles.photoProfileMetaText} numberOfLines={1}>
@@ -1379,17 +2023,20 @@ export function UserDashboardScreen({
                 </View>
             </Modal>
 
-            <Modal visible={notificationVisible} transparent animationType="fade" onRequestClose={() => setNotificationVisible(false)}>
-                <View style={styles.simpleModalRoot}>
-                    <Pressable style={styles.simpleModalBackdrop} onPress={() => setNotificationVisible(false)} />
-                    <View style={styles.simpleModalCard}>
-                        <View style={styles.modalTitleRow}>
-                            <Text variant="heading3" style={styles.modalHeading}>{socialPanel === 'chocolates' ? 'Incoming Chocolate' : socialPanel === 'matches' ? 'Matches' : 'Notifications'}</Text>
-                            <Pressable onPress={() => setNotificationVisible(false)}>
+            <Modal visible={notificationVisible} transparent animationType="none" statusBarTranslucent navigationBarTranslucent onRequestClose={closeSocialDrawer}>
+                <View style={styles.socialDrawerModalRoot}>
+                    <Animated.View style={[styles.socialDrawerBackdrop, { opacity: socialDrawerBackdropOpacity }]} />
+                    <Pressable style={styles.socialDrawerBackdropPressable} onPress={closeSocialDrawer} accessibilityRole="button" accessibilityLabel="Close notifications drawer" />
+                    <Animated.View style={[styles.socialDrawerPanel, { width: notificationDrawerWidth, transform: [{ translateX: socialDrawerTranslateX }] }]}>
+                    <SafeAreaView style={styles.socialDrawerSafeArea} edges={['top', 'bottom']}>
+                    <View style={styles.socialDrawerContent}>
+                        <View style={[styles.modalTitleRow, styles.socialDrawerTitleRow]} {...socialDrawerPanResponder.panHandlers}>
+                            <Text variant="heading3" numberOfLines={1} style={[styles.modalHeading, styles.socialDrawerHeading]}>{socialPanel === 'chocolates' ? 'Incoming Chocolate' : socialPanel === 'matches' ? 'Matches' : socialPanel === 'savedProfiles' ? 'Saved Profiles' : 'Notifications'}</Text>
+                            <Pressable onPress={closeSocialDrawer} accessibilityRole="button" accessibilityLabel="Close notifications drawer" hitSlop={8}>
                                 <Ionicons name="close" size={24} color={colors.ivory} />
                             </Pressable>
                         </View>
-                        <View style={styles.socialTabs}>{(['chocolates', 'matches', 'notifications'] as const).map(panel => <Pressable key={panel} onPress={() => void showSocialPanel(panel)} style={[styles.socialTab, socialPanel === panel && styles.socialTabActive]}><Text variant="caption" color={socialPanel === panel ? ESPRESSO : CREAM}>{panel === 'chocolates' ? 'CHOCOLATE' : panel.toUpperCase()}</Text></Pressable>)}</View>
+                        <View style={styles.socialTabs}>{(['chocolates', 'matches', 'savedProfiles'] as const).map(panel => <Pressable key={panel} onPress={() => void showSocialPanel(panel)} style={[styles.socialTab, socialPanel === panel && styles.socialTabActive]}><Text variant="caption" color={socialPanel === panel ? ESPRESSO : CREAM}>{panel === 'chocolates' ? 'CHOCOLATE' : panel === 'matches' ? 'MATCHES' : 'SAVED PROFILES'}</Text></Pressable>)}</View>
                         {socialPanel === 'matches' ? (
                             <View style={styles.matchesPanel}>
                                 <View style={styles.matchesPanelToolbar}>
@@ -1429,7 +2076,7 @@ export function UserDashboardScreen({
                                         )}
                                         {mutualMatches.map(match => (
                                             <View key={match.matchId ?? match.id} style={styles.matchDetailCard}>
-                                                <Pressable style={styles.matchDetailIdentity} onPress={() => { setNotificationVisible(false); void performAction(match, 'VIEW'); }} accessibilityRole="button" accessibilityLabel={`Open ${match.name}, age ${match.age}`}>
+                                                <Pressable style={styles.matchDetailIdentity} onPress={() => { closeSocialDrawer(); void performAction(match, 'VIEW'); }} accessibilityRole="button" accessibilityLabel={`Open ${match.name}, age ${match.age}`}>
                                                     <View style={styles.matchDetailPhotoWrap}>
                                                         <AuthenticatedProfilePhoto uri={match.image} headers={imageHeaders} style={styles.matchDetailPhoto} />
                                                         {match.online && <View style={styles.matchDetailOnlineDot} />}
@@ -1456,12 +2103,75 @@ export function UserDashboardScreen({
                             <View style={styles.emptyNotification}><ActivityIndicator size="small" color={GOLD} /><Text variant="bodySmall" color={colors.moonlight.silver}>Loading…</Text></View>
                         ) : socialError ? (
                             <View style={styles.emptyNotification}><Text variant="bodySmall" color={colors.moonlight.silver}>{socialError}</Text><Pressable onPress={() => void showSocialPanel(socialPanel)}><Text variant="label" color={GOLD}>TRY AGAIN</Text></Pressable></View>
+                        ) : socialPanel === 'savedProfiles' ? (
+                            <View style={styles.savedSocialPanel}>
+                                <View style={styles.matchesPanelToolbar}>
+                                    <Text variant="caption" color={colors.moonlight.silver}>Only you can see profiles you save.</Text>
+                                    <Pressable disabled={socialBusy} onPress={() => void showSocialPanel('savedProfiles')} style={styles.matchRefreshButton} accessibilityRole="button" accessibilityLabel="Refresh Saved Profiles">
+                                        {socialBusy ? <ActivityIndicator size="small" color={GOLD} /> : <Ionicons name="refresh-outline" size={16} color={GOLD} />}
+                                        <Text variant="caption" color={GOLD}>Refresh</Text>
+                                    </Pressable>
+                                </View>
+                                {savedSocialLoadError ? <Text accessibilityRole="alert" variant="caption" color={GOLD} style={styles.savedSocialError}>{savedSocialLoadError}</Text> : null}
+                                {savedSocialProfiles.length ? (
+                                    <ScrollView
+                                        ref={savedSocialScrollRef}
+                                        style={styles.socialList}
+                                        showsVerticalScrollIndicator={false}
+                                        onScrollEndDrag={event => onSavedProfilesScrollPositionChange?.(event.nativeEvent.contentOffset.y)}
+                                        onMomentumScrollEnd={event => onSavedProfilesScrollPositionChange?.(event.nativeEvent.contentOffset.y)}
+                                    >
+                                        {savedSocialProfiles.map(profile => (
+                                            <View key={profile.id} style={styles.savedSocialProfileRow}>
+                                                <Pressable
+                                                    accessibilityRole="button"
+                                                    accessibilityLabel={`Open ${profile.name}, age ${profile.age}`}
+                                                    onPress={() => { closeSocialDrawer(); onOpenSavedProfile?.(profile.id, profile.cardMarker === 'Ⓢ'); }}
+                                                    style={styles.savedSocialProfileOpen}
+                                                >
+                                                    <View style={styles.savedSocialPhotoFrame}>
+                                                        <AuthenticatedProfilePhoto uri={getDiscoveryPhotoUrl(profile.image)} headers={imageHeaders} style={styles.savedSocialAvatar} />
+                                                    </View>
+                                                    <View style={styles.savedSocialProfileInfo}>
+                                                        <Text variant="label" color={CREAM} numberOfLines={1} style={styles.savedSocialProfileName}>{profile.name}, {profile.age}</Text>
+                                                        {!!profile.location && <Text variant="caption" color={colors.moonlight.silver} numberOfLines={1} style={styles.savedSocialProfileDetail}>{profile.location}</Text>}
+                                                        {!!profile.interests && <Text variant="caption" color={colors.moonlight.silver} numberOfLines={1} style={styles.savedSocialProfileDetail}>{profile.interests}</Text>}
+                                                    </View>
+                                                    <View style={styles.savedSocialChevron}><Ionicons name="chevron-forward" size={18} color={GOLD} /></View>
+                                                </Pressable>
+                                                <Pressable
+                                                    accessibilityRole="button"
+                                                    accessibilityLabel={`Unsave ${profile.name}`}
+                                                    accessibilityState={{ disabled: savedSocialRemovingId !== null }}
+                                                    disabled={savedSocialRemovingId !== null}
+                                                    onPress={() => void unsaveSocialProfile(profile)}
+                                                    style={styles.savedSocialUnsaveButton}
+                                                >
+                                                    {savedSocialRemovingId === profile.id ? <ActivityIndicator size="small" color={GOLD} /> : <Ionicons name="bookmark-outline" size={18} color={GOLD} />}
+                                                </Pressable>
+                                            </View>
+                                        ))}
+                                        {savedSocialHasMore ? (
+                                            <Pressable disabled={savedSocialLoadingMore} onPress={() => void loadMoreSavedSocialProfiles()} style={styles.savedSocialLoadMore} accessibilityRole="button">
+                                                {savedSocialLoadingMore ? <ActivityIndicator size="small" color={GOLD} /> : <Ionicons name="chevron-down" size={17} color={GOLD} />}
+                                                <Text variant="label" color={GOLD}>{savedSocialLoadingMore ? 'LOADING…' : 'LOAD MORE'}</Text>
+                                            </Pressable>
+                                        ) : null}
+                                    </ScrollView>
+                                ) : (
+                                    <View style={styles.savedSocialEmpty}>
+                                        <Ionicons name="bookmark-outline" size={34} color={GOLD} />
+                                        <Text variant="heading3" color={CREAM}>Keep a profile close</Text>
+                                        <Text variant="bodySmall" color={colors.moonlight.silver} style={styles.matchesEmptyMessage}>Profiles you save with Save Profile will appear here.</Text>
+                                    </View>
+                                )}
+                            </View>
                         ) : socialPanel === 'chocolates' ? (
                             incomingChocolates.length ? (
                                 <ScrollView style={styles.socialList}>
                                     {incomingChocolates.map(chocolate => (
                                         <View key={chocolate.id} style={styles.incomingChocolateCard}>
-                                            <Pressable style={styles.socialRow} onPress={() => { setNotificationVisible(false); onOpenOtherProfile?.(chocolate.id); }}>
+                                            <Pressable style={styles.socialRow} onPress={() => { closeSocialDrawer(); onOpenOtherProfile?.(chocolate.id); }}>
                                                 <AuthenticatedProfilePhoto uri={getDiscoveryPhotoUrl(chocolate.image)} headers={imageHeaders} style={styles.socialAvatar} />
                                                 <View style={styles.socialText}>
                                                     <Text variant="label" color={CREAM}>{chocolate.name}, {chocolate.age}</Text>
@@ -1485,8 +2195,8 @@ export function UserDashboardScreen({
                                         void markDiscoveryNotificationRead(item.id).then(() => setNotificationRows(rows => rows.map(row => row.id === item.id ? { ...row, read: true } : row))).catch(() => undefined);
                                         if (item.matchId) {
                                             const match = mutualMatches.find(row => row.matchId === item.matchId);
-                                            if (match) { setNotificationVisible(false); onOpenOtherProfile?.(match.id); }
-                                        } else if (item.profileId) { setNotificationVisible(false); onOpenOtherProfile?.(item.profileId); }
+                                            if (match) { closeSocialDrawer(); onOpenOtherProfile?.(match.id); }
+                                        } else if (item.profileId) { closeSocialDrawer(); onOpenOtherProfile?.(item.profileId); }
                                     }}>
                                         {item.type === 'CHOCOLATE' ? <ChocolatePieceIcon size={24} /> : <Ionicons name={item.type === 'MATCH' ? 'heart' : 'heart-outline'} size={20} color={GOLD} />}
                                         <View style={styles.socialText}>
@@ -1499,22 +2209,12 @@ export function UserDashboardScreen({
                             </ScrollView>
                         ) : <View style={styles.emptyNotification}><Ionicons name="notifications-outline" size={32} color={GOLD} /><Text variant="label" color={CREAM}>You&apos;re all caught up</Text></View>}
                     </View>
-                </View>
-            </Modal>
-            <Modal visible={filterVisible} transparent animationType="fade" onRequestClose={() => setFilterVisible(false)}>
-                <View style={styles.simpleModalRoot}>
-                    <Pressable style={styles.simpleModalBackdrop} onPress={() => setFilterVisible(false)} />
-                    <View style={styles.simpleModalCard}>
-                        <View style={styles.modalTitleRow}><Text variant="heading3" style={styles.modalHeading}>Discovery filters</Text><Pressable onPress={() => setFilterVisible(false)}><Ionicons name="close" size={24} color={colors.ivory} /></Pressable></View>
-                        <Text variant="caption" color={colors.moonlight.silver}>Filters apply within your existing age and meeting preferences.</Text>
-                        <View style={styles.ageFilterRow}><View style={styles.ageFilterField}><Text variant="caption" color={GOLD}>MIN AGE</Text><TextInput value={filterMinAge} onChangeText={setFilterMinAge} keyboardType="number-pad" maxLength={3} placeholder="18" placeholderTextColor="#AFA2BC" style={styles.ageFilterInput} /></View><View style={styles.ageFilterField}><Text variant="caption" color={GOLD}>MAX AGE</Text><TextInput value={filterMaxAge} onChangeText={setFilterMaxAge} keyboardType="number-pad" maxLength={3} placeholder="Any" placeholderTextColor="#AFA2BC" style={styles.ageFilterInput} /></View></View>
-                        <Text variant="caption" color={GOLD}>GENDER IDENTITY</Text>
-                        <View style={styles.filterChoices}>{[['', 'Any'], ['Woman', 'Woman'], ['Man', 'Man'], ['Non-binary', 'Non-binary'], ['Genderqueer', 'Genderqueer'], ['Another identity', 'Another identity']].map(([value, label]) => <Pressable key={value || 'any'} onPress={() => setFilterGender(value)} style={[styles.filterChoice, filterGender === value && styles.filterChoiceActive]}><Text variant="caption" color={filterGender === value ? ESPRESSO : CREAM}>{label}</Text></Pressable>)}</View>
-                        <View style={styles.filterActions}><Pressable onPress={() => { setFilterMinAge(''); setFilterMaxAge(''); setFilterGender(''); setFeedFilters({}); setPassedProfiles([]); setDeckIndex(0); setFilterVisible(false); }}><Text variant="label" color={GOLD}>CLEAR</Text></Pressable><Pressable style={styles.filterApply} onPress={applyFeedFilters}><Text variant="label" color={ESPRESSO}>APPLY FILTERS</Text></Pressable></View>
-                    </View>
+                    </SafeAreaView>
+                    </Animated.View>
                 </View>
             </Modal>
         </SafeAreaView>
+        </GestureHandlerRootView>
     );
 }
 
@@ -1577,10 +2277,33 @@ const styles = StyleSheet.create({
     profilesLoadingState: { minHeight: 170, alignItems: 'center', justifyContent: 'center', gap: 10, borderRadius: 18, backgroundColor: 'rgba(43,26,18,0.55)' },
 
     // Context pills
-    contextRow: { flexDirection: 'row', gap: 10 },
+    contextPillsRow: { width: '100%', flexDirection: 'row', gap: DASHBOARD_DISCOVERY_CONTROL_GAP },
+    discoveryRefreshButton: {
+        width: DASHBOARD_DISCOVERY_ACTION_WIDTH,
+        minHeight: 36,
+        alignItems: 'center',
+        justifyContent: 'center',
+        borderRadius: radii.pill,
+        borderWidth: 1,
+        borderColor: 'rgba(248,220,198,0.32)',
+        backgroundColor: ESPRESSO,
+    },
+    discoveryRefreshError: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 10,
+        paddingHorizontal: 13,
+        paddingVertical: 9,
+        borderRadius: 13,
+        borderWidth: 1,
+        borderColor: 'rgba(248,220,198,0.22)',
+        backgroundColor: 'rgba(43,26,18,0.78)',
+    },
+    discoveryRefreshErrorText: { flex: 1 },
+    discoveryRefreshRetry: { paddingVertical: 5, paddingHorizontal: 8 },
     dashboardDiscoveryFiltersButton: {
-        width: 42,
-        minHeight: 42,
+        width: DASHBOARD_DISCOVERY_ACTION_WIDTH,
+        minHeight: 36,
         alignItems: 'center',
         justifyContent: 'center',
         overflow: 'hidden',
@@ -1595,17 +2318,26 @@ const styles = StyleSheet.create({
         minHeight: 42,
         flexDirection: 'row',
         alignItems: 'center',
-        gap: 7,
-        paddingHorizontal: 11,
+        gap: 4,
+        paddingHorizontal: 6,
         borderRadius: radii.pill,
         borderWidth: 1,
         borderColor: 'rgba(248,220,198,0.18)',
         backgroundColor: ESPRESSO,
         overflow: 'hidden',
     },
-    contextText: { flex: 1, minWidth: 0, flexShrink: 1, fontSize: 11.5 },
-    intentDropdownAnchor: { flex: 1, minWidth: 0, zIndex: 20 },
-    discoveryDropdownAnchor: { flex: 1, minWidth: 0, zIndex: 19 },
+    contextText: { flex: 1, minWidth: 0, fontSize: 11.5 },
+    intentDropdownAnchor: { flexShrink: 0, zIndex: 20 },
+    discoveryDropdownAnchor: { flexShrink: 0, zIndex: 19 },
+    discoveryFiltersDropdownAnchor: { flexShrink: 0, zIndex: 22 },
+    discoveryFiltersDismiss: {
+        position: 'absolute',
+        top: -Dimensions.get('window').height,
+        left: -Dimensions.get('window').width,
+        right: -Dimensions.get('window').width,
+        bottom: -Dimensions.get('window').height,
+        zIndex: 1,
+    },
     discoveryDropdownDismiss: {
         position: 'absolute',
         top: 0,
@@ -1618,9 +2350,7 @@ const styles = StyleSheet.create({
         position: 'absolute',
         top: 42,
         left: 0,
-        right: 0,
-        minWidth: 190,
-        padding: 6,
+        maxHeight: Dimensions.get('window').height * 0.72,
         borderRadius: 15,
         backgroundColor: 'transparent',
         overflow: 'hidden',
@@ -1633,6 +2363,36 @@ const styles = StyleSheet.create({
         elevation: 12,
         zIndex: 2,
     },
+    discoveryDropdownScroll: { maxHeight: Dimensions.get('window').height * 0.72 },
+    discoveryDropdownContent: { padding: 6 },
+    discoveryFiltersDropdown: { maxHeight: Dimensions.get('window').height * 0.72 },
+    discoveryFiltersScroll: { maxHeight: Dimensions.get('window').height * 0.72 },
+    discoveryFiltersContent: { padding: 8, gap: 6 },
+    filterDropdownTitleRow: { minHeight: 28, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+    filterDropdownClose: { minWidth: 30, minHeight: 30, alignItems: 'center', justifyContent: 'center' },
+    browsePreferencesSubmenu: {
+        marginTop: 2,
+        marginBottom: 6,
+        paddingVertical: 8,
+        gap: 9,
+    },
+    browsePreferenceSection: { gap: 6 },
+    browsePreferenceHeading: { minHeight: 36, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+    gestureHandlerRoot: { flex: 1 },
+    browsePreferenceHorizontalScroll: { width: '100%', flexGrow: 0, flexShrink: 0 },
+    browsePreferenceHorizontalContent: { flexDirection: 'row', flexWrap: 'nowrap', alignItems: 'center', alignSelf: 'flex-start' },
+    browsePreferenceHorizontalOption: {
+        minHeight: 32,
+        flexShrink: 0,
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 4,
+        paddingHorizontal: 6,
+        paddingVertical: 4,
+    },
+    browsePreferenceOptionSeparator: { marginHorizontal: 1 },
+    browsePreferenceOptionText: { flexShrink: 0 },
+    discoveryDropdownOptionSelected: { backgroundColor: 'rgba(248,220,198,0.14)' },
     intentDropdownDismiss: {
         position: 'absolute',
         top: 0,
@@ -1931,14 +2691,13 @@ const styles = StyleSheet.create({
     },
     partnerSearchLoading: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
     partnerSearchError: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: spacing.xs, marginTop: spacing.xs },
-    ageFilterRow: { flexDirection: 'row', gap: spacing.md },
+    ageFilterRow: { flexDirection: 'row', gap: 10 },
     ageFilterField: { flex: 1, gap: spacing.xs },
-    ageFilterInput: { height: 44, color: CREAM, borderRadius: radii.md, borderWidth: 1, borderColor: 'rgba(248,220,198,0.24)', paddingHorizontal: spacing.md, backgroundColor: 'rgba(35,19,13,0.78)' },
-    filterChoices: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.xs },
-    filterChoice: { paddingHorizontal: spacing.sm, paddingVertical: 8, borderRadius: radii.pill, borderWidth: 1, borderColor: 'rgba(248,220,198,0.24)' },
-    filterChoiceActive: { backgroundColor: GOLD, borderColor: GOLD },
-    filterActions: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-    filterApply: { minHeight: 42, paddingHorizontal: spacing.lg, borderRadius: radii.pill, backgroundColor: GOLD, justifyContent: 'center' },
+    ageFilterInput: { height: 38, color: CREAM, fontSize: 13, borderRadius: radii.md, borderWidth: 1, borderColor: 'rgba(248,220,198,0.24)', paddingHorizontal: 10, backgroundColor: 'rgba(35,19,13,0.78)' },
+    filterActions: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
+    filterClearButton: { minHeight: 36, justifyContent: 'center', paddingHorizontal: 6 },
+    filterApply: { minHeight: 36, paddingHorizontal: 12, borderRadius: radii.pill, backgroundColor: GOLD, justifyContent: 'center' },
+    filterActionText: { fontSize: 10.5, lineHeight: 13 },
     matchItem: { width: 94, alignItems: 'center', gap: 5 },
     matchRing: {
         width: 74,
@@ -1974,13 +2733,13 @@ const styles = StyleSheet.create({
         borderWidth: 2,
         borderColor: ESPRESSO,
     },
-    matchesPanel: { gap: spacing.xs },
+    matchesPanel: { flex: 1, minHeight: 0, gap: spacing.xs },
     matchesPanelToolbar: { minHeight: 34, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
     matchesModalState: { minHeight: 220, alignItems: 'center', justifyContent: 'center', gap: spacing.md, paddingHorizontal: spacing.md },
     matchesEmptyIconLarge: { width: 68, height: 68, borderRadius: radii.pill, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(248,220,198,0.08)', borderWidth: 1, borderColor: 'rgba(248,220,198,0.24)' },
     matchesEmptyMessage: { textAlign: 'center', maxWidth: 270, lineHeight: 20 },
     matchesRetryButton: { minHeight: 40, justifyContent: 'center', paddingHorizontal: spacing.lg, borderRadius: radii.pill, backgroundColor: GOLD },
-    matchesDetailList: { maxHeight: 450, marginTop: spacing.xs },
+    matchesDetailList: { flex: 1, minHeight: 0, marginTop: spacing.xs },
     matchErrorBanner: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, padding: spacing.sm, borderRadius: radii.md, backgroundColor: 'rgba(248,220,198,0.07)', marginBottom: spacing.sm },
     matchDetailCard: { marginBottom: spacing.sm, padding: spacing.sm, borderRadius: 17, borderWidth: 1, borderColor: 'rgba(248,220,198,0.15)', backgroundColor: 'rgba(255,240,223,0.035)' },
     matchDetailIdentity: { minHeight: 86, flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
@@ -2144,22 +2903,22 @@ const styles = StyleSheet.create({
     },
     drawerFooter: { textAlign: 'center', paddingTop: spacing.sm },
 
-    // Placeholder modals
-    simpleModalRoot: { flex: 1, justifyContent: 'center', padding: spacing.lg },
-    simpleModalBackdrop: { ...StyleSheet.absoluteFill, backgroundColor: 'rgba(0,0,0,0.72)' },
-    simpleModalCard: {
-        width: '90%',
-        maxHeight: '88%',
-        alignSelf: 'center',
+    socialDrawerModalRoot: { flex: 1, flexDirection: 'row', justifyContent: 'flex-end', backgroundColor: 'transparent' },
+    socialDrawerBackdrop: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, backgroundColor: 'rgba(0,0,0,1)' },
+    socialDrawerBackdropPressable: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0 },
+    socialDrawerPanel: {
+        height: '100%',
         backgroundColor: '#1D110B',
-        borderRadius: 22,
-        borderWidth: 1,
-        borderColor: 'rgba(213,181,140,0.45)',
-        paddingHorizontal: spacing.lg,
-        paddingTop: spacing.xl,
-        paddingBottom: spacing.xxl,
-        gap: spacing.md,
+        borderLeftWidth: 1,
+        borderLeftColor: 'rgba(213,181,140,0.45)',
+        elevation: 18,
     },
+    socialDrawerSafeArea: { flex: 1, backgroundColor: '#1D110B' },
+    socialDrawerContent: { flex: 1, minHeight: 0, paddingHorizontal: spacing.md, paddingTop: spacing.xs, paddingBottom: spacing.xs, gap: spacing.md },
+    socialDrawerTitleRow: { minHeight: 42 },
+    socialDrawerHeading: { flexShrink: 1, fontSize: 27, lineHeight: 32 },
+
+    // Placeholder modals
     modalHeading: { fontFamily: 'CormorantGaramond_500Medium', fontSize: 32, lineHeight: 38, color: colors.ivory },
     modalTitleRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.md },
     placeholderSearch: {
@@ -2177,7 +2936,20 @@ const styles = StyleSheet.create({
     socialTabs: { flexDirection: 'row', gap: 8, marginTop: spacing.sm },
     socialTab: { borderRadius: radii.pill, paddingHorizontal: 11, paddingVertical: 7, borderWidth: 1, borderColor: 'rgba(248,220,198,0.35)' },
     socialTabActive: { backgroundColor: GOLD, borderColor: GOLD },
-    socialList: { maxHeight: 420, marginTop: spacing.sm },
+    savedSocialPanel: { flex: 1, minHeight: 0 },
+    socialList: { flex: 1, minHeight: 0, marginTop: spacing.sm },
+    savedSocialProfileRow: { minHeight: 82, flexDirection: 'row', alignItems: 'center', borderBottomWidth: 1, borderBottomColor: 'rgba(248,220,198,0.12)' },
+    savedSocialProfileOpen: { flex: 1, minWidth: 0, flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 10 },
+    savedSocialPhotoFrame: { width: 48, height: 48, flexShrink: 0, borderRadius: radii.pill, overflow: 'hidden' },
+    savedSocialAvatar: { width: 48, height: 48, borderRadius: radii.pill },
+    savedSocialProfileInfo: { flex: 1, minWidth: 0, gap: 3 },
+    savedSocialProfileName: { minWidth: 0, flexShrink: 1 },
+    savedSocialProfileDetail: { minWidth: 0, flexShrink: 1 },
+    savedSocialChevron: { width: 22, height: 48, flexShrink: 0, alignItems: 'center', justifyContent: 'center' },
+    savedSocialUnsaveButton: { width: 42, minHeight: 72, flexShrink: 0, alignItems: 'center', justifyContent: 'center' },
+    savedSocialEmpty: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: spacing.sm, paddingHorizontal: spacing.md },
+    savedSocialLoadMore: { minHeight: 44, marginVertical: spacing.sm, borderWidth: 1, borderColor: 'rgba(248,220,198,0.35)', borderRadius: radii.pill, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: spacing.xs },
+    savedSocialError: { paddingTop: spacing.xs },
     incomingChocolateCard: { marginBottom: spacing.sm, paddingHorizontal: spacing.sm, paddingBottom: spacing.sm, borderRadius: radii.md, borderWidth: 1, borderColor: 'rgba(248,220,198,0.18)', backgroundColor: 'rgba(255,240,223,0.035)' },
     socialRow: { minHeight: 68, paddingVertical: 8, flexDirection: 'row', alignItems: 'center', gap: 10, borderBottomWidth: 1, borderBottomColor: 'rgba(248,220,198,0.12)' },
     socialRowUnread: { backgroundColor: 'rgba(248,220,198,0.06)' },

@@ -28,6 +28,7 @@ export type ProfileMinAggregateOutputType = {
   userId: string | null
   displayName: string | null
   genderIdentity: string | null
+  sexualOrientation: $Enums.SexualOrientation | null
   bio: string | null
   selectedPrompt: string | null
   promptAnswer: string | null
@@ -40,6 +41,7 @@ export type ProfileMaxAggregateOutputType = {
   userId: string | null
   displayName: string | null
   genderIdentity: string | null
+  sexualOrientation: $Enums.SexualOrientation | null
   bio: string | null
   selectedPrompt: string | null
   promptAnswer: string | null
@@ -52,6 +54,7 @@ export type ProfileCountAggregateOutputType = {
   userId: number
   displayName: number
   genderIdentity: number
+  sexualOrientation: number
   bio: number
   selectedPrompt: number
   promptAnswer: number
@@ -66,6 +69,7 @@ export type ProfileMinAggregateInputType = {
   userId?: true
   displayName?: true
   genderIdentity?: true
+  sexualOrientation?: true
   bio?: true
   selectedPrompt?: true
   promptAnswer?: true
@@ -78,6 +82,7 @@ export type ProfileMaxAggregateInputType = {
   userId?: true
   displayName?: true
   genderIdentity?: true
+  sexualOrientation?: true
   bio?: true
   selectedPrompt?: true
   promptAnswer?: true
@@ -90,6 +95,7 @@ export type ProfileCountAggregateInputType = {
   userId?: true
   displayName?: true
   genderIdentity?: true
+  sexualOrientation?: true
   bio?: true
   selectedPrompt?: true
   promptAnswer?: true
@@ -175,6 +181,7 @@ export type ProfileGroupByOutputType = {
   userId: string
   displayName: string | null
   genderIdentity: string | null
+  sexualOrientation: $Enums.SexualOrientation | null
   bio: string | null
   selectedPrompt: string | null
   promptAnswer: string | null
@@ -208,6 +215,7 @@ export type ProfileWhereInput = {
   userId?: Prisma.UuidFilter<"Profile"> | string
   displayName?: Prisma.StringNullableFilter<"Profile"> | string | null
   genderIdentity?: Prisma.StringNullableFilter<"Profile"> | string | null
+  sexualOrientation?: Prisma.EnumSexualOrientationNullableFilter<"Profile"> | $Enums.SexualOrientation | null
   bio?: Prisma.StringNullableFilter<"Profile"> | string | null
   selectedPrompt?: Prisma.StringNullableFilter<"Profile"> | string | null
   promptAnswer?: Prisma.StringNullableFilter<"Profile"> | string | null
@@ -228,6 +236,7 @@ export type ProfileOrderByWithRelationInput = {
   userId?: Prisma.SortOrder
   displayName?: Prisma.SortOrderInput | Prisma.SortOrder
   genderIdentity?: Prisma.SortOrderInput | Prisma.SortOrder
+  sexualOrientation?: Prisma.SortOrderInput | Prisma.SortOrder
   bio?: Prisma.SortOrderInput | Prisma.SortOrder
   selectedPrompt?: Prisma.SortOrderInput | Prisma.SortOrder
   promptAnswer?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -251,6 +260,7 @@ export type ProfileWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.ProfileWhereInput | Prisma.ProfileWhereInput[]
   displayName?: Prisma.StringNullableFilter<"Profile"> | string | null
   genderIdentity?: Prisma.StringNullableFilter<"Profile"> | string | null
+  sexualOrientation?: Prisma.EnumSexualOrientationNullableFilter<"Profile"> | $Enums.SexualOrientation | null
   bio?: Prisma.StringNullableFilter<"Profile"> | string | null
   selectedPrompt?: Prisma.StringNullableFilter<"Profile"> | string | null
   promptAnswer?: Prisma.StringNullableFilter<"Profile"> | string | null
@@ -271,6 +281,7 @@ export type ProfileOrderByWithAggregationInput = {
   userId?: Prisma.SortOrder
   displayName?: Prisma.SortOrderInput | Prisma.SortOrder
   genderIdentity?: Prisma.SortOrderInput | Prisma.SortOrder
+  sexualOrientation?: Prisma.SortOrderInput | Prisma.SortOrder
   bio?: Prisma.SortOrderInput | Prisma.SortOrder
   selectedPrompt?: Prisma.SortOrderInput | Prisma.SortOrder
   promptAnswer?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -289,6 +300,7 @@ export type ProfileScalarWhereWithAggregatesInput = {
   userId?: Prisma.UuidWithAggregatesFilter<"Profile"> | string
   displayName?: Prisma.StringNullableWithAggregatesFilter<"Profile"> | string | null
   genderIdentity?: Prisma.StringNullableWithAggregatesFilter<"Profile"> | string | null
+  sexualOrientation?: Prisma.EnumSexualOrientationNullableWithAggregatesFilter<"Profile"> | $Enums.SexualOrientation | null
   bio?: Prisma.StringNullableWithAggregatesFilter<"Profile"> | string | null
   selectedPrompt?: Prisma.StringNullableWithAggregatesFilter<"Profile"> | string | null
   promptAnswer?: Prisma.StringNullableWithAggregatesFilter<"Profile"> | string | null
@@ -300,6 +312,7 @@ export type ProfileScalarWhereWithAggregatesInput = {
 export type ProfileCreateInput = {
   displayName?: string | null
   genderIdentity?: string | null
+  sexualOrientation?: $Enums.SexualOrientation | null
   bio?: string | null
   selectedPrompt?: string | null
   promptAnswer?: string | null
@@ -320,6 +333,7 @@ export type ProfileUncheckedCreateInput = {
   userId: string
   displayName?: string | null
   genderIdentity?: string | null
+  sexualOrientation?: $Enums.SexualOrientation | null
   bio?: string | null
   selectedPrompt?: string | null
   promptAnswer?: string | null
@@ -338,6 +352,7 @@ export type ProfileUncheckedCreateInput = {
 export type ProfileUpdateInput = {
   displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   genderIdentity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sexualOrientation?: Prisma.NullableEnumSexualOrientationFieldUpdateOperationsInput | $Enums.SexualOrientation | null
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   selectedPrompt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   promptAnswer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -358,6 +373,7 @@ export type ProfileUncheckedUpdateInput = {
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   genderIdentity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sexualOrientation?: Prisma.NullableEnumSexualOrientationFieldUpdateOperationsInput | $Enums.SexualOrientation | null
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   selectedPrompt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   promptAnswer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -377,6 +393,7 @@ export type ProfileCreateManyInput = {
   userId: string
   displayName?: string | null
   genderIdentity?: string | null
+  sexualOrientation?: $Enums.SexualOrientation | null
   bio?: string | null
   selectedPrompt?: string | null
   promptAnswer?: string | null
@@ -388,6 +405,7 @@ export type ProfileCreateManyInput = {
 export type ProfileUpdateManyMutationInput = {
   displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   genderIdentity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sexualOrientation?: Prisma.NullableEnumSexualOrientationFieldUpdateOperationsInput | $Enums.SexualOrientation | null
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   selectedPrompt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   promptAnswer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -400,6 +418,7 @@ export type ProfileUncheckedUpdateManyInput = {
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   genderIdentity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sexualOrientation?: Prisma.NullableEnumSexualOrientationFieldUpdateOperationsInput | $Enums.SexualOrientation | null
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   selectedPrompt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   promptAnswer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -417,6 +436,7 @@ export type ProfileCountOrderByAggregateInput = {
   userId?: Prisma.SortOrder
   displayName?: Prisma.SortOrder
   genderIdentity?: Prisma.SortOrder
+  sexualOrientation?: Prisma.SortOrder
   bio?: Prisma.SortOrder
   selectedPrompt?: Prisma.SortOrder
   promptAnswer?: Prisma.SortOrder
@@ -429,6 +449,7 @@ export type ProfileMaxOrderByAggregateInput = {
   userId?: Prisma.SortOrder
   displayName?: Prisma.SortOrder
   genderIdentity?: Prisma.SortOrder
+  sexualOrientation?: Prisma.SortOrder
   bio?: Prisma.SortOrder
   selectedPrompt?: Prisma.SortOrder
   promptAnswer?: Prisma.SortOrder
@@ -441,6 +462,7 @@ export type ProfileMinOrderByAggregateInput = {
   userId?: Prisma.SortOrder
   displayName?: Prisma.SortOrder
   genderIdentity?: Prisma.SortOrder
+  sexualOrientation?: Prisma.SortOrder
   bio?: Prisma.SortOrder
   selectedPrompt?: Prisma.SortOrder
   promptAnswer?: Prisma.SortOrder
@@ -484,6 +506,10 @@ export type ProfileUncheckedUpdateOneWithoutOwnerNestedInput = {
   delete?: Prisma.ProfileWhereInput | boolean
   connect?: Prisma.ProfileWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.ProfileUpdateToOneWithWhereWithoutOwnerInput, Prisma.ProfileUpdateWithoutOwnerInput>, Prisma.ProfileUncheckedUpdateWithoutOwnerInput>
+}
+
+export type NullableEnumSexualOrientationFieldUpdateOperationsInput = {
+  set?: $Enums.SexualOrientation | null
 }
 
 export type ProfileCreateNestedOneWithoutInterestedInInput = {
@@ -587,6 +613,7 @@ export type ProfileUpdateOneRequiredWithoutPhotosNestedInput = {
 export type ProfileCreateWithoutOwnerInput = {
   displayName?: string | null
   genderIdentity?: string | null
+  sexualOrientation?: $Enums.SexualOrientation | null
   bio?: string | null
   selectedPrompt?: string | null
   promptAnswer?: string | null
@@ -605,6 +632,7 @@ export type ProfileCreateWithoutOwnerInput = {
 export type ProfileUncheckedCreateWithoutOwnerInput = {
   displayName?: string | null
   genderIdentity?: string | null
+  sexualOrientation?: $Enums.SexualOrientation | null
   bio?: string | null
   selectedPrompt?: string | null
   promptAnswer?: string | null
@@ -639,6 +667,7 @@ export type ProfileUpdateToOneWithWhereWithoutOwnerInput = {
 export type ProfileUpdateWithoutOwnerInput = {
   displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   genderIdentity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sexualOrientation?: Prisma.NullableEnumSexualOrientationFieldUpdateOperationsInput | $Enums.SexualOrientation | null
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   selectedPrompt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   promptAnswer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -657,6 +686,7 @@ export type ProfileUpdateWithoutOwnerInput = {
 export type ProfileUncheckedUpdateWithoutOwnerInput = {
   displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   genderIdentity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sexualOrientation?: Prisma.NullableEnumSexualOrientationFieldUpdateOperationsInput | $Enums.SexualOrientation | null
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   selectedPrompt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   promptAnswer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -675,6 +705,7 @@ export type ProfileUncheckedUpdateWithoutOwnerInput = {
 export type ProfileCreateWithoutInterestedInInput = {
   displayName?: string | null
   genderIdentity?: string | null
+  sexualOrientation?: $Enums.SexualOrientation | null
   bio?: string | null
   selectedPrompt?: string | null
   promptAnswer?: string | null
@@ -694,6 +725,7 @@ export type ProfileUncheckedCreateWithoutInterestedInInput = {
   userId: string
   displayName?: string | null
   genderIdentity?: string | null
+  sexualOrientation?: $Enums.SexualOrientation | null
   bio?: string | null
   selectedPrompt?: string | null
   promptAnswer?: string | null
@@ -727,6 +759,7 @@ export type ProfileUpdateToOneWithWhereWithoutInterestedInInput = {
 export type ProfileUpdateWithoutInterestedInInput = {
   displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   genderIdentity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sexualOrientation?: Prisma.NullableEnumSexualOrientationFieldUpdateOperationsInput | $Enums.SexualOrientation | null
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   selectedPrompt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   promptAnswer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -746,6 +779,7 @@ export type ProfileUncheckedUpdateWithoutInterestedInInput = {
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   genderIdentity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sexualOrientation?: Prisma.NullableEnumSexualOrientationFieldUpdateOperationsInput | $Enums.SexualOrientation | null
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   selectedPrompt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   promptAnswer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -763,6 +797,7 @@ export type ProfileUncheckedUpdateWithoutInterestedInInput = {
 export type ProfileCreateWithoutLanguagesInput = {
   displayName?: string | null
   genderIdentity?: string | null
+  sexualOrientation?: $Enums.SexualOrientation | null
   bio?: string | null
   selectedPrompt?: string | null
   promptAnswer?: string | null
@@ -782,6 +817,7 @@ export type ProfileUncheckedCreateWithoutLanguagesInput = {
   userId: string
   displayName?: string | null
   genderIdentity?: string | null
+  sexualOrientation?: $Enums.SexualOrientation | null
   bio?: string | null
   selectedPrompt?: string | null
   promptAnswer?: string | null
@@ -815,6 +851,7 @@ export type ProfileUpdateToOneWithWhereWithoutLanguagesInput = {
 export type ProfileUpdateWithoutLanguagesInput = {
   displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   genderIdentity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sexualOrientation?: Prisma.NullableEnumSexualOrientationFieldUpdateOperationsInput | $Enums.SexualOrientation | null
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   selectedPrompt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   promptAnswer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -834,6 +871,7 @@ export type ProfileUncheckedUpdateWithoutLanguagesInput = {
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   genderIdentity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sexualOrientation?: Prisma.NullableEnumSexualOrientationFieldUpdateOperationsInput | $Enums.SexualOrientation | null
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   selectedPrompt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   promptAnswer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -851,6 +889,7 @@ export type ProfileUncheckedUpdateWithoutLanguagesInput = {
 export type ProfileCreateWithoutInterestsInput = {
   displayName?: string | null
   genderIdentity?: string | null
+  sexualOrientation?: $Enums.SexualOrientation | null
   bio?: string | null
   selectedPrompt?: string | null
   promptAnswer?: string | null
@@ -870,6 +909,7 @@ export type ProfileUncheckedCreateWithoutInterestsInput = {
   userId: string
   displayName?: string | null
   genderIdentity?: string | null
+  sexualOrientation?: $Enums.SexualOrientation | null
   bio?: string | null
   selectedPrompt?: string | null
   promptAnswer?: string | null
@@ -903,6 +943,7 @@ export type ProfileUpdateToOneWithWhereWithoutInterestsInput = {
 export type ProfileUpdateWithoutInterestsInput = {
   displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   genderIdentity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sexualOrientation?: Prisma.NullableEnumSexualOrientationFieldUpdateOperationsInput | $Enums.SexualOrientation | null
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   selectedPrompt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   promptAnswer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -922,6 +963,7 @@ export type ProfileUncheckedUpdateWithoutInterestsInput = {
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   genderIdentity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sexualOrientation?: Prisma.NullableEnumSexualOrientationFieldUpdateOperationsInput | $Enums.SexualOrientation | null
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   selectedPrompt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   promptAnswer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -939,6 +981,7 @@ export type ProfileUncheckedUpdateWithoutInterestsInput = {
 export type ProfileCreateWithoutLifestylesInput = {
   displayName?: string | null
   genderIdentity?: string | null
+  sexualOrientation?: $Enums.SexualOrientation | null
   bio?: string | null
   selectedPrompt?: string | null
   promptAnswer?: string | null
@@ -958,6 +1001,7 @@ export type ProfileUncheckedCreateWithoutLifestylesInput = {
   userId: string
   displayName?: string | null
   genderIdentity?: string | null
+  sexualOrientation?: $Enums.SexualOrientation | null
   bio?: string | null
   selectedPrompt?: string | null
   promptAnswer?: string | null
@@ -991,6 +1035,7 @@ export type ProfileUpdateToOneWithWhereWithoutLifestylesInput = {
 export type ProfileUpdateWithoutLifestylesInput = {
   displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   genderIdentity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sexualOrientation?: Prisma.NullableEnumSexualOrientationFieldUpdateOperationsInput | $Enums.SexualOrientation | null
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   selectedPrompt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   promptAnswer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1010,6 +1055,7 @@ export type ProfileUncheckedUpdateWithoutLifestylesInput = {
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   genderIdentity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sexualOrientation?: Prisma.NullableEnumSexualOrientationFieldUpdateOperationsInput | $Enums.SexualOrientation | null
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   selectedPrompt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   promptAnswer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1027,6 +1073,7 @@ export type ProfileUncheckedUpdateWithoutLifestylesInput = {
 export type ProfileCreateWithoutValuesInput = {
   displayName?: string | null
   genderIdentity?: string | null
+  sexualOrientation?: $Enums.SexualOrientation | null
   bio?: string | null
   selectedPrompt?: string | null
   promptAnswer?: string | null
@@ -1046,6 +1093,7 @@ export type ProfileUncheckedCreateWithoutValuesInput = {
   userId: string
   displayName?: string | null
   genderIdentity?: string | null
+  sexualOrientation?: $Enums.SexualOrientation | null
   bio?: string | null
   selectedPrompt?: string | null
   promptAnswer?: string | null
@@ -1079,6 +1127,7 @@ export type ProfileUpdateToOneWithWhereWithoutValuesInput = {
 export type ProfileUpdateWithoutValuesInput = {
   displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   genderIdentity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sexualOrientation?: Prisma.NullableEnumSexualOrientationFieldUpdateOperationsInput | $Enums.SexualOrientation | null
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   selectedPrompt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   promptAnswer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1098,6 +1147,7 @@ export type ProfileUncheckedUpdateWithoutValuesInput = {
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   genderIdentity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sexualOrientation?: Prisma.NullableEnumSexualOrientationFieldUpdateOperationsInput | $Enums.SexualOrientation | null
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   selectedPrompt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   promptAnswer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1115,6 +1165,7 @@ export type ProfileUncheckedUpdateWithoutValuesInput = {
 export type ProfileCreateWithoutConversationStylesInput = {
   displayName?: string | null
   genderIdentity?: string | null
+  sexualOrientation?: $Enums.SexualOrientation | null
   bio?: string | null
   selectedPrompt?: string | null
   promptAnswer?: string | null
@@ -1134,6 +1185,7 @@ export type ProfileUncheckedCreateWithoutConversationStylesInput = {
   userId: string
   displayName?: string | null
   genderIdentity?: string | null
+  sexualOrientation?: $Enums.SexualOrientation | null
   bio?: string | null
   selectedPrompt?: string | null
   promptAnswer?: string | null
@@ -1167,6 +1219,7 @@ export type ProfileUpdateToOneWithWhereWithoutConversationStylesInput = {
 export type ProfileUpdateWithoutConversationStylesInput = {
   displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   genderIdentity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sexualOrientation?: Prisma.NullableEnumSexualOrientationFieldUpdateOperationsInput | $Enums.SexualOrientation | null
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   selectedPrompt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   promptAnswer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1186,6 +1239,7 @@ export type ProfileUncheckedUpdateWithoutConversationStylesInput = {
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   genderIdentity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sexualOrientation?: Prisma.NullableEnumSexualOrientationFieldUpdateOperationsInput | $Enums.SexualOrientation | null
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   selectedPrompt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   promptAnswer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1203,6 +1257,7 @@ export type ProfileUncheckedUpdateWithoutConversationStylesInput = {
 export type ProfileCreateWithoutPhotosInput = {
   displayName?: string | null
   genderIdentity?: string | null
+  sexualOrientation?: $Enums.SexualOrientation | null
   bio?: string | null
   selectedPrompt?: string | null
   promptAnswer?: string | null
@@ -1222,6 +1277,7 @@ export type ProfileUncheckedCreateWithoutPhotosInput = {
   userId: string
   displayName?: string | null
   genderIdentity?: string | null
+  sexualOrientation?: $Enums.SexualOrientation | null
   bio?: string | null
   selectedPrompt?: string | null
   promptAnswer?: string | null
@@ -1255,6 +1311,7 @@ export type ProfileUpdateToOneWithWhereWithoutPhotosInput = {
 export type ProfileUpdateWithoutPhotosInput = {
   displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   genderIdentity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sexualOrientation?: Prisma.NullableEnumSexualOrientationFieldUpdateOperationsInput | $Enums.SexualOrientation | null
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   selectedPrompt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   promptAnswer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1274,6 +1331,7 @@ export type ProfileUncheckedUpdateWithoutPhotosInput = {
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   genderIdentity?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sexualOrientation?: Prisma.NullableEnumSexualOrientationFieldUpdateOperationsInput | $Enums.SexualOrientation | null
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   selectedPrompt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   promptAnswer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1377,6 +1435,7 @@ export type ProfileSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   userId?: boolean
   displayName?: boolean
   genderIdentity?: boolean
+  sexualOrientation?: boolean
   bio?: boolean
   selectedPrompt?: boolean
   promptAnswer?: boolean
@@ -1398,6 +1457,7 @@ export type ProfileSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   userId?: boolean
   displayName?: boolean
   genderIdentity?: boolean
+  sexualOrientation?: boolean
   bio?: boolean
   selectedPrompt?: boolean
   promptAnswer?: boolean
@@ -1411,6 +1471,7 @@ export type ProfileSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   userId?: boolean
   displayName?: boolean
   genderIdentity?: boolean
+  sexualOrientation?: boolean
   bio?: boolean
   selectedPrompt?: boolean
   promptAnswer?: boolean
@@ -1424,6 +1485,7 @@ export type ProfileSelectScalar = {
   userId?: boolean
   displayName?: boolean
   genderIdentity?: boolean
+  sexualOrientation?: boolean
   bio?: boolean
   selectedPrompt?: boolean
   promptAnswer?: boolean
@@ -1432,7 +1494,7 @@ export type ProfileSelectScalar = {
   updatedAt?: boolean
 }
 
-export type ProfileOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"userId" | "displayName" | "genderIdentity" | "bio" | "selectedPrompt" | "promptAnswer" | "completedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["profile"]>
+export type ProfileOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"userId" | "displayName" | "genderIdentity" | "sexualOrientation" | "bio" | "selectedPrompt" | "promptAnswer" | "completedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["profile"]>
 export type ProfileInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   owner?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   interestedIn?: boolean | Prisma.Profile$interestedInArgs<ExtArgs>
@@ -1467,6 +1529,7 @@ export type $ProfilePayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     userId: string
     displayName: string | null
     genderIdentity: string | null
+    sexualOrientation: $Enums.SexualOrientation | null
     bio: string | null
     selectedPrompt: string | null
     promptAnswer: string | null
@@ -1907,6 +1970,7 @@ export interface ProfileFieldRefs {
   readonly userId: Prisma.FieldRef<"Profile", 'String'>
   readonly displayName: Prisma.FieldRef<"Profile", 'String'>
   readonly genderIdentity: Prisma.FieldRef<"Profile", 'String'>
+  readonly sexualOrientation: Prisma.FieldRef<"Profile", 'SexualOrientation'>
   readonly bio: Prisma.FieldRef<"Profile", 'String'>
   readonly selectedPrompt: Prisma.FieldRef<"Profile", 'String'>
   readonly promptAnswer: Prisma.FieldRef<"Profile", 'String'>

@@ -1,0 +1,141 @@
+import dashboard from './Chocolate/app/ChocolateUserDashboardScreen.tsx?raw';
+import api from './auth-api.ts?raw';
+import browsePreferences from './browse-preferences.ts?raw';
+import discoveryModes from './discovery-mode.ts?raw';
+import controlsLayout from './dashboard-controls-layout.ts?raw';
+import profileCreation from './Chocolate/app/ChocolateProfileBasicsScreen3.tsx?raw';
+import profileOptions from './Chocolate/profile-preference-options.ts?raw';
+import { describe, expect, it } from 'vitest';
+
+describe('Dashboard nested Browse discovery controls', () => {
+  it('shows only Algorithmic and Browse in the Discovery dropdown and keeps KISMAT separate', () => {
+    expect(dashboard).toContain("DISCOVERY_MODE_CHOICES.filter(option => option.id !== 'kismat')");
+    const selector = dashboard.split('{DISCOVERY_MODE_OPTIONS.map((option) => {')[1]?.split('{discoveryRefreshError ? (')[0] ?? '';
+    expect(selector).toContain("option.id === 'browse'");
+    expect(selector).toContain("void selectMode('browse', true)");
+    expect(selector).toContain("void selectMode('algorithmic')");
+    expect(selector).not.toContain("option.id === 'kismat'");
+    expect(discoveryModes).toContain("{ id: 'algorithmic', title: 'Algorithmic' }");
+    expect(discoveryModes).toContain("{ id: 'browse', title: 'Browse' }");
+    expect(dashboard).toContain("{ label: 'Kismat', icon: 'sparkles-outline' }");
+    expect(dashboard).toContain("if (feature === 'Kismat' || feature === 'KISMAT' || feature === 'Kismat Connect')");
+  });
+
+  it('matches intent option typography and uses the Browse chevron without a duplicate checkmark', () => {
+    const selector = dashboard.split('{DISCOVERY_MODE_OPTIONS.map((option) => {')[1]?.split('{discoveryRefreshError ? (')[0] ?? '';
+    expect(selector).toContain('styles.intentDropdownOption');
+    expect(selector).toContain('styles.intentDropdownOptionText');
+    expect(selector).toContain("isBrowse ? <Ionicons name={browsePreferencesExpanded ? 'chevron-up' : 'chevron-down'}");
+    expect(selector).toContain('selected && !isBrowse && <Ionicons name="checkmark"');
+    expect(selector).not.toContain('{selected && <Ionicons name="checkmark"');
+    expect(controlsLayout).toContain('DASHBOARD_DISCOVERY_DROPDOWN_MIN_WIDTH = 190');
+    expect(dashboard).toContain('minWidth: 190');
+  });
+
+  it('expands and collapses Interests and Lifestyle inside the existing dropdown', () => {
+    const dropdown = dashboard.split('style={[styles.discoveryDropdown, discoveryDropdownLayout]}')[1]?.split('style={styles.dashboardDiscoveryFiltersButton}')[0] ?? '';
+    expect(dropdown).toContain('styles.browsePreferencesSubmenu');
+    expect(dropdown).toContain('setBrowsePreferencesExpanded(expanded => !expanded)');
+    expect(dropdown).not.toContain('AGE RANGE');
+    expect(dropdown).toContain('>Interests</Text>');
+    expect(dropdown).toContain('>Lifestyle</Text>');
+    expect(dropdown).not.toContain('changeBrowseAge');
+    expect(dropdown).not.toContain('browseAge');
+    expect(dropdown).toContain('browseInterestsExpanded ?');
+    expect(dropdown).toContain('browseLifestyleExpanded ?');
+    expect(dropdown).toContain('setBrowseInterestsExpanded(expanded => !expanded)');
+    expect(dropdown).toContain('setBrowseLifestyleExpanded(expanded => !expanded)');
+    expect(dropdown).toContain('renderBrowsePreferenceHorizontalList(visibleBrowseInterests, toggleBrowseInterest)');
+    expect(dropdown).toContain('renderBrowsePreferenceHorizontalList(visibleBrowseLifestyles, toggleBrowseLifestyle)');
+    expect(dashboard).toContain('accessibilityRole="button"');
+    expect(dashboard).toContain('accessibilityState={{ selected: option.selected, disabled: !browsePreferencesLoaded }}');
+    expect(dashboard).toContain('onPress={() => onToggle(option.label)}');
+    expect(dashboard).toContain('>{option.label}</Text>');
+    expect(dashboard).toContain('{option.selected ? <Ionicons name="checkmark" size={14} color={GOLD} /> : null}');
+    expect(dashboard).toContain('browsePreferenceOptionSeparator');
+    expect(dashboard).toContain('>·</Text>');
+    expect(dashboard).not.toContain('accessibilityRole="checkbox"');
+    expect(dashboard).not.toContain('browsePreferenceChip');
+    expect(dashboard).not.toContain('browsePreferenceGrid');
+    expect(dashboard).not.toContain('browsePreferenceListRow');
+    expect(dashboard).not.toContain('browsePreferencesPanel');
+    expect(dashboard).toContain('ageFilterRow');
+    expect(dashboard).toContain('filterMinAge');
+    expect(dashboard).toContain('filterMaxAge');
+  });
+
+  it('keeps Browse sections flowing in the dropdown without an inset panel or vertical border', () => {
+    const submenuStyles = dashboard.split('browsePreferencesSubmenu: {')[1]?.split('},')[0] ?? '';
+    expect(submenuStyles).not.toContain('borderLeft');
+    expect(submenuStyles).not.toContain('border');
+    expect(submenuStyles).not.toContain('backgroundColor');
+    expect(submenuStyles).not.toContain('borderRadius');
+    expect(submenuStyles).not.toContain('marginLeft');
+    expect(submenuStyles).not.toContain('marginRight');
+    expect(submenuStyles).not.toContain('paddingLeft');
+    expect(submenuStyles).not.toContain('paddingRight');
+    expect(dashboard).toContain('browsePreferenceOptionSeparator:');
+  });
+
+  it('keeps the vertical dropdown bounded and configures independent horizontal option scrollers', () => {
+    const dropdown = dashboard.split('style={[styles.discoveryDropdown, discoveryDropdownLayout]}')[1]?.split('style={styles.dashboardDiscoveryFiltersButton}')[0] ?? '';
+    const contentStyles = dashboard.split('discoveryDropdownContent: {')[1]?.split('},')[0] ?? '';
+    const optionStyles = dashboard.split('browsePreferenceHorizontalOption: {')[1]?.split('},')[0] ?? '';
+    const horizontalRenderer = dashboard.split('const renderBrowsePreferenceHorizontalList = (')[1]?.split('const handlePartnerSearchChange')[0] ?? '';
+    expect(dropdown).toContain('<ScrollView');
+    expect(dropdown).toContain('contentContainerStyle={styles.discoveryDropdownContent}');
+    expect(dropdown).toContain('nestedScrollEnabled');
+    expect(dropdown).toContain('keyboardShouldPersistTaps="handled"');
+    expect(dashboard).toContain('discoveryDropdown: {');
+    expect(dashboard).toContain('maxHeight: Dimensions.get(\'window\').height * 0.72');
+    expect(dashboard).toContain('discoveryDropdownScroll: { maxHeight: Dimensions.get(\'window\').height * 0.72 }');
+    expect(contentStyles).toContain('padding: 6');
+    expect(contentStyles).not.toContain('height:');
+    expect(horizontalRenderer).toContain('<GestureHandlerScrollView');
+    expect(horizontalRenderer).toContain('scrollEnabled');
+    expect(horizontalRenderer).toContain('horizontal');
+    expect(horizontalRenderer).toContain('nestedScrollEnabled');
+    expect(horizontalRenderer).toContain('directionalLockEnabled');
+    expect(horizontalRenderer).toContain('showsHorizontalScrollIndicator={false}');
+    expect(horizontalRenderer).not.toContain('scrollTo');
+    expect(dashboard).toContain("import { GestureHandlerRootView, ScrollView as GestureHandlerScrollView } from 'react-native-gesture-handler'");
+    expect(dashboard).toContain('<GestureHandlerRootView style={styles.gestureHandlerRoot}>');
+    expect(dashboard).toContain('</GestureHandlerRootView>');
+    expect(dashboard).toContain('browsePreferenceHorizontalScroll: { width: \'100%\'');
+    expect(dashboard).toContain('browsePreferenceHorizontalContent: { flexDirection: \'row\', flexWrap: \'nowrap\'');
+    const horizontalContentStyles = dashboard.split('browsePreferenceHorizontalContent: {')[1]?.split('},')[0] ?? '';
+    expect(horizontalContentStyles).not.toContain('width:');
+    expect(optionStyles).toContain('flexShrink: 0');
+    expect(optionStyles).toContain('paddingHorizontal: 6');
+    expect(optionStyles).not.toContain('borderRadius');
+    expect(optionStyles).not.toContain('backgroundColor');
+    expect(dashboard).toContain('numberOfLines={1}');
+  });
+
+  it('loads and persists Browse preferences and refreshes only the active Browse feed', () => {
+    expect(dashboard).toContain('getBrowsePreferences().then(response =>');
+    expect(dashboard).toContain('setBrowsePreferenceOptions({');
+    expect(dashboard).toContain('useState<{ interests: string[]; lifestyles: string[] }>(PROFILE_BROWSE_PREFERENCE_OPTIONS)');
+    expect(dashboard).toContain('response.availableOptions?.interests?.length ? response.availableOptions.interests : PROFILE_BROWSE_PREFERENCE_OPTIONS.interests');
+    expect(dashboard).toContain('response.availableOptions?.lifestyles?.length ? response.availableOptions.lifestyles : PROFILE_BROWSE_PREFERENCE_OPTIONS.lifestyles');
+    expect(dashboard).toContain('if (active) setBrowsePreferencesLoaded(true)');
+    expect(dashboard).toContain('const visibleBrowseInterests = visibleBrowsePreferenceChips(');
+    expect(dashboard).toContain('const visibleBrowseLifestyles = visibleBrowsePreferenceChips(');
+    expect(dashboard).toContain('nestedScrollEnabled');
+    expect(dashboard).toContain('keyboardShouldPersistTaps="handled"');
+    expect(dashboard).toContain('discoveryDropdownScroll: { maxHeight: Dimensions.get(\'window\').height * 0.72 }');
+    expect(dashboard).toContain('PROFILE_BROWSE_PREFERENCE_OPTIONS = {');
+    expect(dashboard).toContain("import { INTERESTS, LIFESTYLES } from '../profile-preference-options'");
+    expect(profileCreation).toContain("from '../profile-preference-options'");
+    expect(profileOptions).toContain("label: 'Music'");
+    expect(profileOptions).toContain("label: 'Career-focused'");
+    expect(dashboard).toContain('}, 450);');
+    expect(dashboard).toContain('saveBrowsePreferences(next)');
+    expect(dashboard).toContain('persistBrowsePreferencesAndRefreshIfLatest(');
+    expect(dashboard).toContain("selectedDiscoveryModeRef.current.toLowerCase() === 'browse'");
+    expect(dashboard).toContain("refreshFeed(undefined, 'Browse')");
+    expect(api).toContain("'/discovery/browse-preferences'");
+    expect(browsePreferences).toContain('stepBrowseAgeRange');
+    expect(browsePreferences).toContain('toggleBrowsePreference');
+  });
+});

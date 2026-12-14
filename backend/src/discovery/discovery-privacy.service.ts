@@ -2,6 +2,8 @@ import { createHmac } from 'node:crypto';
 import { Injectable, OnModuleInit, ServiceUnavailableException } from '@nestjs/common';
 import { parsePhoneNumberFromString, type CountryCode } from 'libphonenumber-js';
 import { PrismaService } from '../prisma/prisma.service.js';
+import { GENDERS } from '../profile/dto/profile-onboarding.dto.js';
+import { mayUseSyntheticBatchDiscoveryQaException, mayViewProfile, SYNTHETIC_DISCOVERY_QA_BATCH_ID } from './synthetic-profile-authorization.js';
 
 const NEIGHBOURHOOD_METERS = 3_000;
 
@@ -25,8 +27,12 @@ export class DiscoveryPrivacyService implements OnModuleInit {
     return setting?.undiscoverableEnabled ?? false;
   }
 
-  async canAccessProfile(viewerId: string, targetId: string): Promise<boolean> {
-    if (viewerId === targetId) return true;
+  async canAccessProfile(viewerId: string, targetId: string, selectedGenders?: readonly string[], dashboardFilterApplied = false): Promise<boolean> {
+    if (selectedGenders && (selectedGenders.length > GENDERS.length || new Set(selectedGenders).size !== selectedGenders.length || selectedGenders.some(value => !GENDERS.includes(value as typeof GENDERS[number])))) return false;
+    if (viewerId === targetId) {
+      const owner = await this.prisma.user.findUnique({ where: { id: viewerId }, select: { isSynthetic: true } });
+      return owner?.isSynthetic === false;
+    }
     const blocked = await this.prisma.userBlock.findFirst({
       where: { OR: [{ blockerId: viewerId, blockedId: targetId }, { blockerId: targetId, blockedId: viewerId }] },
       select: { blockerId: true },
@@ -34,26 +40,33 @@ export class DiscoveryPrivacyService implements OnModuleInit {
     if (blocked) return false;
     const [viewer, target] = await Promise.all([
       this.prisma.profile.findUnique({ where: { userId: viewerId }, include: {
-        interestedIn: true, owner: { select: { accountStatus: true, dateOfBirth: true, email: true, mobileNumber: true } },
+        interestedIn: true, owner: { select: { accountStatus: true, dateOfBirth: true, email: true, mobileNumber: true, isSynthetic: true } },
       } }),
       this.prisma.profile.findUnique({ where: { userId: targetId }, include: {
         interestedIn: true,
-        owner: { select: { accountStatus: true, dateOfBirth: true, humanVerifications: {
+        owner: { select: { accountStatus: true, dateOfBirth: true, isSynthetic: true, syntheticBatchId: true, humanVerifications: {
           where: { status: 'VERIFIED', mediaAssetType: 'AGE_INTERVIEW_VIDEO', mediaProcessingStatus: 'READY' }, select: { id: true },
         } } },
         photos: { where: { asset: { type: 'PROFILE_PHOTO', processingStatus: 'READY' } }, select: { id: true }, take: 1 },
       } }),
     ]);
-    if (!viewer?.completedAt || viewer.owner.accountStatus !== 'ACTIVE' || !isAdult(viewer.owner.dateOfBirth) || !target?.completedAt ||
+    if (target && !mayViewProfile(viewerId, target.owner.isSynthetic)) return false;
+    const syntheticQaException = Boolean(target && mayUseSyntheticBatchDiscoveryQaException(
+      viewerId, target.owner.isSynthetic, target.owner.syntheticBatchId,
+    ));
+    if (!viewer?.completedAt || viewer.owner.isSynthetic || viewer.owner.accountStatus !== 'ACTIVE' || !isAdult(viewer.owner.dateOfBirth) || !target?.completedAt ||
       target.owner.accountStatus !== 'ACTIVE' || !isAdult(target.owner.dateOfBirth) ||
-      !target.owner.humanVerifications.length || !target.photos.length || !target.displayName ||
-      !areMeetingPreferencesCompatible(viewer.interestedIn.map(row => row.value), viewer.genderIdentity,
-        target.interestedIn.map(row => row.value), target.genderIdentity)) return false;
+      (!target.owner.humanVerifications.length && !syntheticQaException) || !target.photos.length || !target.displayName ||
+      !areDiscoveryPreferencesCompatible(viewer.interestedIn.map(row => row.value), viewer.genderIdentity,
+        target.interestedIn.map(row => row.value), target.genderIdentity, selectedGenders, dashboardFilterApplied)) return false;
     const [rows] = await this.prisma.$queryRaw<Array<{ allowed: boolean }>>`
       SELECT (
         u."accountStatus" = 'ACTIVE'
         AND p."completedAt" IS NOT NULL
-        AND EXISTS (SELECT 1 FROM "HumanVerification" hv WHERE hv."userId" = u."id" AND hv."status" = 'VERIFIED' AND hv."mediaAssetType" = 'AGE_INTERVIEW_VIDEO' AND hv."mediaProcessingStatus" = 'READY')
+        AND (
+          EXISTS (SELECT 1 FROM "HumanVerification" hv WHERE hv."userId" = u."id" AND hv."status" = 'VERIFIED' AND hv."mediaAssetType" = 'AGE_INTERVIEW_VIDEO' AND hv."mediaProcessingStatus" = 'READY')
+          OR (${syntheticQaException} AND u."isSynthetic" = true AND u."syntheticBatchId" = ${SYNTHETIC_DISCOVERY_QA_BATCH_ID})
+        )
         AND EXISTS (SELECT 1 FROM "ProfilePhoto" pp JOIN "MediaAsset" ma ON ma."id" = pp."assetId" WHERE pp."userId" = u."id" AND ma."type" = 'PROFILE_PHOTO' AND ma."processingStatus" = 'READY')
         AND NOT COALESCE(ps."undiscoverableEnabled", false)
         AND NOT (
@@ -133,6 +146,39 @@ export function validateContactLockSecret(secret: string | undefined): string {
 
 export function areMeetingPreferencesCompatible(viewerPreferences: string[], viewerGender: string | null, targetPreferences: string[], targetGender: string | null): boolean {
   return preferenceMatches(viewerPreferences, targetGender) && preferenceMatches(targetPreferences, viewerGender);
+}
+
+export type EffectiveDiscoveryGenderPreference =
+  | { source: 'profile'; value: readonly string[] }
+  | { source: 'dashboard'; value: readonly string[] };
+
+/** Resolves the saved meeting preference or the explicit dashboard override. */
+export function resolveEffectiveDiscoveryGenderPreference(
+  savedMeetingPreferences: readonly string[],
+  dashboardIdentities: readonly string[] | undefined,
+  dashboardFilterApplied = false,
+): EffectiveDiscoveryGenderPreference {
+  const identities = [...new Set(dashboardIdentities ?? [])];
+  if (dashboardFilterApplied || identities.length > 0) {
+    return { source: 'dashboard', value: identities.length ? identities : ['Everyone'] };
+  }
+  return { source: 'profile', value: [...savedMeetingPreferences] };
+}
+
+/** A dashboard override replaces only the viewer-to-candidate preference; reciprocity remains required. */
+export function areDiscoveryPreferencesCompatible(
+  viewerPreferences: string[],
+  viewerGender: string | null,
+  targetPreferences: string[],
+  targetGender: string | null,
+  selectedGenders?: readonly string[],
+  dashboardFilterApplied = false,
+  resolvedPreference?: EffectiveDiscoveryGenderPreference,
+): boolean {
+  const effective = resolvedPreference ?? resolveEffectiveDiscoveryGenderPreference(viewerPreferences, selectedGenders, dashboardFilterApplied);
+  if (effective.source === 'profile') return areMeetingPreferencesCompatible([...effective.value], viewerGender, targetPreferences, targetGender);
+  const identityAllowed = effective.value.includes('Everyone') || Boolean(targetGender && effective.value.includes(targetGender));
+  return identityAllowed && preferenceMatches(targetPreferences, viewerGender);
 }
 
 function preferenceMatches(preferences: string[], identity: string | null): boolean {

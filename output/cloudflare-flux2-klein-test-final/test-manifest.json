@@ -1,0 +1,60 @@
+{
+  "manifestVersion": 2,
+  "syntheticBatchId": "choc50-v1",
+  "sourceManifestPath": "profiles-choc50-v1.json",
+  "sourceManifestSha256": "640c40cef11ed3281c4f6a4b765c25e61777584fc4827d9105cd0fdcd5f21ef5",
+  "model": "@cf/black-forest-labs/flux-2-klein-4b",
+  "generatedAt": "2026-11-27T07:11:57.759Z",
+  "requestedDimensions": "512x512",
+  "estimatedNeuronUsage": 57.47,
+  "actualNeuronUsage": null,
+  "profile": {
+    "syntheticRefId": "choc50-v1-001",
+    "genderIdentity": "Woman",
+    "age": 18,
+    "city": "Delhi"
+  },
+  "referenceImage": {
+    "field": "input_image_0",
+    "sourcePath": "choc50-v1-001__photo-01.jpg",
+    "sourceSha256": "6f9f7c091bee8a33cb9dc9e2afe12c0f1f8c9d40fbe117c51e173b5973ce6cad",
+    "sourceFormat": "jpeg",
+    "sentDimensions": "448x448",
+    "sentFormat": "jpeg",
+    "preprocessing": "resized locally from saved image to 448x448; required because Cloudflare documents reference inputs strictly smaller than 512x512"
+  },
+  "photographs": [
+    {
+      "slot": 1,
+      "path": "choc50-v1-001__photo-01.jpg",
+      "format": "jpeg",
+      "mimeType": "image/jpeg",
+      "usedReferenceImage": false,
+      "width": 512,
+      "height": 512,
+      "sizeBytes": 206507,
+      "apiHttpStatus": 200,
+      "responseContentType": "application/json",
+      "responseEncoding": "base64",
+      "payloadField": "result.image",
+      "actualNeuronUsage": null,
+      "sha256": "6f9f7c091bee8a33cb9dc9e2afe12c0f1f8c9d40fbe117c51e173b5973ce6cad"
+    },
+    {
+      "slot": 2,
+      "path": "choc50-v1-001__photo-02.jpg",
+      "format": "jpeg",
+      "mimeType": "image/jpeg",
+      "usedReferenceImage": true,
+      "width": 512,
+      "height": 512,
+      "sizeBytes": 184973,
+      "apiHttpStatus": 200,
+      "responseContentType": "application/json",
+      "responseEncoding": "base64",
+      "payloadField": "result.image",
+      "actualNeuronUsage": null,
+      "sha256": "61df4c705172b2cef26f55aac7598d33edb7899d273a52780c59865e901ee332"
+    }
+  ]
+}

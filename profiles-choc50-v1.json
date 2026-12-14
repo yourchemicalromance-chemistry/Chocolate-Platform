@@ -1,0 +1,5040 @@
+{
+  "manifestVersion": 1,
+  "syntheticBatchId": "choc50-v1",
+  "ageReferenceDate": "2026-11-27",
+  "identitySource": "Locally generated fictional profile data; not sourced from real people.",
+  "distribution": {
+    "total": 50,
+    "women": 28,
+    "men": 22
+  },
+  "locationScope": [
+    "Delhi",
+    "Ghaziabad"
+  ],
+  "photographs": {
+    "generated": false,
+    "expected": 100,
+    "perProfile": 2,
+    "status": "pending-generation"
+  },
+  "profiles": [
+    {
+      "syntheticRefId": "choc50-v1-001",
+      "syntheticBatchId": "choc50-v1",
+      "userId": "a5ed1905-8af2-53b9-a48e-07987d48ae24",
+      "user": {
+        "id": "a5ed1905-8af2-53b9-a48e-07987d48ae24",
+        "fullName": "Aanya Mehta",
+        "email": "choc50-v1-001@example.invalid",
+        "mobileNumber": "+00000000000001",
+        "dateOfBirth": "2008-01-01",
+        "age": 18,
+        "accountStatus": "ACTIVE",
+        "emailVerified": false,
+        "mobileVerified": false,
+        "is18PlusDeclared": true,
+        "isSynthetic": true
+      },
+      "profile": {
+        "userId": "a5ed1905-8af2-53b9-a48e-07987d48ae24",
+        "displayName": "Aanya Mehta",
+        "age": 18,
+        "dateOfBirth": "2008-01-01",
+        "genderIdentity": "Woman",
+        "interestedIn": [
+          "Everyone"
+        ],
+        "bio": "I save little recommendations from friends and try one every weekend. Lately I have been exploring regional cooking and small neighbourhood cafes. One small joy is finding a quiet cafe, then walking home by a different street.",
+        "selectedPrompt": "A little thing that makes me happy...",
+        "promptAnswer": "finding a quiet cafe, then walking home by a different street",
+        "languages": [
+          "English",
+          "Hindi",
+          "Urdu"
+        ],
+        "interests": [
+          "Music",
+          "Movies",
+          "Nature"
+        ],
+        "lifestyles": [
+          "Active",
+          "Social",
+          "Adventurous"
+        ],
+        "values": [
+          "Honesty",
+          "Family",
+          "Adventure"
+        ],
+        "conversationStyles": [
+          "Deep conversations",
+          "Spontaneous chats"
+        ],
+        "completedAt": null
+      },
+      "discovery": {
+        "intent": "Long-term relationship",
+        "mode": "algorithmic",
+        "nearbyRadiusKm": 10,
+        "searchRadiusKm": 5,
+        "discoverable": true
+      },
+      "location": {
+        "country": "India",
+        "city": "Delhi",
+        "neighborhood": "Hauz Khas",
+        "latitude": 28.547,
+        "longitude": 77.1977
+      },
+      "photos": {
+        "status": "generated",
+        "requiredForOnboardingCompletion": true,
+        "items": [
+          {
+            "slot": 1,
+            "position": 0,
+            "isMain": true,
+            "filename": "choc50-v1-001__photo-01.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-001__photo-01.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 206507,
+            "sha256": "6f9f7c091bee8a33cb9dc9e2afe12c0f1f8c9d40fbe117c51e173b5973ce6cad"
+          },
+          {
+            "slot": 2,
+            "position": 1,
+            "isMain": false,
+            "filename": "choc50-v1-001__photo-02.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-001__photo-02.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 184973,
+            "sha256": "61df4c705172b2cef26f55aac7598d33edb7899d273a52780c59865e901ee332"
+          }
+        ]
+      },
+      "ageVerificationFixture": "pending-photo-generation-and-seed"
+    },
+    {
+      "syntheticRefId": "choc50-v1-002",
+      "syntheticBatchId": "choc50-v1",
+      "userId": "c58d1090-a9b1-5938-89ed-a32c66d0c042",
+      "user": {
+        "id": "c58d1090-a9b1-5938-89ed-a32c66d0c042",
+        "fullName": "Aditi Mehta",
+        "email": "choc50-v1-002@example.invalid",
+        "mobileNumber": "+00000000000002",
+        "dateOfBirth": "1995-02-02",
+        "age": 31,
+        "accountStatus": "ACTIVE",
+        "emailVerified": false,
+        "mobileVerified": false,
+        "is18PlusDeclared": true,
+        "isSynthetic": true
+      },
+      "profile": {
+        "userId": "c58d1090-a9b1-5938-89ed-a32c66d0c042",
+        "displayName": "Aditi Mehta",
+        "age": 31,
+        "dateOfBirth": "1995-02-02",
+        "genderIdentity": "Woman",
+        "interestedIn": [
+          "Men"
+        ],
+        "bio": "My ideal plans have good conversation, a walk, and time to notice the city. Lately I have been exploring regional cooking and small neighbourhood cafes. One small joy is a bookshop detour that turns into a chai stop.",
+        "selectedPrompt": "My ideal weekend looks like...",
+        "promptAnswer": "a bookshop detour that turns into a chai stop",
+        "languages": [
+          "English",
+          "Hindi"
+        ],
+        "interests": [
+          "Food",
+          "Gaming",
+          "Spirituality"
+        ],
+        "lifestyles": [
+          "Relaxed",
+          "Homebody",
+          "Balanced"
+        ],
+        "values": [
+          "Emotional connection",
+          "Kindness",
+          "Intellectual chemistry"
+        ],
+        "conversationStyles": [
+          "Playful banter",
+          "Meaningful topics"
+        ],
+        "completedAt": null
+      },
+      "discovery": {
+        "intent": "Meaningful connection",
+        "mode": "browse",
+        "nearbyRadiusKm": 25,
+        "searchRadiusKm": 10,
+        "discoverable": true
+      },
+      "location": {
+        "country": "India",
+        "city": "Ghaziabad",
+        "neighborhood": "Indirapuram",
+        "latitude": 28.6396,
+        "longitude": 77.3715
+      },
+      "photos": {
+        "status": "generated",
+        "requiredForOnboardingCompletion": true,
+        "items": [
+          {
+            "slot": 1,
+            "position": 0,
+            "isMain": true,
+            "filename": "choc50-v1-002__photo-01.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-002__photo-01.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 174779,
+            "sha256": "b118d0589fb075acbbde3d989eae2e247a5d4d546d7eec03fc1345eba23a4143"
+          },
+          {
+            "slot": 2,
+            "position": 1,
+            "isMain": false,
+            "filename": "choc50-v1-002__photo-02.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-002__photo-02.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 188166,
+            "sha256": "9781f97f50aa31cb5287c94b265bd93a8c8dc13a6a32cc92dc2bda6975b5d6c5"
+          }
+        ]
+      },
+      "ageVerificationFixture": "pending-photo-generation-and-seed"
+    },
+    {
+      "syntheticRefId": "choc50-v1-003",
+      "syntheticBatchId": "choc50-v1",
+      "userId": "2bdd821e-a599-5a37-a5b7-7813d99b1c60",
+      "user": {
+        "id": "2bdd821e-a599-5a37-a5b7-7813d99b1c60",
+        "fullName": "Anika Mehta",
+        "email": "choc50-v1-003@example.invalid",
+        "mobileNumber": "+00000000000003",
+        "dateOfBirth": "1982-03-03",
+        "age": 44,
+        "accountStatus": "ACTIVE",
+        "emailVerified": false,
+        "mobileVerified": false,
+        "is18PlusDeclared": true,
+        "isSynthetic": true
+      },
+      "profile": {
+        "userId": "2bdd821e-a599-5a37-a5b7-7813d99b1c60",
+        "displayName": "Anika Mehta",
+        "age": 44,
+        "dateOfBirth": "1982-03-03",
+        "genderIdentity": "Woman",
+        "interestedIn": [
+          "Men"
+        ],
+        "bio": "I like learning how people see the world, especially over a long meal. Lately I have been exploring regional cooking and small neighbourhood cafes. One small joy is a family recipe that tastes better when someone else helps.",
+        "selectedPrompt": "Something I'd love to share with someone...",
+        "promptAnswer": "a family recipe that tastes better when someone else helps",
+        "languages": [
+          "English",
+          "Hindi"
+        ],
+        "interests": [
+          "Art",
+          "Pets",
+          "Fitness"
+        ],
+        "lifestyles": [
+          "Social",
+          "Adventurous",
+          "Career-focused"
+        ],
+        "values": [
+          "Humour",
+          "Stability",
+          "Affection"
+        ],
+        "conversationStyles": [
+          "Spontaneous chats",
+          "Light and fun"
+        ],
+        "completedAt": null
+      },
+      "discovery": {
+        "intent": "Companionship",
+        "mode": "kismat",
+        "nearbyRadiusKm": 50,
+        "searchRadiusKm": 25,
+        "discoverable": true
+      },
+      "location": {
+        "country": "India",
+        "city": "Delhi",
+        "neighborhood": "Dwarka",
+        "latitude": 28.5909,
+        "longitude": 77.0466
+      },
+      "photos": {
+        "status": "generated",
+        "requiredForOnboardingCompletion": true,
+        "items": [
+          {
+            "slot": 1,
+            "position": 0,
+            "isMain": true,
+            "filename": "choc50-v1-003__photo-01.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-003__photo-01.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 190729,
+            "sha256": "e8eca93298c72f587f3299990a291b5d10737c8614d9a6d9c348a7c304e100c9"
+          },
+          {
+            "slot": 2,
+            "position": 1,
+            "isMain": false,
+            "filename": "choc50-v1-003__photo-02.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-003__photo-02.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 179298,
+            "sha256": "1901bc55b1c1ce68c35201d713889b07c9b36b3b524d2cd9ab76478be70b6bc6"
+          }
+        ]
+      },
+      "ageVerificationFixture": "pending-photo-generation-and-seed"
+    },
+    {
+      "syntheticRefId": "choc50-v1-004",
+      "syntheticBatchId": "choc50-v1",
+      "userId": "2c8a00f4-46a5-53da-bc52-9a172dbe1c6e",
+      "user": {
+        "id": "2c8a00f4-46a5-53da-bc52-9a172dbe1c6e",
+        "fullName": "Ananya Mehta",
+        "email": "choc50-v1-004@example.invalid",
+        "mobileNumber": "+00000000000004",
+        "dateOfBirth": "1997-04-04",
+        "age": 29,
+        "accountStatus": "ACTIVE",
+        "emailVerified": false,
+        "mobileVerified": false,
+        "is18PlusDeclared": true,
+        "isSynthetic": true
+      },
+      "profile": {
+        "userId": "2c8a00f4-46a5-53da-bc52-9a172dbe1c6e",
+        "displayName": "Ananya Mehta",
+        "age": 29,
+        "dateOfBirth": "1997-04-04",
+        "genderIdentity": "Woman",
+        "interestedIn": [
+          "Men"
+        ],
+        "bio": "Most weeks include a new recipe, a playlist, and a call home. Lately I have been exploring regional cooking and small neighbourhood cafes. One small joy is finding a neighbourhood bakery worth revisiting.",
+        "selectedPrompt": "A little thing that makes me happy...",
+        "promptAnswer": "finding a neighbourhood bakery worth revisiting",
+        "languages": [
+          "English",
+          "Hindi",
+          "Marathi"
+        ],
+        "interests": [
+          "Technology",
+          "Travel",
+          "Books"
+        ],
+        "lifestyles": [
+          "Homebody",
+          "Balanced",
+          "Active"
+        ],
+        "values": [
+          "Ambition",
+          "Adventure",
+          "Honesty"
+        ],
+        "conversationStyles": [
+          "Meaningful topics",
+          "A bit of everything"
+        ],
+        "completedAt": null
+      },
+      "discovery": {
+        "intent": "Taking it slowly",
+        "mode": "algorithmic",
+        "nearbyRadiusKm": 100,
+        "searchRadiusKm": 50,
+        "discoverable": true
+      },
+      "location": {
+        "country": "India",
+        "city": "Ghaziabad",
+        "neighborhood": "Vaishali",
+        "latitude": 28.6482,
+        "longitude": 77.3385
+      },
+      "photos": {
+        "status": "generated",
+        "requiredForOnboardingCompletion": true,
+        "items": [
+          {
+            "slot": 1,
+            "position": 0,
+            "isMain": true,
+            "filename": "choc50-v1-004__photo-01.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-004__photo-01.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 190165,
+            "sha256": "9eda1cf9faae7c2dd16667da552974ef6fef7a200657be594d7fc20dc39a07b0"
+          },
+          {
+            "slot": 2,
+            "position": 1,
+            "isMain": false,
+            "filename": "choc50-v1-004__photo-02.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-004__photo-02.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 245015,
+            "sha256": "6c30d61036d24b56b7b5bc66884aeb31a4005e6e43817aa1a78c5865e4929d05"
+          }
+        ]
+      },
+      "ageVerificationFixture": "pending-photo-generation-and-seed"
+    },
+    {
+      "syntheticRefId": "choc50-v1-005",
+      "syntheticBatchId": "choc50-v1",
+      "userId": "c7e236c0-96d5-5e87-81ed-953d3c03e0ee",
+      "user": {
+        "id": "c7e236c0-96d5-5e87-81ed-953d3c03e0ee",
+        "fullName": "Avani Mehta",
+        "email": "choc50-v1-005@example.invalid",
+        "mobileNumber": "+00000000000005",
+        "dateOfBirth": "1984-05-05",
+        "age": 42,
+        "accountStatus": "ACTIVE",
+        "emailVerified": false,
+        "mobileVerified": false,
+        "is18PlusDeclared": true,
+        "isSynthetic": true
+      },
+      "profile": {
+        "userId": "c7e236c0-96d5-5e87-81ed-953d3c03e0ee",
+        "displayName": "Avani Mehta",
+        "age": 42,
+        "dateOfBirth": "1984-05-05",
+        "genderIdentity": "Woman",
+        "interestedIn": [
+          "Men"
+        ],
+        "bio": "I am happiest around curious people who can laugh at themselves. Lately I have been exploring regional cooking and small neighbourhood cafes. One small joy is getting the family group chat to agree on dinner.",
+        "selectedPrompt": "My ideal weekend looks like...",
+        "promptAnswer": "getting the family group chat to agree on dinner",
+        "languages": [
+          "English",
+          "Hindi"
+        ],
+        "interests": [
+          "Music",
+          "Movies",
+          "Nature"
+        ],
+        "lifestyles": [
+          "Adventurous",
+          "Career-focused",
+          "Relaxed"
+        ],
+        "values": [
+          "Family",
+          "Intellectual chemistry",
+          "Emotional connection"
+        ],
+        "conversationStyles": [
+          "Light and fun",
+          "Deep conversations"
+        ],
+        "completedAt": null
+      },
+      "discovery": {
+        "intent": "Long-term relationship",
+        "mode": "browse",
+        "nearbyRadiusKm": 10,
+        "searchRadiusKm": 100,
+        "discoverable": true
+      },
+      "location": {
+        "country": "India",
+        "city": "Delhi",
+        "neighborhood": "Lajpat Nagar",
+        "latitude": 28.5677,
+        "longitude": 77.2415
+      },
+      "photos": {
+        "status": "generated",
+        "requiredForOnboardingCompletion": true,
+        "items": [
+          {
+            "slot": 1,
+            "position": 0,
+            "isMain": true,
+            "filename": "choc50-v1-005__photo-01.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-005__photo-01.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 164051,
+            "sha256": "43b0e44153c8cf690fd10eeccd1bf3ee58c0fc29a61baa2274529be9908b819e"
+          },
+          {
+            "slot": 2,
+            "position": 1,
+            "isMain": false,
+            "filename": "choc50-v1-005__photo-02.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-005__photo-02.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 179013,
+            "sha256": "bb6b7a10c9a73fcf1aa222523f05621ff6099d57f9a10c36e0d174ec05c7e0ca"
+          }
+        ]
+      },
+      "ageVerificationFixture": "pending-photo-generation-and-seed"
+    },
+    {
+      "syntheticRefId": "choc50-v1-006",
+      "syntheticBatchId": "choc50-v1",
+      "userId": "64eaf209-5f43-5fc5-bfad-44ce2dd11b5e",
+      "user": {
+        "id": "64eaf209-5f43-5fc5-bfad-44ce2dd11b5e",
+        "fullName": "Diya Mehta",
+        "email": "choc50-v1-006@example.invalid",
+        "mobileNumber": "+00000000000006",
+        "dateOfBirth": "1999-06-06",
+        "age": 27,
+        "accountStatus": "ACTIVE",
+        "emailVerified": false,
+        "mobileVerified": false,
+        "is18PlusDeclared": true,
+        "isSynthetic": true
+      },
+      "profile": {
+        "userId": "64eaf209-5f43-5fc5-bfad-44ce2dd11b5e",
+        "displayName": "Diya Mehta",
+        "age": 27,
+        "dateOfBirth": "1999-06-06",
+        "genderIdentity": "Woman",
+        "interestedIn": [
+          "Everyone"
+        ],
+        "bio": "I collect bookshop suggestions and keep meaning to visit them all. Lately I have been exploring regional cooking and small neighbourhood cafes. One small joy is a park walk before the city gets busy.",
+        "selectedPrompt": "Something I'd love to share with someone...",
+        "promptAnswer": "a park walk before the city gets busy",
+        "languages": [
+          "English",
+          "Hindi"
+        ],
+        "interests": [
+          "Food",
+          "Gaming",
+          "Spirituality"
+        ],
+        "lifestyles": [
+          "Balanced",
+          "Active",
+          "Social"
+        ],
+        "values": [
+          "Kindness",
+          "Affection",
+          "Humour"
+        ],
+        "conversationStyles": [
+          "A bit of everything",
+          "Playful banter"
+        ],
+        "completedAt": null
+      },
+      "discovery": {
+        "intent": "Meaningful connection",
+        "mode": "kismat",
+        "nearbyRadiusKm": 25,
+        "searchRadiusKm": 5,
+        "discoverable": true
+      },
+      "location": {
+        "country": "India",
+        "city": "Ghaziabad",
+        "neighborhood": "Raj Nagar",
+        "latitude": 28.7016,
+        "longitude": 77.4374
+      },
+      "photos": {
+        "status": "generated",
+        "requiredForOnboardingCompletion": true,
+        "items": [
+          {
+            "slot": 1,
+            "position": 0,
+            "isMain": true,
+            "filename": "choc50-v1-006__photo-01.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-006__photo-01.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 210791,
+            "sha256": "c9597f711308f1da094fc84b7bfe01bc04811144739910f95308988ce8c68b27"
+          },
+          {
+            "slot": 2,
+            "position": 1,
+            "isMain": false,
+            "filename": "choc50-v1-006__photo-02.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-006__photo-02.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 187700,
+            "sha256": "acc31bbb9b1614ee06e8aaef0f3b2d7292f3da36d73b92842163c312c6e900e4"
+          }
+        ]
+      },
+      "ageVerificationFixture": "pending-photo-generation-and-seed"
+    },
+    {
+      "syntheticRefId": "choc50-v1-007",
+      "syntheticBatchId": "choc50-v1",
+      "userId": "0cd138ab-8bc9-5fcf-b823-0072bc8f892e",
+      "user": {
+        "id": "0cd138ab-8bc9-5fcf-b823-0072bc8f892e",
+        "fullName": "Ira Mehta",
+        "email": "choc50-v1-007@example.invalid",
+        "mobileNumber": "+00000000000007",
+        "dateOfBirth": "1986-07-07",
+        "age": 40,
+        "accountStatus": "ACTIVE",
+        "emailVerified": false,
+        "mobileVerified": false,
+        "is18PlusDeclared": true,
+        "isSynthetic": true
+      },
+      "profile": {
+        "userId": "0cd138ab-8bc9-5fcf-b823-0072bc8f892e",
+        "displayName": "Ira Mehta",
+        "age": 40,
+        "dateOfBirth": "1986-07-07",
+        "genderIdentity": "Woman",
+        "interestedIn": [
+          "Men"
+        ],
+        "bio": "A calm morning and an unhurried evening are my kind of balance. Lately I have been exploring regional cooking and small neighbourhood cafes. One small joy is a Sunday lunch that stretches into the evening.",
+        "selectedPrompt": "A little thing that makes me happy...",
+        "promptAnswer": "a Sunday lunch that stretches into the evening",
+        "languages": [
+          "English",
+          "Hindi",
+          "Kannada"
+        ],
+        "interests": [
+          "Art",
+          "Pets",
+          "Fitness"
+        ],
+        "lifestyles": [
+          "Career-focused",
+          "Relaxed",
+          "Homebody"
+        ],
+        "values": [
+          "Stability",
+          "Honesty",
+          "Ambition"
+        ],
+        "conversationStyles": [
+          "Deep conversations",
+          "Spontaneous chats"
+        ],
+        "completedAt": null
+      },
+      "discovery": {
+        "intent": "Companionship",
+        "mode": "algorithmic",
+        "nearbyRadiusKm": 50,
+        "searchRadiusKm": 10,
+        "discoverable": true
+      },
+      "location": {
+        "country": "India",
+        "city": "Delhi",
+        "neighborhood": "Rohini",
+        "latitude": 28.7507,
+        "longitude": 77.0577
+      },
+      "photos": {
+        "status": "generated",
+        "requiredForOnboardingCompletion": true,
+        "items": [
+          {
+            "slot": 1,
+            "position": 0,
+            "isMain": true,
+            "filename": "choc50-v1-007__photo-01.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-007__photo-01.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 197732,
+            "sha256": "dd92dfed453864ea1d7776201a792ae38f50f7c1909a591e7e19543e20249c2f"
+          },
+          {
+            "slot": 2,
+            "position": 1,
+            "isMain": false,
+            "filename": "choc50-v1-007__photo-02.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-007__photo-02.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 184387,
+            "sha256": "3192ce09c656419681183a3c0eed31fff3f0307a9277121f4a71a97eb7e5e2c8"
+          }
+        ]
+      },
+      "ageVerificationFixture": "pending-photo-generation-and-seed"
+    },
+    {
+      "syntheticRefId": "choc50-v1-008",
+      "syntheticBatchId": "choc50-v1",
+      "userId": "ad2d8e90-b21c-52ef-a17e-cbc5f79fa846",
+      "user": {
+        "id": "ad2d8e90-b21c-52ef-a17e-cbc5f79fa846",
+        "fullName": "Ishita Mehta",
+        "email": "choc50-v1-008@example.invalid",
+        "mobileNumber": "+00000000000008",
+        "dateOfBirth": "2001-08-08",
+        "age": 25,
+        "accountStatus": "ACTIVE",
+        "emailVerified": false,
+        "mobileVerified": false,
+        "is18PlusDeclared": true,
+        "isSynthetic": true
+      },
+      "profile": {
+        "userId": "ad2d8e90-b21c-52ef-a17e-cbc5f79fa846",
+        "displayName": "Ishita Mehta",
+        "age": 25,
+        "dateOfBirth": "2001-08-08",
+        "genderIdentity": "Woman",
+        "interestedIn": [
+          "Men"
+        ],
+        "bio": "I enjoy making plans, but leave a little room for a spontaneous detour. Lately I have been exploring regional cooking and small neighbourhood cafes. One small joy is choosing the scenic route and having no regrets.",
+        "selectedPrompt": "My ideal weekend looks like...",
+        "promptAnswer": "choosing the scenic route and having no regrets",
+        "languages": [
+          "English",
+          "Hindi"
+        ],
+        "interests": [
+          "Technology",
+          "Travel",
+          "Books"
+        ],
+        "lifestyles": [
+          "Active",
+          "Social",
+          "Adventurous"
+        ],
+        "values": [
+          "Adventure",
+          "Emotional connection",
+          "Family"
+        ],
+        "conversationStyles": [
+          "Playful banter",
+          "Meaningful topics"
+        ],
+        "completedAt": null
+      },
+      "discovery": {
+        "intent": "Taking it slowly",
+        "mode": "browse",
+        "nearbyRadiusKm": 100,
+        "searchRadiusKm": 25,
+        "discoverable": true
+      },
+      "location": {
+        "country": "India",
+        "city": "Ghaziabad",
+        "neighborhood": "Crossings Republik",
+        "latitude": 28.6281,
+        "longitude": 77.4378
+      },
+      "photos": {
+        "status": "generated",
+        "requiredForOnboardingCompletion": true,
+        "items": [
+          {
+            "slot": 1,
+            "position": 0,
+            "isMain": true,
+            "filename": "choc50-v1-008__photo-01.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-008__photo-01.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 264157,
+            "sha256": "c250f554209587cdefd302a560faf97578c48468337a35226082b295beddb434"
+          },
+          {
+            "slot": 2,
+            "position": 1,
+            "isMain": false,
+            "filename": "choc50-v1-008__photo-02.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-008__photo-02.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 266707,
+            "sha256": "7ec642c72e1496296f233c87d43a8db085e5a54af5941f42d6ba1ff13d1de542"
+          }
+        ]
+      },
+      "ageVerificationFixture": "pending-photo-generation-and-seed"
+    },
+    {
+      "syntheticRefId": "choc50-v1-009",
+      "syntheticBatchId": "choc50-v1",
+      "userId": "19d017e9-c05e-5eaf-b845-fd2962168500",
+      "user": {
+        "id": "19d017e9-c05e-5eaf-b845-fd2962168500",
+        "fullName": "Kavya Mehta",
+        "email": "choc50-v1-009@example.invalid",
+        "mobileNumber": "+00000000000009",
+        "dateOfBirth": "1988-09-09",
+        "age": 38,
+        "accountStatus": "ACTIVE",
+        "emailVerified": false,
+        "mobileVerified": false,
+        "is18PlusDeclared": true,
+        "isSynthetic": true
+      },
+      "profile": {
+        "userId": "19d017e9-c05e-5eaf-b845-fd2962168500",
+        "displayName": "Kavya Mehta",
+        "age": 38,
+        "dateOfBirth": "1988-09-09",
+        "genderIdentity": "Woman",
+        "interestedIn": [
+          "Men"
+        ],
+        "bio": "I am usually looking for a good story, on a page or across a table. Lately I have been exploring regional cooking and small neighbourhood cafes. One small joy is the first cool evening after a long Delhi summer.",
+        "selectedPrompt": "Something I'd love to share with someone...",
+        "promptAnswer": "the first cool evening after a long Delhi summer",
+        "languages": [
+          "English",
+          "Hindi"
+        ],
+        "interests": [
+          "Music",
+          "Movies",
+          "Nature"
+        ],
+        "lifestyles": [
+          "Relaxed",
+          "Homebody",
+          "Balanced"
+        ],
+        "values": [
+          "Intellectual chemistry",
+          "Humour",
+          "Kindness"
+        ],
+        "conversationStyles": [
+          "Spontaneous chats",
+          "Light and fun"
+        ],
+        "completedAt": null
+      },
+      "discovery": {
+        "intent": "Long-term relationship",
+        "mode": "kismat",
+        "nearbyRadiusKm": 10,
+        "searchRadiusKm": 50,
+        "discoverable": true
+      },
+      "location": {
+        "country": "India",
+        "city": "Delhi",
+        "neighborhood": "Saket",
+        "latitude": 28.5269,
+        "longitude": 77.2054
+      },
+      "photos": {
+        "status": "generated",
+        "requiredForOnboardingCompletion": true,
+        "items": [
+          {
+            "slot": 1,
+            "position": 0,
+            "isMain": true,
+            "filename": "choc50-v1-009__photo-01.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-009__photo-01.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 188828,
+            "sha256": "a5b320a6d149586767f73098ad056ca269b65140aa27c124fa6f987172e5b275"
+          },
+          {
+            "slot": 2,
+            "position": 1,
+            "isMain": false,
+            "filename": "choc50-v1-009__photo-02.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-009__photo-02.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 184388,
+            "sha256": "99228a3ce9f5a441a366abc5639a22a02b1771682325ed3b8cfb0c76b2c6b7cf"
+          }
+        ]
+      },
+      "ageVerificationFixture": "pending-photo-generation-and-seed"
+    },
+    {
+      "syntheticRefId": "choc50-v1-010",
+      "syntheticBatchId": "choc50-v1",
+      "userId": "f55155d4-ce4e-5f1f-9e32-3c2327c4e0bb",
+      "user": {
+        "id": "f55155d4-ce4e-5f1f-9e32-3c2327c4e0bb",
+        "fullName": "Meera Mehta",
+        "email": "choc50-v1-010@example.invalid",
+        "mobileNumber": "+00000000000010",
+        "dateOfBirth": "2003-10-10",
+        "age": 23,
+        "accountStatus": "ACTIVE",
+        "emailVerified": false,
+        "mobileVerified": false,
+        "is18PlusDeclared": true,
+        "isSynthetic": true
+      },
+      "profile": {
+        "userId": "f55155d4-ce4e-5f1f-9e32-3c2327c4e0bb",
+        "displayName": "Meera Mehta",
+        "age": 23,
+        "dateOfBirth": "2003-10-10",
+        "genderIdentity": "Woman",
+        "interestedIn": [
+          "Men"
+        ],
+        "bio": "The best conversations make an ordinary afternoon feel memorable. Lately I have been exploring regional cooking and small neighbourhood cafes. One small joy is watching the rain arrive with nowhere urgent to be.",
+        "selectedPrompt": "A little thing that makes me happy...",
+        "promptAnswer": "watching the rain arrive with nowhere urgent to be",
+        "languages": [
+          "English",
+          "Hindi",
+          "Bengali"
+        ],
+        "interests": [
+          "Food",
+          "Gaming",
+          "Spirituality"
+        ],
+        "lifestyles": [
+          "Social",
+          "Adventurous",
+          "Career-focused"
+        ],
+        "values": [
+          "Affection",
+          "Ambition",
+          "Stability"
+        ],
+        "conversationStyles": [
+          "Meaningful topics",
+          "A bit of everything"
+        ],
+        "completedAt": null
+      },
+      "discovery": {
+        "intent": "Meaningful connection",
+        "mode": "algorithmic",
+        "nearbyRadiusKm": 25,
+        "searchRadiusKm": 100,
+        "discoverable": true
+      },
+      "location": {
+        "country": "India",
+        "city": "Ghaziabad",
+        "neighborhood": "Kaushambi",
+        "latitude": 28.6431,
+        "longitude": 77.3218
+      },
+      "photos": {
+        "status": "generated",
+        "requiredForOnboardingCompletion": true,
+        "items": [
+          {
+            "slot": 1,
+            "position": 0,
+            "isMain": true,
+            "filename": "choc50-v1-010__photo-01.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-010__photo-01.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 209883,
+            "sha256": "42131818a394a96e1daeef09276c864fdc17668de0e229454dec76b9aa0df571"
+          },
+          {
+            "slot": 2,
+            "position": 1,
+            "isMain": false,
+            "filename": "choc50-v1-010__photo-02.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-010__photo-02.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 203722,
+            "sha256": "0760ae848c323d879f50af571e6ccdc6d9f2e95dedb5d315d6cbb2e0c471e444"
+          }
+        ]
+      },
+      "ageVerificationFixture": "pending-photo-generation-and-seed"
+    },
+    {
+      "syntheticRefId": "choc50-v1-011",
+      "syntheticBatchId": "choc50-v1",
+      "userId": "f4b6b04c-7ad5-5615-b2a2-35007695b8e6",
+      "user": {
+        "id": "f4b6b04c-7ad5-5615-b2a2-35007695b8e6",
+        "fullName": "Mira Mehta",
+        "email": "choc50-v1-011@example.invalid",
+        "mobileNumber": "+00000000000011",
+        "dateOfBirth": "1990-11-11",
+        "age": 36,
+        "accountStatus": "ACTIVE",
+        "emailVerified": false,
+        "mobileVerified": false,
+        "is18PlusDeclared": true,
+        "isSynthetic": true
+      },
+      "profile": {
+        "userId": "f4b6b04c-7ad5-5615-b2a2-35007695b8e6",
+        "displayName": "Mira Mehta",
+        "age": 36,
+        "dateOfBirth": "1990-11-11",
+        "genderIdentity": "Woman",
+        "interestedIn": [
+          "Everyone"
+        ],
+        "bio": "I have a soft spot for old markets and the stories behind familiar places. Lately I have been exploring regional cooking and small neighbourhood cafes. One small joy is laughing together over a film neither of us expected to like.",
+        "selectedPrompt": "My ideal weekend looks like...",
+        "promptAnswer": "laughing together over a film neither of us expected to like",
+        "languages": [
+          "English",
+          "Hindi"
+        ],
+        "interests": [
+          "Art",
+          "Pets",
+          "Fitness"
+        ],
+        "lifestyles": [
+          "Homebody",
+          "Balanced",
+          "Active"
+        ],
+        "values": [
+          "Honesty",
+          "Family",
+          "Adventure"
+        ],
+        "conversationStyles": [
+          "Light and fun",
+          "Deep conversations"
+        ],
+        "completedAt": null
+      },
+      "discovery": {
+        "intent": "Companionship",
+        "mode": "browse",
+        "nearbyRadiusKm": 50,
+        "searchRadiusKm": 5,
+        "discoverable": true
+      },
+      "location": {
+        "country": "India",
+        "city": "Delhi",
+        "neighborhood": "Karol Bagh",
+        "latitude": 28.6496,
+        "longitude": 77.1925
+      },
+      "photos": {
+        "status": "generated",
+        "requiredForOnboardingCompletion": true,
+        "items": [
+          {
+            "slot": 1,
+            "position": 0,
+            "isMain": true,
+            "filename": "choc50-v1-011__photo-01.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-011__photo-01.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 179495,
+            "sha256": "cd1be93aff133c91e6b6c875fc1289a77f6c91a0d1e780b512bf0280fb6c8c17"
+          },
+          {
+            "slot": 2,
+            "position": 1,
+            "isMain": false,
+            "filename": "choc50-v1-011__photo-02.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-011__photo-02.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 198432,
+            "sha256": "f6f0ad994a5363db297a23e67199a403d629786a20038a9bdc35217fbb16d353"
+          }
+        ]
+      },
+      "ageVerificationFixture": "pending-photo-generation-and-seed"
+    },
+    {
+      "syntheticRefId": "choc50-v1-012",
+      "syntheticBatchId": "choc50-v1",
+      "userId": "266ee8b0-ee41-515c-89fe-1539a2616fe7",
+      "user": {
+        "id": "266ee8b0-ee41-515c-89fe-1539a2616fe7",
+        "fullName": "Naina Mehta",
+        "email": "choc50-v1-012@example.invalid",
+        "mobileNumber": "+00000000000012",
+        "dateOfBirth": "2005-01-12",
+        "age": 21,
+        "accountStatus": "ACTIVE",
+        "emailVerified": false,
+        "mobileVerified": false,
+        "is18PlusDeclared": true,
+        "isSynthetic": true
+      },
+      "profile": {
+        "userId": "266ee8b0-ee41-515c-89fe-1539a2616fe7",
+        "displayName": "Naina Mehta",
+        "age": 21,
+        "dateOfBirth": "2005-01-12",
+        "genderIdentity": "Woman",
+        "interestedIn": [
+          "Men"
+        ],
+        "bio": "I like meeting people who care about something and can explain why. Lately I have been exploring regional cooking and small neighbourhood cafes. One small joy is sending a friend a place they would love and going together.",
+        "selectedPrompt": "Something I'd love to share with someone...",
+        "promptAnswer": "sending a friend a place they would love and going together",
+        "languages": [
+          "English",
+          "Hindi"
+        ],
+        "interests": [
+          "Technology",
+          "Travel",
+          "Books"
+        ],
+        "lifestyles": [
+          "Adventurous",
+          "Career-focused",
+          "Relaxed"
+        ],
+        "values": [
+          "Emotional connection",
+          "Kindness",
+          "Intellectual chemistry"
+        ],
+        "conversationStyles": [
+          "A bit of everything",
+          "Playful banter"
+        ],
+        "completedAt": null
+      },
+      "discovery": {
+        "intent": "Taking it slowly",
+        "mode": "kismat",
+        "nearbyRadiusKm": 100,
+        "searchRadiusKm": 10,
+        "discoverable": true
+      },
+      "location": {
+        "country": "India",
+        "city": "Ghaziabad",
+        "neighborhood": "Vasundhara",
+        "latitude": 28.6621,
+        "longitude": 77.3666
+      },
+      "photos": {
+        "status": "generated",
+        "requiredForOnboardingCompletion": true,
+        "items": [
+          {
+            "slot": 1,
+            "position": 0,
+            "isMain": true,
+            "filename": "choc50-v1-012__photo-01.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-012__photo-01.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 173930,
+            "sha256": "cfc17fd8961c81024beea96067879fa9521e6296e33c758e1cbe14058053f2af"
+          },
+          {
+            "slot": 2,
+            "position": 1,
+            "isMain": false,
+            "filename": "choc50-v1-012__photo-02.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-012__photo-02.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 253968,
+            "sha256": "920c047213e133a941dd8f7b823eb9788e6f05a519d4ed592eda7cebe31d0eb4"
+          }
+        ]
+      },
+      "ageVerificationFixture": "pending-photo-generation-and-seed"
+    },
+    {
+      "syntheticRefId": "choc50-v1-013",
+      "syntheticBatchId": "choc50-v1",
+      "userId": "22cf3396-31db-5e9d-9157-7234f631c9c1",
+      "user": {
+        "id": "22cf3396-31db-5e9d-9157-7234f631c9c1",
+        "fullName": "Navya Mehta",
+        "email": "choc50-v1-013@example.invalid",
+        "mobileNumber": "+00000000000013",
+        "dateOfBirth": "1992-02-13",
+        "age": 34,
+        "accountStatus": "ACTIVE",
+        "emailVerified": false,
+        "mobileVerified": false,
+        "is18PlusDeclared": true,
+        "isSynthetic": true
+      },
+      "profile": {
+        "userId": "22cf3396-31db-5e9d-9157-7234f631c9c1",
+        "displayName": "Navya Mehta",
+        "age": 34,
+        "dateOfBirth": "1992-02-13",
+        "genderIdentity": "Woman",
+        "interestedIn": [
+          "Men"
+        ],
+        "bio": "I keep a small list of places to revisit with the right company. Lately I have been exploring regional cooking and small neighbourhood cafes. One small joy is a shared joke that survives the whole week.",
+        "selectedPrompt": "A little thing that makes me happy...",
+        "promptAnswer": "a shared joke that survives the whole week",
+        "languages": [
+          "English",
+          "Hindi",
+          "Tamil"
+        ],
+        "interests": [
+          "Music",
+          "Movies",
+          "Nature"
+        ],
+        "lifestyles": [
+          "Balanced",
+          "Active",
+          "Social"
+        ],
+        "values": [
+          "Humour",
+          "Stability",
+          "Affection"
+        ],
+        "conversationStyles": [
+          "Deep conversations",
+          "Spontaneous chats"
+        ],
+        "completedAt": null
+      },
+      "discovery": {
+        "intent": "Long-term relationship",
+        "mode": "algorithmic",
+        "nearbyRadiusKm": 10,
+        "searchRadiusKm": 25,
+        "discoverable": true
+      },
+      "location": {
+        "country": "India",
+        "city": "Delhi",
+        "neighborhood": "Vasant Kunj",
+        "latitude": 28.5201,
+        "longitude": 77.1582
+      },
+      "photos": {
+        "status": "generated",
+        "requiredForOnboardingCompletion": true,
+        "items": [
+          {
+            "slot": 1,
+            "position": 0,
+            "isMain": true,
+            "filename": "choc50-v1-013__photo-01.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-013__photo-01.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 161847,
+            "sha256": "74146be56301ccc703e2d2770f20d80687fa59bb64d67910bfdfcc4eaeb9883a"
+          },
+          {
+            "slot": 2,
+            "position": 1,
+            "isMain": false,
+            "filename": "choc50-v1-013__photo-02.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-013__photo-02.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 235083,
+            "sha256": "2a4763b4f42738c4f437be072e3794b7f106ea642d544501efa8c3d18848104f"
+          }
+        ]
+      },
+      "ageVerificationFixture": "pending-photo-generation-and-seed"
+    },
+    {
+      "syntheticRefId": "choc50-v1-014",
+      "syntheticBatchId": "choc50-v1",
+      "userId": "25da4d79-45a3-53b9-9d89-acb30a483a0f",
+      "user": {
+        "id": "25da4d79-45a3-53b9-9d89-acb30a483a0f",
+        "fullName": "Rhea Mehta",
+        "email": "choc50-v1-014@example.invalid",
+        "mobileNumber": "+00000000000014",
+        "dateOfBirth": "2007-03-14",
+        "age": 19,
+        "accountStatus": "ACTIVE",
+        "emailVerified": false,
+        "mobileVerified": false,
+        "is18PlusDeclared": true,
+        "isSynthetic": true
+      },
+      "profile": {
+        "userId": "25da4d79-45a3-53b9-9d89-acb30a483a0f",
+        "displayName": "Rhea Mehta",
+        "age": 19,
+        "dateOfBirth": "2007-03-14",
+        "genderIdentity": "Woman",
+        "interestedIn": [
+          "Men"
+        ],
+        "bio": "I enjoy a full calendar, then protect one slow evening for myself. Lately I have been exploring regional cooking and small neighbourhood cafes. One small joy is a thoughtful message at exactly the right moment.",
+        "selectedPrompt": "My ideal weekend looks like...",
+        "promptAnswer": "a thoughtful message at exactly the right moment",
+        "languages": [
+          "English",
+          "Hindi"
+        ],
+        "interests": [
+          "Food",
+          "Gaming",
+          "Spirituality"
+        ],
+        "lifestyles": [
+          "Career-focused",
+          "Relaxed",
+          "Homebody"
+        ],
+        "values": [
+          "Ambition",
+          "Adventure",
+          "Honesty"
+        ],
+        "conversationStyles": [
+          "Playful banter",
+          "Meaningful topics"
+        ],
+        "completedAt": null
+      },
+      "discovery": {
+        "intent": "Meaningful connection",
+        "mode": "browse",
+        "nearbyRadiusKm": 25,
+        "searchRadiusKm": 50,
+        "discoverable": true
+      },
+      "location": {
+        "country": "India",
+        "city": "Ghaziabad",
+        "neighborhood": "Kavi Nagar",
+        "latitude": 28.6723,
+        "longitude": 77.4367
+      },
+      "photos": {
+        "status": "generated",
+        "requiredForOnboardingCompletion": true,
+        "items": [
+          {
+            "slot": 1,
+            "position": 0,
+            "isMain": true,
+            "filename": "choc50-v1-014__photo-01.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-014__photo-01.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 162174,
+            "sha256": "ffb4ee636d83da12d34eb52c144d2d9f0cb5cbb24526a6db1863922ec91e444a"
+          },
+          {
+            "slot": 2,
+            "position": 1,
+            "isMain": false,
+            "filename": "choc50-v1-014__photo-02.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-014__photo-02.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 172651,
+            "sha256": "bd8e54d0d8b2d44967b0766d928f15914e5394b05c9fbd3f2cb4a24b38688d2a"
+          }
+        ]
+      },
+      "ageVerificationFixture": "pending-photo-generation-and-seed"
+    },
+    {
+      "syntheticRefId": "choc50-v1-015",
+      "syntheticBatchId": "choc50-v1",
+      "userId": "e3a2e054-52dd-5a4d-a61a-1339698b75ec",
+      "user": {
+        "id": "e3a2e054-52dd-5a4d-a61a-1339698b75ec",
+        "fullName": "Saanvi Mehta",
+        "email": "choc50-v1-015@example.invalid",
+        "mobileNumber": "+00000000000015",
+        "dateOfBirth": "1994-04-15",
+        "age": 32,
+        "accountStatus": "ACTIVE",
+        "emailVerified": false,
+        "mobileVerified": false,
+        "is18PlusDeclared": true,
+        "isSynthetic": true
+      },
+      "profile": {
+        "userId": "e3a2e054-52dd-5a4d-a61a-1339698b75ec",
+        "displayName": "Saanvi Mehta",
+        "age": 32,
+        "dateOfBirth": "1994-04-15",
+        "genderIdentity": "Woman",
+        "interestedIn": [
+          "Men"
+        ],
+        "bio": "My favourite plans leave time for a detour and a second cup of chai. Lately I have been exploring regional cooking and small neighbourhood cafes. One small joy is a friend remembering the tiny detail I mentioned once.",
+        "selectedPrompt": "Something I'd love to share with someone...",
+        "promptAnswer": "a friend remembering the tiny detail I mentioned once",
+        "languages": [
+          "English",
+          "Hindi"
+        ],
+        "interests": [
+          "Art",
+          "Pets",
+          "Fitness"
+        ],
+        "lifestyles": [
+          "Active",
+          "Social",
+          "Adventurous"
+        ],
+        "values": [
+          "Family",
+          "Intellectual chemistry",
+          "Emotional connection"
+        ],
+        "conversationStyles": [
+          "Spontaneous chats",
+          "Light and fun"
+        ],
+        "completedAt": null
+      },
+      "discovery": {
+        "intent": "Companionship",
+        "mode": "kismat",
+        "nearbyRadiusKm": 50,
+        "searchRadiusKm": 100,
+        "discoverable": true
+      },
+      "location": {
+        "country": "India",
+        "city": "Delhi",
+        "neighborhood": "Janakpuri",
+        "latitude": 28.6225,
+        "longitude": 77.0902
+      },
+      "photos": {
+        "status": "generated",
+        "requiredForOnboardingCompletion": true,
+        "items": [
+          {
+            "slot": 1,
+            "position": 0,
+            "isMain": true,
+            "filename": "choc50-v1-015__photo-01.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-015__photo-01.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 210918,
+            "sha256": "5f9292fda798c866dbe7fd8c9dc9ffc5f67fc0dcb866b930bb1fdd3a683b2517"
+          },
+          {
+            "slot": 2,
+            "position": 1,
+            "isMain": false,
+            "filename": "choc50-v1-015__photo-02.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-015__photo-02.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 155792,
+            "sha256": "49dd47d02772304d2c89293c3989fa262f180024a900fcaa4bc520270835f797"
+          }
+        ]
+      },
+      "ageVerificationFixture": "pending-photo-generation-and-seed"
+    },
+    {
+      "syntheticRefId": "choc50-v1-016",
+      "syntheticBatchId": "choc50-v1",
+      "userId": "9ff9e48a-3716-5654-b5c8-d3b8b022faa4",
+      "user": {
+        "id": "9ff9e48a-3716-5654-b5c8-d3b8b022faa4",
+        "fullName": "Sara Mehta",
+        "email": "choc50-v1-016@example.invalid",
+        "mobileNumber": "+00000000000016",
+        "dateOfBirth": "1981-05-16",
+        "age": 45,
+        "accountStatus": "ACTIVE",
+        "emailVerified": false,
+        "mobileVerified": false,
+        "is18PlusDeclared": true,
+        "isSynthetic": true
+      },
+      "profile": {
+        "userId": "9ff9e48a-3716-5654-b5c8-d3b8b022faa4",
+        "displayName": "Sara Mehta",
+        "age": 45,
+        "dateOfBirth": "1981-05-16",
+        "genderIdentity": "Woman",
+        "interestedIn": [
+          "Everyone"
+        ],
+        "bio": "I learn best by trying things, asking questions, and laughing at the first attempt. Lately I have been exploring regional cooking and small neighbourhood cafes. One small joy is trying a new recipe and having someone honest taste it.",
+        "selectedPrompt": "A little thing that makes me happy...",
+        "promptAnswer": "trying a new recipe and having someone honest taste it",
+        "languages": [
+          "English",
+          "Hindi",
+          "Other"
+        ],
+        "interests": [
+          "Technology",
+          "Travel",
+          "Books"
+        ],
+        "lifestyles": [
+          "Relaxed",
+          "Homebody",
+          "Balanced"
+        ],
+        "values": [
+          "Kindness",
+          "Affection",
+          "Humour"
+        ],
+        "conversationStyles": [
+          "Meaningful topics",
+          "A bit of everything"
+        ],
+        "completedAt": null
+      },
+      "discovery": {
+        "intent": "Taking it slowly",
+        "mode": "algorithmic",
+        "nearbyRadiusKm": 100,
+        "searchRadiusKm": 5,
+        "discoverable": true
+      },
+      "location": {
+        "country": "India",
+        "city": "Ghaziabad",
+        "neighborhood": "Nehru Nagar",
+        "latitude": 28.671,
+        "longitude": 77.4342
+      },
+      "photos": {
+        "status": "generated",
+        "requiredForOnboardingCompletion": true,
+        "items": [
+          {
+            "slot": 1,
+            "position": 0,
+            "isMain": true,
+            "filename": "choc50-v1-016__photo-01.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-016__photo-01.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 180942,
+            "sha256": "838cdecbd01cabfafc01a8b3fd2b5c033629b9736702ae652477e18e387729cb"
+          },
+          {
+            "slot": 2,
+            "position": 1,
+            "isMain": false,
+            "filename": "choc50-v1-016__photo-02.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-016__photo-02.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 190516,
+            "sha256": "49b7d36e689299c120a2db08a820147a50ea4da8b3c5b346a8b00cd01f94cc71"
+          }
+        ]
+      },
+      "ageVerificationFixture": "pending-photo-generation-and-seed"
+    },
+    {
+      "syntheticRefId": "choc50-v1-017",
+      "syntheticBatchId": "choc50-v1",
+      "userId": "bef8fc64-f39c-541d-b552-fbfd35b8aa00",
+      "user": {
+        "id": "bef8fc64-f39c-541d-b552-fbfd35b8aa00",
+        "fullName": "Tara Mehta",
+        "email": "choc50-v1-017@example.invalid",
+        "mobileNumber": "+00000000000017",
+        "dateOfBirth": "1996-06-17",
+        "age": 30,
+        "accountStatus": "ACTIVE",
+        "emailVerified": false,
+        "mobileVerified": false,
+        "is18PlusDeclared": true,
+        "isSynthetic": true
+      },
+      "profile": {
+        "userId": "bef8fc64-f39c-541d-b552-fbfd35b8aa00",
+        "displayName": "Tara Mehta",
+        "age": 30,
+        "dateOfBirth": "1996-06-17",
+        "genderIdentity": "Woman",
+        "interestedIn": [
+          "Men"
+        ],
+        "bio": "I appreciate people who are warm, grounded, and comfortable being themselves. Lately I have been exploring regional cooking and small neighbourhood cafes. One small joy is a train window seat and a snack packed from home.",
+        "selectedPrompt": "My ideal weekend looks like...",
+        "promptAnswer": "a train window seat and a snack packed from home",
+        "languages": [
+          "English",
+          "Hindi"
+        ],
+        "interests": [
+          "Music",
+          "Movies",
+          "Nature"
+        ],
+        "lifestyles": [
+          "Social",
+          "Adventurous",
+          "Career-focused"
+        ],
+        "values": [
+          "Stability",
+          "Honesty",
+          "Ambition"
+        ],
+        "conversationStyles": [
+          "Light and fun",
+          "Deep conversations"
+        ],
+        "completedAt": null
+      },
+      "discovery": {
+        "intent": "Long-term relationship",
+        "mode": "browse",
+        "nearbyRadiusKm": 10,
+        "searchRadiusKm": 10,
+        "discoverable": true
+      },
+      "location": {
+        "country": "India",
+        "city": "Delhi",
+        "neighborhood": "Pitampura",
+        "latitude": 28.7051,
+        "longitude": 77.1322
+      },
+      "photos": {
+        "status": "generated",
+        "requiredForOnboardingCompletion": true,
+        "items": [
+          {
+            "slot": 1,
+            "position": 0,
+            "isMain": true,
+            "filename": "choc50-v1-017__photo-01.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-017__photo-01.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 220990,
+            "sha256": "c9b329fe1a15b22d89bac4816fef758c145e9940eb3d5e9e9b600996e851fd24"
+          },
+          {
+            "slot": 2,
+            "position": 1,
+            "isMain": false,
+            "filename": "choc50-v1-017__photo-02.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-017__photo-02.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 201385,
+            "sha256": "7c19204ecef4d6279e1742d5f41d04444d25c642924734f4849706b19105119e"
+          }
+        ]
+      },
+      "ageVerificationFixture": "pending-photo-generation-and-seed"
+    },
+    {
+      "syntheticRefId": "choc50-v1-018",
+      "syntheticBatchId": "choc50-v1",
+      "userId": "67f19fdb-6af5-5294-8a25-8a42c3ae6bbc",
+      "user": {
+        "id": "67f19fdb-6af5-5294-8a25-8a42c3ae6bbc",
+        "fullName": "Veda Mehta",
+        "email": "choc50-v1-018@example.invalid",
+        "mobileNumber": "+00000000000018",
+        "dateOfBirth": "1983-07-18",
+        "age": 43,
+        "accountStatus": "ACTIVE",
+        "emailVerified": false,
+        "mobileVerified": false,
+        "is18PlusDeclared": true,
+        "isSynthetic": true
+      },
+      "profile": {
+        "userId": "67f19fdb-6af5-5294-8a25-8a42c3ae6bbc",
+        "displayName": "Veda Mehta",
+        "age": 43,
+        "dateOfBirth": "1983-07-18",
+        "genderIdentity": "Woman",
+        "interestedIn": [
+          "Men"
+        ],
+        "bio": "I like noticing the small details that make a place feel like home. Lately I have been exploring regional cooking and small neighbourhood cafes. One small joy is a plan that leaves room for one unexpected stop.",
+        "selectedPrompt": "Something I'd love to share with someone...",
+        "promptAnswer": "a plan that leaves room for one unexpected stop",
+        "languages": [
+          "English",
+          "Hindi"
+        ],
+        "interests": [
+          "Food",
+          "Gaming",
+          "Spirituality"
+        ],
+        "lifestyles": [
+          "Homebody",
+          "Balanced",
+          "Active"
+        ],
+        "values": [
+          "Adventure",
+          "Emotional connection",
+          "Family"
+        ],
+        "conversationStyles": [
+          "A bit of everything",
+          "Playful banter"
+        ],
+        "completedAt": null
+      },
+      "discovery": {
+        "intent": "Meaningful connection",
+        "mode": "kismat",
+        "nearbyRadiusKm": 25,
+        "searchRadiusKm": 25,
+        "discoverable": true
+      },
+      "location": {
+        "country": "India",
+        "city": "Ghaziabad",
+        "neighborhood": "Siddharth Vihar",
+        "latitude": 28.6305,
+        "longitude": 77.4128
+      },
+      "photos": {
+        "status": "generated",
+        "requiredForOnboardingCompletion": true,
+        "items": [
+          {
+            "slot": 1,
+            "position": 0,
+            "isMain": true,
+            "filename": "choc50-v1-018__photo-01.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-018__photo-01.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 169514,
+            "sha256": "282acfc9133211968f92be8a3114d5890ebdc0830de45156e2db1123d265ddf5"
+          },
+          {
+            "slot": 2,
+            "position": 1,
+            "isMain": false,
+            "filename": "choc50-v1-018__photo-02.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-018__photo-02.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 191473,
+            "sha256": "591dec5eb26b4317fcfe619cc6cb8fc4e8ad1d13bad9511254f12116bdfef080"
+          }
+        ]
+      },
+      "ageVerificationFixture": "pending-photo-generation-and-seed"
+    },
+    {
+      "syntheticRefId": "choc50-v1-019",
+      "syntheticBatchId": "choc50-v1",
+      "userId": "02cfc1c0-8d40-51e2-aa07-64089ba07501",
+      "user": {
+        "id": "02cfc1c0-8d40-51e2-aa07-64089ba07501",
+        "fullName": "Zoya Mehta",
+        "email": "choc50-v1-019@example.invalid",
+        "mobileNumber": "+00000000000019",
+        "dateOfBirth": "1998-08-19",
+        "age": 28,
+        "accountStatus": "ACTIVE",
+        "emailVerified": false,
+        "mobileVerified": false,
+        "is18PlusDeclared": true,
+        "isSynthetic": true
+      },
+      "profile": {
+        "userId": "02cfc1c0-8d40-51e2-aa07-64089ba07501",
+        "displayName": "Zoya Mehta",
+        "age": 28,
+        "dateOfBirth": "1998-08-19",
+        "genderIdentity": "Woman",
+        "interestedIn": [
+          "Men"
+        ],
+        "bio": "I am happiest sharing a meal with people who make everyone feel included. Lately I have been exploring regional cooking and small neighbourhood cafes. One small joy is a good playlist, warm parathas, and an unhurried morning.",
+        "selectedPrompt": "A little thing that makes me happy...",
+        "promptAnswer": "a good playlist, warm parathas, and an unhurried morning",
+        "languages": [
+          "English",
+          "Hindi",
+          "Gujarati"
+        ],
+        "interests": [
+          "Art",
+          "Pets",
+          "Fitness"
+        ],
+        "lifestyles": [
+          "Adventurous",
+          "Career-focused",
+          "Relaxed"
+        ],
+        "values": [
+          "Intellectual chemistry",
+          "Humour",
+          "Kindness"
+        ],
+        "conversationStyles": [
+          "Deep conversations",
+          "Spontaneous chats"
+        ],
+        "completedAt": null
+      },
+      "discovery": {
+        "intent": "Companionship",
+        "mode": "algorithmic",
+        "nearbyRadiusKm": 50,
+        "searchRadiusKm": 50,
+        "discoverable": true
+      },
+      "location": {
+        "country": "India",
+        "city": "Delhi",
+        "neighborhood": "Shahdara",
+        "latitude": 28.671,
+        "longitude": 77.2867
+      },
+      "photos": {
+        "status": "generated",
+        "requiredForOnboardingCompletion": true,
+        "items": [
+          {
+            "slot": 1,
+            "position": 0,
+            "isMain": true,
+            "filename": "choc50-v1-019__photo-01.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-019__photo-01.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 189751,
+            "sha256": "febef0ddc35b56f5086819c1866feeb78ef3cd462bb514f49d7c3137b8c65b03"
+          },
+          {
+            "slot": 2,
+            "position": 1,
+            "isMain": false,
+            "filename": "choc50-v1-019__photo-02.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-019__photo-02.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 191600,
+            "sha256": "195a410b13ae52ca8515686d9ea81287ba0dace4e378070fd631ce98071828b7"
+          }
+        ]
+      },
+      "ageVerificationFixture": "pending-photo-generation-and-seed"
+    },
+    {
+      "syntheticRefId": "choc50-v1-020",
+      "syntheticBatchId": "choc50-v1",
+      "userId": "8d4ce547-27de-55cb-8a70-5041ac35285e",
+      "user": {
+        "id": "8d4ce547-27de-55cb-8a70-5041ac35285e",
+        "fullName": "Myra Mehta",
+        "email": "choc50-v1-020@example.invalid",
+        "mobileNumber": "+00000000000020",
+        "dateOfBirth": "1985-09-20",
+        "age": 41,
+        "accountStatus": "ACTIVE",
+        "emailVerified": false,
+        "mobileVerified": false,
+        "is18PlusDeclared": true,
+        "isSynthetic": true
+      },
+      "profile": {
+        "userId": "8d4ce547-27de-55cb-8a70-5041ac35285e",
+        "displayName": "Myra Mehta",
+        "age": 41,
+        "dateOfBirth": "1985-09-20",
+        "genderIdentity": "Woman",
+        "interestedIn": [
+          "Men"
+        ],
+        "bio": "I enjoy finding the common thread between two very different points of view. Lately I have been exploring regional cooking and small neighbourhood cafes. One small joy is a long call with someone who knows all my old stories.",
+        "selectedPrompt": "My ideal weekend looks like...",
+        "promptAnswer": "a long call with someone who knows all my old stories",
+        "languages": [
+          "English",
+          "Hindi"
+        ],
+        "interests": [
+          "Technology",
+          "Travel",
+          "Books"
+        ],
+        "lifestyles": [
+          "Balanced",
+          "Active",
+          "Social"
+        ],
+        "values": [
+          "Affection",
+          "Ambition",
+          "Stability"
+        ],
+        "conversationStyles": [
+          "Playful banter",
+          "Meaningful topics"
+        ],
+        "completedAt": null
+      },
+      "discovery": {
+        "intent": "Taking it slowly",
+        "mode": "browse",
+        "nearbyRadiusKm": 100,
+        "searchRadiusKm": 100,
+        "discoverable": true
+      },
+      "location": {
+        "country": "India",
+        "city": "Ghaziabad",
+        "neighborhood": "Sanjay Nagar",
+        "latitude": 28.6912,
+        "longitude": 77.4688
+      },
+      "photos": {
+        "status": "generated",
+        "requiredForOnboardingCompletion": true,
+        "items": [
+          {
+            "slot": 1,
+            "position": 0,
+            "isMain": true,
+            "filename": "choc50-v1-020__photo-01.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-020__photo-01.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 180119,
+            "sha256": "d474ee7f96d39fdb69214721be4fd9a612a51ea8364a14a2d15a68ca446c907f"
+          },
+          {
+            "slot": 2,
+            "position": 1,
+            "isMain": false,
+            "filename": "choc50-v1-020__photo-02.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-020__photo-02.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 207330,
+            "sha256": "49f3af4680f8bff00dd13df79f3cd1c007b593f03a8363a2bb741d9e4be9fe97"
+          }
+        ]
+      },
+      "ageVerificationFixture": "pending-photo-generation-and-seed"
+    },
+    {
+      "syntheticRefId": "choc50-v1-021",
+      "syntheticBatchId": "choc50-v1",
+      "userId": "fbca43c4-482e-5cc7-9df5-fa1e82cc187c",
+      "user": {
+        "id": "fbca43c4-482e-5cc7-9df5-fa1e82cc187c",
+        "fullName": "Kiara Mehta",
+        "email": "choc50-v1-021@example.invalid",
+        "mobileNumber": "+00000000000021",
+        "dateOfBirth": "2000-10-21",
+        "age": 26,
+        "accountStatus": "ACTIVE",
+        "emailVerified": false,
+        "mobileVerified": false,
+        "is18PlusDeclared": true,
+        "isSynthetic": true
+      },
+      "profile": {
+        "userId": "fbca43c4-482e-5cc7-9df5-fa1e82cc187c",
+        "displayName": "Kiara Mehta",
+        "age": 26,
+        "dateOfBirth": "2000-10-21",
+        "genderIdentity": "Woman",
+        "interestedIn": [
+          "Everyone"
+        ],
+        "bio": "I have a practical streak and a weakness for beautifully made things. Lately I have been exploring regional cooking and small neighbourhood cafes. One small joy is getting lost in a museum and forgetting to check the time.",
+        "selectedPrompt": "Something I'd love to share with someone...",
+        "promptAnswer": "getting lost in a museum and forgetting to check the time",
+        "languages": [
+          "English",
+          "Hindi"
+        ],
+        "interests": [
+          "Music",
+          "Movies",
+          "Nature"
+        ],
+        "lifestyles": [
+          "Career-focused",
+          "Relaxed",
+          "Homebody"
+        ],
+        "values": [
+          "Honesty",
+          "Family",
+          "Adventure"
+        ],
+        "conversationStyles": [
+          "Spontaneous chats",
+          "Light and fun"
+        ],
+        "completedAt": null
+      },
+      "discovery": {
+        "intent": "Long-term relationship",
+        "mode": "kismat",
+        "nearbyRadiusKm": 10,
+        "searchRadiusKm": 5,
+        "discoverable": true
+      },
+      "location": {
+        "country": "India",
+        "city": "Delhi",
+        "neighborhood": "Hauz Khas",
+        "latitude": 28.5482,
+        "longitude": 77.2007
+      },
+      "photos": {
+        "status": "generated",
+        "requiredForOnboardingCompletion": true,
+        "items": [
+          {
+            "slot": 1,
+            "position": 0,
+            "isMain": true,
+            "filename": "choc50-v1-021__photo-01.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-021__photo-01.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 170296,
+            "sha256": "e5e754169d350045e80f787efa4f4de1c0e6b3455b5a934d7b9c9fe180ebf0b5"
+          },
+          {
+            "slot": 2,
+            "position": 1,
+            "isMain": false,
+            "filename": "choc50-v1-021__photo-02.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-021__photo-02.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 209845,
+            "sha256": "0ef693f9edeecabb316abe04298fc0705e1a9ec6027ef9712a046ee11f2d2dfb"
+          }
+        ]
+      },
+      "ageVerificationFixture": "pending-photo-generation-and-seed"
+    },
+    {
+      "syntheticRefId": "choc50-v1-022",
+      "syntheticBatchId": "choc50-v1",
+      "userId": "bc3b600f-84a4-54df-bd3d-edfb2cb04b52",
+      "user": {
+        "id": "bc3b600f-84a4-54df-bd3d-edfb2cb04b52",
+        "fullName": "Leela Mehta",
+        "email": "choc50-v1-022@example.invalid",
+        "mobileNumber": "+00000000000022",
+        "dateOfBirth": "1987-11-22",
+        "age": 39,
+        "accountStatus": "ACTIVE",
+        "emailVerified": false,
+        "mobileVerified": false,
+        "is18PlusDeclared": true,
+        "isSynthetic": true
+      },
+      "profile": {
+        "userId": "bc3b600f-84a4-54df-bd3d-edfb2cb04b52",
+        "displayName": "Leela Mehta",
+        "age": 39,
+        "dateOfBirth": "1987-11-22",
+        "genderIdentity": "Woman",
+        "interestedIn": [
+          "Men"
+        ],
+        "bio": "I value a good sense of humour as much as a good sense of direction. Lately I have been exploring regional cooking and small neighbourhood cafes. One small joy is having a proper conversation without looking at the clock.",
+        "selectedPrompt": "A little thing that makes me happy...",
+        "promptAnswer": "having a proper conversation without looking at the clock",
+        "languages": [
+          "English",
+          "Hindi",
+          "Telugu"
+        ],
+        "interests": [
+          "Food",
+          "Gaming",
+          "Spirituality"
+        ],
+        "lifestyles": [
+          "Active",
+          "Social",
+          "Adventurous"
+        ],
+        "values": [
+          "Emotional connection",
+          "Kindness",
+          "Intellectual chemistry"
+        ],
+        "conversationStyles": [
+          "Meaningful topics",
+          "A bit of everything"
+        ],
+        "completedAt": null
+      },
+      "discovery": {
+        "intent": "Meaningful connection",
+        "mode": "algorithmic",
+        "nearbyRadiusKm": 25,
+        "searchRadiusKm": 10,
+        "discoverable": true
+      },
+      "location": {
+        "country": "India",
+        "city": "Ghaziabad",
+        "neighborhood": "Indirapuram",
+        "latitude": 28.6408,
+        "longitude": 77.3691
+      },
+      "photos": {
+        "status": "generated",
+        "requiredForOnboardingCompletion": true,
+        "items": [
+          {
+            "slot": 1,
+            "position": 0,
+            "isMain": true,
+            "filename": "choc50-v1-022__photo-01.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-022__photo-01.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 158390,
+            "sha256": "51c5d2c94fad1490a864f4762813499386a1a65cac235697d8a24bc1708860e4"
+          },
+          {
+            "slot": 2,
+            "position": 1,
+            "isMain": false,
+            "filename": "choc50-v1-022__photo-02.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-022__photo-02.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 204403,
+            "sha256": "a7ad2d63312267c9d34a598faaaf78264e260d35d26a8f971fa431e22c830d92"
+          }
+        ]
+      },
+      "ageVerificationFixture": "pending-photo-generation-and-seed"
+    },
+    {
+      "syntheticRefId": "choc50-v1-023",
+      "syntheticBatchId": "choc50-v1",
+      "userId": "bfd53a62-79d8-58b4-8ebd-53b140a225b1",
+      "user": {
+        "id": "bfd53a62-79d8-58b4-8ebd-53b140a225b1",
+        "fullName": "Nisha Mehta",
+        "email": "choc50-v1-023@example.invalid",
+        "mobileNumber": "+00000000000023",
+        "dateOfBirth": "2002-01-23",
+        "age": 24,
+        "accountStatus": "ACTIVE",
+        "emailVerified": false,
+        "mobileVerified": false,
+        "is18PlusDeclared": true,
+        "isSynthetic": true
+      },
+      "profile": {
+        "userId": "bfd53a62-79d8-58b4-8ebd-53b140a225b1",
+        "displayName": "Nisha Mehta",
+        "age": 24,
+        "dateOfBirth": "2002-01-23",
+        "genderIdentity": "Woman",
+        "interestedIn": [
+          "Men"
+        ],
+        "bio": "I try to make room for friendships, family, and whatever I am curious about next. Lately I have been exploring regional cooking and small neighbourhood cafes. One small joy is a sunset from the terrace after a very ordinary day.",
+        "selectedPrompt": "My ideal weekend looks like...",
+        "promptAnswer": "a sunset from the terrace after a very ordinary day",
+        "languages": [
+          "English",
+          "Hindi"
+        ],
+        "interests": [
+          "Art",
+          "Pets",
+          "Fitness"
+        ],
+        "lifestyles": [
+          "Relaxed",
+          "Homebody",
+          "Balanced"
+        ],
+        "values": [
+          "Humour",
+          "Stability",
+          "Affection"
+        ],
+        "conversationStyles": [
+          "Light and fun",
+          "Deep conversations"
+        ],
+        "completedAt": null
+      },
+      "discovery": {
+        "intent": "Companionship",
+        "mode": "browse",
+        "nearbyRadiusKm": 50,
+        "searchRadiusKm": 25,
+        "discoverable": true
+      },
+      "location": {
+        "country": "India",
+        "city": "Delhi",
+        "neighborhood": "Dwarka",
+        "latitude": 28.5921,
+        "longitude": 77.0442
+      },
+      "photos": {
+        "status": "generated",
+        "requiredForOnboardingCompletion": true,
+        "items": [
+          {
+            "slot": 1,
+            "position": 0,
+            "isMain": true,
+            "filename": "choc50-v1-023__photo-01.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-023__photo-01.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 153238,
+            "sha256": "4db618bd681b35b96f987c4a91448dc9e35031fddb573e15dd8b26b7c2084278"
+          },
+          {
+            "slot": 2,
+            "position": 1,
+            "isMain": false,
+            "filename": "choc50-v1-023__photo-02.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-023__photo-02.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 184730,
+            "sha256": "411dda98388d55a6c5a5c626302c596e75c8d9bc1966fea166334b1661e47381"
+          }
+        ]
+      },
+      "ageVerificationFixture": "pending-photo-generation-and-seed"
+    },
+    {
+      "syntheticRefId": "choc50-v1-024",
+      "syntheticBatchId": "choc50-v1",
+      "userId": "ab88f22f-97da-5843-af91-aaac6173ca33",
+      "user": {
+        "id": "ab88f22f-97da-5843-af91-aaac6173ca33",
+        "fullName": "Pooja Mehta",
+        "email": "choc50-v1-024@example.invalid",
+        "mobileNumber": "+00000000000024",
+        "dateOfBirth": "1989-02-24",
+        "age": 37,
+        "accountStatus": "ACTIVE",
+        "emailVerified": false,
+        "mobileVerified": false,
+        "is18PlusDeclared": true,
+        "isSynthetic": true
+      },
+      "profile": {
+        "userId": "ab88f22f-97da-5843-af91-aaac6173ca33",
+        "displayName": "Pooja Mehta",
+        "age": 37,
+        "dateOfBirth": "1989-02-24",
+        "genderIdentity": "Woman",
+        "interestedIn": [
+          "Men"
+        ],
+        "bio": "I enjoy the city most when I am exploring it at walking pace. Lately I have been exploring regional cooking and small neighbourhood cafes. One small joy is discovering that a new friend likes the same old songs.",
+        "selectedPrompt": "Something I'd love to share with someone...",
+        "promptAnswer": "discovering that a new friend likes the same old songs",
+        "languages": [
+          "English",
+          "Hindi"
+        ],
+        "interests": [
+          "Technology",
+          "Travel",
+          "Books"
+        ],
+        "lifestyles": [
+          "Social",
+          "Adventurous",
+          "Career-focused"
+        ],
+        "values": [
+          "Ambition",
+          "Adventure",
+          "Honesty"
+        ],
+        "conversationStyles": [
+          "A bit of everything",
+          "Playful banter"
+        ],
+        "completedAt": null
+      },
+      "discovery": {
+        "intent": "Taking it slowly",
+        "mode": "kismat",
+        "nearbyRadiusKm": 100,
+        "searchRadiusKm": 50,
+        "discoverable": true
+      },
+      "location": {
+        "country": "India",
+        "city": "Ghaziabad",
+        "neighborhood": "Vaishali",
+        "latitude": 28.6494,
+        "longitude": 77.3415
+      },
+      "photos": {
+        "status": "generated",
+        "requiredForOnboardingCompletion": true,
+        "items": [
+          {
+            "slot": 1,
+            "position": 0,
+            "isMain": true,
+            "filename": "choc50-v1-024__photo-01.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-024__photo-01.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 179236,
+            "sha256": "3d54018478a8097c35f2077fbc9078a32fe39a58f8f2fb8d089597cc9cac3ec3"
+          },
+          {
+            "slot": 2,
+            "position": 1,
+            "isMain": false,
+            "filename": "choc50-v1-024__photo-02.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-024__photo-02.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 142576,
+            "sha256": "ceed016db26a4cc42d1181933220c86d97fe2f3e938c119de60a74559df97367"
+          }
+        ]
+      },
+      "ageVerificationFixture": "pending-photo-generation-and-seed"
+    },
+    {
+      "syntheticRefId": "choc50-v1-025",
+      "syntheticBatchId": "choc50-v1",
+      "userId": "94a0afcb-a60c-55fa-a7bd-3f582dc5cd0a",
+      "user": {
+        "id": "94a0afcb-a60c-55fa-a7bd-3f582dc5cd0a",
+        "fullName": "Ritu Mehta",
+        "email": "choc50-v1-025@example.invalid",
+        "mobileNumber": "+00000000000025",
+        "dateOfBirth": "2004-03-25",
+        "age": 22,
+        "accountStatus": "ACTIVE",
+        "emailVerified": false,
+        "mobileVerified": false,
+        "is18PlusDeclared": true,
+        "isSynthetic": true
+      },
+      "profile": {
+        "userId": "94a0afcb-a60c-55fa-a7bd-3f582dc5cd0a",
+        "displayName": "Ritu Mehta",
+        "age": 22,
+        "dateOfBirth": "2004-03-25",
+        "genderIdentity": "Woman",
+        "interestedIn": [
+          "Men"
+        ],
+        "bio": "I save little recommendations from friends and try one every weekend. I make time for live music, long walks, and the occasional museum afternoon. One small joy is learning a small skill from somebody patient.",
+        "selectedPrompt": "A little thing that makes me happy...",
+        "promptAnswer": "learning a small skill from somebody patient",
+        "languages": [
+          "English",
+          "Hindi",
+          "Urdu"
+        ],
+        "interests": [
+          "Music",
+          "Movies",
+          "Nature"
+        ],
+        "lifestyles": [
+          "Homebody",
+          "Balanced",
+          "Active"
+        ],
+        "values": [
+          "Family",
+          "Intellectual chemistry",
+          "Emotional connection"
+        ],
+        "conversationStyles": [
+          "Deep conversations",
+          "Spontaneous chats"
+        ],
+        "completedAt": null
+      },
+      "discovery": {
+        "intent": "Long-term relationship",
+        "mode": "algorithmic",
+        "nearbyRadiusKm": 10,
+        "searchRadiusKm": 100,
+        "discoverable": true
+      },
+      "location": {
+        "country": "India",
+        "city": "Delhi",
+        "neighborhood": "Lajpat Nagar",
+        "latitude": 28.5689,
+        "longitude": 77.2445
+      },
+      "photos": {
+        "status": "generated",
+        "requiredForOnboardingCompletion": true,
+        "items": [
+          {
+            "slot": 1,
+            "position": 0,
+            "isMain": true,
+            "filename": "choc50-v1-025__photo-01.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-025__photo-01.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 209077,
+            "sha256": "fd560828569e1a4edea8711f07c255a34dcd2373147b41d7fc842fe59a497442"
+          },
+          {
+            "slot": 2,
+            "position": 1,
+            "isMain": false,
+            "filename": "choc50-v1-025__photo-02.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-025__photo-02.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 230500,
+            "sha256": "4804c47d0791e058586e9dec8d80a981482202c1135d080279a96ee06cea0614"
+          }
+        ]
+      },
+      "ageVerificationFixture": "pending-photo-generation-and-seed"
+    },
+    {
+      "syntheticRefId": "choc50-v1-026",
+      "syntheticBatchId": "choc50-v1",
+      "userId": "5b19c29a-4270-5e99-a230-4b07d6410cd9",
+      "user": {
+        "id": "5b19c29a-4270-5e99-a230-4b07d6410cd9",
+        "fullName": "Sana Mehta",
+        "email": "choc50-v1-026@example.invalid",
+        "mobileNumber": "+00000000000026",
+        "dateOfBirth": "1991-04-26",
+        "age": 35,
+        "accountStatus": "ACTIVE",
+        "emailVerified": false,
+        "mobileVerified": false,
+        "is18PlusDeclared": true,
+        "isSynthetic": true
+      },
+      "profile": {
+        "userId": "5b19c29a-4270-5e99-a230-4b07d6410cd9",
+        "displayName": "Sana Mehta",
+        "age": 35,
+        "dateOfBirth": "1991-04-26",
+        "genderIdentity": "Woman",
+        "interestedIn": [
+          "Everyone"
+        ],
+        "bio": "My ideal plans have good conversation, a walk, and time to notice the city. I make time for live music, long walks, and the occasional museum afternoon. One small joy is finding a quiet cafe, then walking home by a different street.",
+        "selectedPrompt": "My ideal weekend looks like...",
+        "promptAnswer": "finding a quiet cafe, then walking home by a different street",
+        "languages": [
+          "English",
+          "Hindi"
+        ],
+        "interests": [
+          "Food",
+          "Gaming",
+          "Spirituality"
+        ],
+        "lifestyles": [
+          "Adventurous",
+          "Career-focused",
+          "Relaxed"
+        ],
+        "values": [
+          "Kindness",
+          "Affection",
+          "Humour"
+        ],
+        "conversationStyles": [
+          "Playful banter",
+          "Meaningful topics"
+        ],
+        "completedAt": null
+      },
+      "discovery": {
+        "intent": "Meaningful connection",
+        "mode": "browse",
+        "nearbyRadiusKm": 25,
+        "searchRadiusKm": 5,
+        "discoverable": true
+      },
+      "location": {
+        "country": "India",
+        "city": "Ghaziabad",
+        "neighborhood": "Raj Nagar",
+        "latitude": 28.7028,
+        "longitude": 77.435
+      },
+      "photos": {
+        "status": "generated",
+        "requiredForOnboardingCompletion": true,
+        "items": [
+          {
+            "slot": 1,
+            "position": 0,
+            "isMain": true,
+            "filename": "choc50-v1-026__photo-01.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-026__photo-01.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 234680,
+            "sha256": "c6c1d9a467e6d444513ee6ad9162bd118af4e765b52f1bdbfc5fb318b5233616"
+          },
+          {
+            "slot": 2,
+            "position": 1,
+            "isMain": false,
+            "filename": "choc50-v1-026__photo-02.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-026__photo-02.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 215012,
+            "sha256": "b9068494f4dc24bd32a138c7757e5cd7aca9b54c68fefe428b3f6636d0c7cd15"
+          }
+        ]
+      },
+      "ageVerificationFixture": "pending-photo-generation-and-seed"
+    },
+    {
+      "syntheticRefId": "choc50-v1-027",
+      "syntheticBatchId": "choc50-v1",
+      "userId": "4c8a5eb9-f458-58b4-86b4-6333a6b305cf",
+      "user": {
+        "id": "4c8a5eb9-f458-58b4-86b4-6333a6b305cf",
+        "fullName": "Tanvi Mehta",
+        "email": "choc50-v1-027@example.invalid",
+        "mobileNumber": "+00000000000027",
+        "dateOfBirth": "2006-05-27",
+        "age": 20,
+        "accountStatus": "ACTIVE",
+        "emailVerified": false,
+        "mobileVerified": false,
+        "is18PlusDeclared": true,
+        "isSynthetic": true
+      },
+      "profile": {
+        "userId": "4c8a5eb9-f458-58b4-86b4-6333a6b305cf",
+        "displayName": "Tanvi Mehta",
+        "age": 20,
+        "dateOfBirth": "2006-05-27",
+        "genderIdentity": "Woman",
+        "interestedIn": [
+          "Men"
+        ],
+        "bio": "I like learning how people see the world, especially over a long meal. I make time for live music, long walks, and the occasional museum afternoon. One small joy is a bookshop detour that turns into a chai stop.",
+        "selectedPrompt": "Something I'd love to share with someone...",
+        "promptAnswer": "a bookshop detour that turns into a chai stop",
+        "languages": [
+          "English",
+          "Hindi"
+        ],
+        "interests": [
+          "Art",
+          "Pets",
+          "Fitness"
+        ],
+        "lifestyles": [
+          "Balanced",
+          "Active",
+          "Social"
+        ],
+        "values": [
+          "Stability",
+          "Honesty",
+          "Ambition"
+        ],
+        "conversationStyles": [
+          "Spontaneous chats",
+          "Light and fun"
+        ],
+        "completedAt": null
+      },
+      "discovery": {
+        "intent": "Companionship",
+        "mode": "kismat",
+        "nearbyRadiusKm": 50,
+        "searchRadiusKm": 10,
+        "discoverable": true
+      },
+      "location": {
+        "country": "India",
+        "city": "Delhi",
+        "neighborhood": "Rohini",
+        "latitude": 28.7519,
+        "longitude": 77.0553
+      },
+      "photos": {
+        "status": "generated",
+        "requiredForOnboardingCompletion": true,
+        "items": [
+          {
+            "slot": 1,
+            "position": 0,
+            "isMain": true,
+            "filename": "choc50-v1-027__photo-01.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-027__photo-01.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 177497,
+            "sha256": "d26219bad3924e02a9c782868559d4841a61b59c53241bc2d99412032b5284a8"
+          },
+          {
+            "slot": 2,
+            "position": 1,
+            "isMain": false,
+            "filename": "choc50-v1-027__photo-02.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-027__photo-02.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 206121,
+            "sha256": "856f4450729cb7ec3f0c74047e0bdd4b134bc7c0a14028ee52518418fb0afffa"
+          }
+        ]
+      },
+      "ageVerificationFixture": "pending-photo-generation-and-seed"
+    },
+    {
+      "syntheticRefId": "choc50-v1-028",
+      "syntheticBatchId": "choc50-v1",
+      "userId": "f9dab4ef-7ef7-568b-93f1-424eb9854460",
+      "user": {
+        "id": "f9dab4ef-7ef7-568b-93f1-424eb9854460",
+        "fullName": "Yamini Mehta",
+        "email": "choc50-v1-028@example.invalid",
+        "mobileNumber": "+00000000000028",
+        "dateOfBirth": "1993-06-01",
+        "age": 33,
+        "accountStatus": "ACTIVE",
+        "emailVerified": false,
+        "mobileVerified": false,
+        "is18PlusDeclared": true,
+        "isSynthetic": true
+      },
+      "profile": {
+        "userId": "f9dab4ef-7ef7-568b-93f1-424eb9854460",
+        "displayName": "Yamini Mehta",
+        "age": 33,
+        "dateOfBirth": "1993-06-01",
+        "genderIdentity": "Woman",
+        "interestedIn": [
+          "Men"
+        ],
+        "bio": "Most weeks include a new recipe, a playlist, and a call home. I make time for live music, long walks, and the occasional museum afternoon. One small joy is a family recipe that tastes better when someone else helps.",
+        "selectedPrompt": "A little thing that makes me happy...",
+        "promptAnswer": "a family recipe that tastes better when someone else helps",
+        "languages": [
+          "English",
+          "Hindi",
+          "Marathi"
+        ],
+        "interests": [
+          "Technology",
+          "Travel",
+          "Books"
+        ],
+        "lifestyles": [
+          "Career-focused",
+          "Relaxed",
+          "Homebody"
+        ],
+        "values": [
+          "Adventure",
+          "Emotional connection",
+          "Family"
+        ],
+        "conversationStyles": [
+          "Meaningful topics",
+          "A bit of everything"
+        ],
+        "completedAt": null
+      },
+      "discovery": {
+        "intent": "Taking it slowly",
+        "mode": "algorithmic",
+        "nearbyRadiusKm": 100,
+        "searchRadiusKm": 25,
+        "discoverable": true
+      },
+      "location": {
+        "country": "India",
+        "city": "Ghaziabad",
+        "neighborhood": "Crossings Republik",
+        "latitude": 28.6239,
+        "longitude": 77.4354
+      },
+      "photos": {
+        "status": "generated",
+        "requiredForOnboardingCompletion": true,
+        "items": [
+          {
+            "slot": 1,
+            "position": 0,
+            "isMain": true,
+            "filename": "choc50-v1-028__photo-01.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-028__photo-01.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 199928,
+            "sha256": "383969ddabfcf8a1954933655f0ab241902074ce9d08d9ed458a267b2a43e325"
+          },
+          {
+            "slot": 2,
+            "position": 1,
+            "isMain": false,
+            "filename": "choc50-v1-028__photo-02.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-028__photo-02.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 199011,
+            "sha256": "4fb3a3213b5e194bb1fa842956f7adeb578f2af74439faa010d7c5522bc0cf61"
+          }
+        ]
+      },
+      "ageVerificationFixture": "pending-photo-generation-and-seed"
+    },
+    {
+      "syntheticRefId": "choc50-v1-029",
+      "syntheticBatchId": "choc50-v1",
+      "userId": "20a89833-f7aa-52d1-8039-300854071657",
+      "user": {
+        "id": "20a89833-f7aa-52d1-8039-300854071657",
+        "fullName": "Aarav Mehta",
+        "email": "choc50-v1-029@example.invalid",
+        "mobileNumber": "+00000000000029",
+        "dateOfBirth": "2008-06-11",
+        "age": 18,
+        "accountStatus": "ACTIVE",
+        "emailVerified": false,
+        "mobileVerified": false,
+        "is18PlusDeclared": true,
+        "isSynthetic": true
+      },
+      "profile": {
+        "userId": "20a89833-f7aa-52d1-8039-300854071657",
+        "displayName": "Aarav Mehta",
+        "age": 18,
+        "dateOfBirth": "2008-06-11",
+        "genderIdentity": "Man",
+        "interestedIn": [
+          "Everyone"
+        ],
+        "bio": "I appreciate people who are warm, grounded, and comfortable being themselves. A relaxed evening might mean a neighbourhood walk and picking up something sweet. One small joy is a park walk before the city gets busy.",
+        "selectedPrompt": "My ideal weekend looks like...",
+        "promptAnswer": "a park walk before the city gets busy",
+        "languages": [
+          "English",
+          "Hindi"
+        ],
+        "interests": [
+          "Music",
+          "Movies",
+          "Nature"
+        ],
+        "lifestyles": [
+          "Active",
+          "Social",
+          "Adventurous"
+        ],
+        "values": [
+          "Honesty",
+          "Family",
+          "Adventure"
+        ],
+        "conversationStyles": [
+          "Light and fun",
+          "Deep conversations"
+        ],
+        "completedAt": null
+      },
+      "discovery": {
+        "intent": "Long-term relationship",
+        "mode": "browse",
+        "nearbyRadiusKm": 10,
+        "searchRadiusKm": 5,
+        "discoverable": true
+      },
+      "location": {
+        "country": "India",
+        "city": "Delhi",
+        "neighborhood": "Hauz Khas",
+        "latitude": 28.5476,
+        "longitude": 77.2019
+      },
+      "photos": {
+        "status": "generated",
+        "requiredForOnboardingCompletion": true,
+        "items": [
+          {
+            "slot": 1,
+            "position": 0,
+            "isMain": true,
+            "filename": "choc50-v1-029__photo-01.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-029__photo-01.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 219989,
+            "sha256": "c1be432632ee65d0d76f74f1de86b1518bb10d21ff407ebac1e7099797bb3b06"
+          },
+          {
+            "slot": 2,
+            "position": 1,
+            "isMain": false,
+            "filename": "choc50-v1-029__photo-02.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-029__photo-02.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 189819,
+            "sha256": "3f6f22d7cc8ed8c356788668e23d39fa8962d9f8abedac37347b081170d2ecac"
+          }
+        ]
+      },
+      "ageVerificationFixture": "pending-photo-generation-and-seed"
+    },
+    {
+      "syntheticRefId": "choc50-v1-030",
+      "syntheticBatchId": "choc50-v1",
+      "userId": "0338f1f7-094c-579f-b4b0-ee059033f8f8",
+      "user": {
+        "id": "0338f1f7-094c-579f-b4b0-ee059033f8f8",
+        "fullName": "Aditya Mehta",
+        "email": "choc50-v1-030@example.invalid",
+        "mobileNumber": "+00000000000030",
+        "dateOfBirth": "1995-07-12",
+        "age": 31,
+        "accountStatus": "ACTIVE",
+        "emailVerified": false,
+        "mobileVerified": false,
+        "is18PlusDeclared": true,
+        "isSynthetic": true
+      },
+      "profile": {
+        "userId": "0338f1f7-094c-579f-b4b0-ee059033f8f8",
+        "displayName": "Aditya Mehta",
+        "age": 31,
+        "dateOfBirth": "1995-07-12",
+        "genderIdentity": "Man",
+        "interestedIn": [
+          "Women"
+        ],
+        "bio": "I like noticing the small details that make a place feel like home. A relaxed evening might mean a neighbourhood walk and picking up something sweet. One small joy is a Sunday lunch that stretches into the evening.",
+        "selectedPrompt": "Something I'd love to share with someone...",
+        "promptAnswer": "a Sunday lunch that stretches into the evening",
+        "languages": [
+          "English",
+          "Hindi"
+        ],
+        "interests": [
+          "Food",
+          "Gaming",
+          "Spirituality"
+        ],
+        "lifestyles": [
+          "Relaxed",
+          "Homebody",
+          "Balanced"
+        ],
+        "values": [
+          "Emotional connection",
+          "Kindness",
+          "Intellectual chemistry"
+        ],
+        "conversationStyles": [
+          "A bit of everything",
+          "Playful banter"
+        ],
+        "completedAt": null
+      },
+      "discovery": {
+        "intent": "Meaningful connection",
+        "mode": "kismat",
+        "nearbyRadiusKm": 25,
+        "searchRadiusKm": 10,
+        "discoverable": true
+      },
+      "location": {
+        "country": "India",
+        "city": "Ghaziabad",
+        "neighborhood": "Indirapuram",
+        "latitude": 28.6402,
+        "longitude": 77.3703
+      },
+      "photos": {
+        "status": "generated",
+        "requiredForOnboardingCompletion": true,
+        "items": [
+          {
+            "slot": 1,
+            "position": 0,
+            "isMain": true,
+            "filename": "choc50-v1-030__photo-01.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-030__photo-01.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 160973,
+            "sha256": "0b9136ad4371533ee2bdb60ecec43ba39da755c2c4fdc0885a63806d79915d02"
+          },
+          {
+            "slot": 2,
+            "position": 1,
+            "isMain": false,
+            "filename": "choc50-v1-030__photo-02.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-030__photo-02.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 156699,
+            "sha256": "374af3012d2be7ae8e62f325e6309ddf70935c1fd167718da0591a40e7291538"
+          }
+        ]
+      },
+      "ageVerificationFixture": "pending-photo-generation-and-seed"
+    },
+    {
+      "syntheticRefId": "choc50-v1-031",
+      "syntheticBatchId": "choc50-v1",
+      "userId": "c99e3d01-2282-53f4-a6b3-387752383100",
+      "user": {
+        "id": "c99e3d01-2282-53f4-a6b3-387752383100",
+        "fullName": "Arjun Mehta",
+        "email": "choc50-v1-031@example.invalid",
+        "mobileNumber": "+00000000000031",
+        "dateOfBirth": "1982-08-13",
+        "age": 44,
+        "accountStatus": "ACTIVE",
+        "emailVerified": false,
+        "mobileVerified": false,
+        "is18PlusDeclared": true,
+        "isSynthetic": true
+      },
+      "profile": {
+        "userId": "c99e3d01-2282-53f4-a6b3-387752383100",
+        "displayName": "Arjun Mehta",
+        "age": 44,
+        "dateOfBirth": "1982-08-13",
+        "genderIdentity": "Man",
+        "interestedIn": [
+          "Women"
+        ],
+        "bio": "I am happiest sharing a meal with people who make everyone feel included. A relaxed evening might mean a neighbourhood walk and picking up something sweet. One small joy is choosing the scenic route and having no regrets.",
+        "selectedPrompt": "A little thing that makes me happy...",
+        "promptAnswer": "choosing the scenic route and having no regrets",
+        "languages": [
+          "English",
+          "Hindi",
+          "Gujarati"
+        ],
+        "interests": [
+          "Art",
+          "Pets",
+          "Fitness"
+        ],
+        "lifestyles": [
+          "Social",
+          "Adventurous",
+          "Career-focused"
+        ],
+        "values": [
+          "Humour",
+          "Stability",
+          "Affection"
+        ],
+        "conversationStyles": [
+          "Deep conversations",
+          "Spontaneous chats"
+        ],
+        "completedAt": null
+      },
+      "discovery": {
+        "intent": "Companionship",
+        "mode": "algorithmic",
+        "nearbyRadiusKm": 50,
+        "searchRadiusKm": 25,
+        "discoverable": true
+      },
+      "location": {
+        "country": "India",
+        "city": "Delhi",
+        "neighborhood": "Dwarka",
+        "latitude": 28.5915,
+        "longitude": 77.0454
+      },
+      "photos": {
+        "status": "generated",
+        "requiredForOnboardingCompletion": true,
+        "items": [
+          {
+            "slot": 1,
+            "position": 0,
+            "isMain": true,
+            "filename": "choc50-v1-031__photo-01.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-031__photo-01.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 186870,
+            "sha256": "7c84161f454ff567fd67f62fe471a906508f1d4aae856af7febb152a12cf6396"
+          },
+          {
+            "slot": 2,
+            "position": 1,
+            "isMain": false,
+            "filename": "choc50-v1-031__photo-02.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-031__photo-02.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 240406,
+            "sha256": "68ba96becf0c2f3aa3cffaad770c6125e6caf36d555e63ae757d944084236d61"
+          }
+        ]
+      },
+      "ageVerificationFixture": "pending-photo-generation-and-seed"
+    },
+    {
+      "syntheticRefId": "choc50-v1-032",
+      "syntheticBatchId": "choc50-v1",
+      "userId": "b2f2effe-1225-515c-908b-cf5d1f4a4c11",
+      "user": {
+        "id": "b2f2effe-1225-515c-908b-cf5d1f4a4c11",
+        "fullName": "Dev Mehta",
+        "email": "choc50-v1-032@example.invalid",
+        "mobileNumber": "+00000000000032",
+        "dateOfBirth": "1997-09-14",
+        "age": 29,
+        "accountStatus": "ACTIVE",
+        "emailVerified": false,
+        "mobileVerified": false,
+        "is18PlusDeclared": true,
+        "isSynthetic": true
+      },
+      "profile": {
+        "userId": "b2f2effe-1225-515c-908b-cf5d1f4a4c11",
+        "displayName": "Dev Mehta",
+        "age": 29,
+        "dateOfBirth": "1997-09-14",
+        "genderIdentity": "Man",
+        "interestedIn": [
+          "Women"
+        ],
+        "bio": "I enjoy finding the common thread between two very different points of view. A relaxed evening might mean a neighbourhood walk and picking up something sweet. One small joy is the first cool evening after a long Delhi summer.",
+        "selectedPrompt": "My ideal weekend looks like...",
+        "promptAnswer": "the first cool evening after a long Delhi summer",
+        "languages": [
+          "English",
+          "Hindi"
+        ],
+        "interests": [
+          "Technology",
+          "Travel",
+          "Books"
+        ],
+        "lifestyles": [
+          "Homebody",
+          "Balanced",
+          "Active"
+        ],
+        "values": [
+          "Ambition",
+          "Adventure",
+          "Honesty"
+        ],
+        "conversationStyles": [
+          "Playful banter",
+          "Meaningful topics"
+        ],
+        "completedAt": null
+      },
+      "discovery": {
+        "intent": "Taking it slowly",
+        "mode": "browse",
+        "nearbyRadiusKm": 100,
+        "searchRadiusKm": 50,
+        "discoverable": true
+      },
+      "location": {
+        "country": "India",
+        "city": "Ghaziabad",
+        "neighborhood": "Vaishali",
+        "latitude": 28.6488,
+        "longitude": 77.3373
+      },
+      "photos": {
+        "status": "generated",
+        "requiredForOnboardingCompletion": true,
+        "items": [
+          {
+            "slot": 1,
+            "position": 0,
+            "isMain": true,
+            "filename": "choc50-v1-032__photo-01.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-032__photo-01.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 158745,
+            "sha256": "d15f7f78cfcf42d0af6db72a8a3f4ede31755f32fa49007948b019808a72e707"
+          },
+          {
+            "slot": 2,
+            "position": 1,
+            "isMain": false,
+            "filename": "choc50-v1-032__photo-02.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-032__photo-02.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 172843,
+            "sha256": "29f1fbc42cd3a2e8e08d38a17fc8f8ee1255dd20372281ee34e18b1cf79bb445"
+          }
+        ]
+      },
+      "ageVerificationFixture": "pending-photo-generation-and-seed"
+    },
+    {
+      "syntheticRefId": "choc50-v1-033",
+      "syntheticBatchId": "choc50-v1",
+      "userId": "14b6c311-0b55-5c7c-a74d-37ea684e4327",
+      "user": {
+        "id": "14b6c311-0b55-5c7c-a74d-37ea684e4327",
+        "fullName": "Ishaan Mehta",
+        "email": "choc50-v1-033@example.invalid",
+        "mobileNumber": "+00000000000033",
+        "dateOfBirth": "1984-10-15",
+        "age": 42,
+        "accountStatus": "ACTIVE",
+        "emailVerified": false,
+        "mobileVerified": false,
+        "is18PlusDeclared": true,
+        "isSynthetic": true
+      },
+      "profile": {
+        "userId": "14b6c311-0b55-5c7c-a74d-37ea684e4327",
+        "displayName": "Ishaan Mehta",
+        "age": 42,
+        "dateOfBirth": "1984-10-15",
+        "genderIdentity": "Man",
+        "interestedIn": [
+          "Women"
+        ],
+        "bio": "I have a practical streak and a weakness for beautifully made things. A relaxed evening might mean a neighbourhood walk and picking up something sweet. One small joy is watching the rain arrive with nowhere urgent to be.",
+        "selectedPrompt": "Something I'd love to share with someone...",
+        "promptAnswer": "watching the rain arrive with nowhere urgent to be",
+        "languages": [
+          "English",
+          "Hindi"
+        ],
+        "interests": [
+          "Music",
+          "Movies",
+          "Nature"
+        ],
+        "lifestyles": [
+          "Adventurous",
+          "Career-focused",
+          "Relaxed"
+        ],
+        "values": [
+          "Family",
+          "Intellectual chemistry",
+          "Emotional connection"
+        ],
+        "conversationStyles": [
+          "Spontaneous chats",
+          "Light and fun"
+        ],
+        "completedAt": null
+      },
+      "discovery": {
+        "intent": "Long-term relationship",
+        "mode": "kismat",
+        "nearbyRadiusKm": 10,
+        "searchRadiusKm": 100,
+        "discoverable": true
+      },
+      "location": {
+        "country": "India",
+        "city": "Delhi",
+        "neighborhood": "Lajpat Nagar",
+        "latitude": 28.5683,
+        "longitude": 77.2457
+      },
+      "photos": {
+        "status": "generated",
+        "requiredForOnboardingCompletion": true,
+        "items": [
+          {
+            "slot": 1,
+            "position": 0,
+            "isMain": true,
+            "filename": "choc50-v1-033__photo-01.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-033__photo-01.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 246077,
+            "sha256": "57d78f79a4b894b27742f37b34781d9285096bcece826060d79d5f6fe32e7029"
+          },
+          {
+            "slot": 2,
+            "position": 1,
+            "isMain": false,
+            "filename": "choc50-v1-033__photo-02.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-033__photo-02.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 153127,
+            "sha256": "1dbd2fd21c18ac79ba0b49e0bc2845b8b55047789d024f624a24992e6acf04ad"
+          }
+        ]
+      },
+      "ageVerificationFixture": "pending-photo-generation-and-seed"
+    },
+    {
+      "syntheticRefId": "choc50-v1-034",
+      "syntheticBatchId": "choc50-v1",
+      "userId": "f7ad5ec4-b8c5-5f5e-939b-c089b55c8629",
+      "user": {
+        "id": "f7ad5ec4-b8c5-5f5e-939b-c089b55c8629",
+        "fullName": "Kabir Mehta",
+        "email": "choc50-v1-034@example.invalid",
+        "mobileNumber": "+00000000000034",
+        "dateOfBirth": "1999-11-16",
+        "age": 27,
+        "accountStatus": "ACTIVE",
+        "emailVerified": false,
+        "mobileVerified": false,
+        "is18PlusDeclared": true,
+        "isSynthetic": true
+      },
+      "profile": {
+        "userId": "f7ad5ec4-b8c5-5f5e-939b-c089b55c8629",
+        "displayName": "Kabir Mehta",
+        "age": 27,
+        "dateOfBirth": "1999-11-16",
+        "genderIdentity": "Man",
+        "interestedIn": [
+          "Everyone"
+        ],
+        "bio": "I value a good sense of humour as much as a good sense of direction. A relaxed evening might mean a neighbourhood walk and picking up something sweet. One small joy is laughing together over a film neither of us expected to like.",
+        "selectedPrompt": "A little thing that makes me happy...",
+        "promptAnswer": "laughing together over a film neither of us expected to like",
+        "languages": [
+          "English",
+          "Hindi",
+          "Telugu"
+        ],
+        "interests": [
+          "Food",
+          "Gaming",
+          "Spirituality"
+        ],
+        "lifestyles": [
+          "Balanced",
+          "Active",
+          "Social"
+        ],
+        "values": [
+          "Kindness",
+          "Affection",
+          "Humour"
+        ],
+        "conversationStyles": [
+          "Meaningful topics",
+          "A bit of everything"
+        ],
+        "completedAt": null
+      },
+      "discovery": {
+        "intent": "Meaningful connection",
+        "mode": "algorithmic",
+        "nearbyRadiusKm": 25,
+        "searchRadiusKm": 5,
+        "discoverable": true
+      },
+      "location": {
+        "country": "India",
+        "city": "Ghaziabad",
+        "neighborhood": "Raj Nagar",
+        "latitude": 28.7022,
+        "longitude": 77.4362
+      },
+      "photos": {
+        "status": "generated",
+        "requiredForOnboardingCompletion": true,
+        "items": [
+          {
+            "slot": 1,
+            "position": 0,
+            "isMain": true,
+            "filename": "choc50-v1-034__photo-01.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-034__photo-01.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 195091,
+            "sha256": "1c6f80095a649b36dc01ab5a7fa6c99c432308020e084ac607c7485fc1c05963"
+          },
+          {
+            "slot": 2,
+            "position": 1,
+            "isMain": false,
+            "filename": "choc50-v1-034__photo-02.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-034__photo-02.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 211543,
+            "sha256": "2d1758755eb8e581ccacab768cb1ad2f95880e1d69531156545c22e1d8522223"
+          }
+        ]
+      },
+      "ageVerificationFixture": "pending-photo-generation-and-seed"
+    },
+    {
+      "syntheticRefId": "choc50-v1-035",
+      "syntheticBatchId": "choc50-v1",
+      "userId": "311e6202-a03b-5118-aa5c-fe0908bc60c9",
+      "user": {
+        "id": "311e6202-a03b-5118-aa5c-fe0908bc60c9",
+        "fullName": "Karan Mehta",
+        "email": "choc50-v1-035@example.invalid",
+        "mobileNumber": "+00000000000035",
+        "dateOfBirth": "1986-01-17",
+        "age": 40,
+        "accountStatus": "ACTIVE",
+        "emailVerified": false,
+        "mobileVerified": false,
+        "is18PlusDeclared": true,
+        "isSynthetic": true
+      },
+      "profile": {
+        "userId": "311e6202-a03b-5118-aa5c-fe0908bc60c9",
+        "displayName": "Karan Mehta",
+        "age": 40,
+        "dateOfBirth": "1986-01-17",
+        "genderIdentity": "Man",
+        "interestedIn": [
+          "Women"
+        ],
+        "bio": "I try to make room for friendships, family, and whatever I am curious about next. A relaxed evening might mean a neighbourhood walk and picking up something sweet. One small joy is sending a friend a place they would love and going together.",
+        "selectedPrompt": "My ideal weekend looks like...",
+        "promptAnswer": "sending a friend a place they would love and going together",
+        "languages": [
+          "English",
+          "Hindi"
+        ],
+        "interests": [
+          "Art",
+          "Pets",
+          "Fitness"
+        ],
+        "lifestyles": [
+          "Career-focused",
+          "Relaxed",
+          "Homebody"
+        ],
+        "values": [
+          "Stability",
+          "Honesty",
+          "Ambition"
+        ],
+        "conversationStyles": [
+          "Light and fun",
+          "Deep conversations"
+        ],
+        "completedAt": null
+      },
+      "discovery": {
+        "intent": "Companionship",
+        "mode": "browse",
+        "nearbyRadiusKm": 50,
+        "searchRadiusKm": 10,
+        "discoverable": true
+      },
+      "location": {
+        "country": "India",
+        "city": "Delhi",
+        "neighborhood": "Rohini",
+        "latitude": 28.7513,
+        "longitude": 77.0565
+      },
+      "photos": {
+        "status": "generated",
+        "requiredForOnboardingCompletion": true,
+        "items": [
+          {
+            "slot": 1,
+            "position": 0,
+            "isMain": true,
+            "filename": "choc50-v1-035__photo-01.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-035__photo-01.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 183508,
+            "sha256": "fe86fec34fd295595e83094ac96c46a1bffe0270eee54c765d837e2159188c56"
+          },
+          {
+            "slot": 2,
+            "position": 1,
+            "isMain": false,
+            "filename": "choc50-v1-035__photo-02.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-035__photo-02.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 205243,
+            "sha256": "527018eefaa4a8624bd94051a05b425b0752403984adfd40f68c3cd8a106c744"
+          }
+        ]
+      },
+      "ageVerificationFixture": "pending-photo-generation-and-seed"
+    },
+    {
+      "syntheticRefId": "choc50-v1-036",
+      "syntheticBatchId": "choc50-v1",
+      "userId": "cefc22e4-b3eb-5158-ba98-51d8af9180fd",
+      "user": {
+        "id": "cefc22e4-b3eb-5158-ba98-51d8af9180fd",
+        "fullName": "Neil Mehta",
+        "email": "choc50-v1-036@example.invalid",
+        "mobileNumber": "+00000000000036",
+        "dateOfBirth": "2001-02-18",
+        "age": 25,
+        "accountStatus": "ACTIVE",
+        "emailVerified": false,
+        "mobileVerified": false,
+        "is18PlusDeclared": true,
+        "isSynthetic": true
+      },
+      "profile": {
+        "userId": "cefc22e4-b3eb-5158-ba98-51d8af9180fd",
+        "displayName": "Neil Mehta",
+        "age": 25,
+        "dateOfBirth": "2001-02-18",
+        "genderIdentity": "Man",
+        "interestedIn": [
+          "Women"
+        ],
+        "bio": "I enjoy the city most when I am exploring it at walking pace. A relaxed evening might mean a neighbourhood walk and picking up something sweet. One small joy is a shared joke that survives the whole week.",
+        "selectedPrompt": "Something I'd love to share with someone...",
+        "promptAnswer": "a shared joke that survives the whole week",
+        "languages": [
+          "English",
+          "Hindi"
+        ],
+        "interests": [
+          "Technology",
+          "Travel",
+          "Books"
+        ],
+        "lifestyles": [
+          "Active",
+          "Social",
+          "Adventurous"
+        ],
+        "values": [
+          "Adventure",
+          "Emotional connection",
+          "Family"
+        ],
+        "conversationStyles": [
+          "A bit of everything",
+          "Playful banter"
+        ],
+        "completedAt": null
+      },
+      "discovery": {
+        "intent": "Taking it slowly",
+        "mode": "kismat",
+        "nearbyRadiusKm": 100,
+        "searchRadiusKm": 25,
+        "discoverable": true
+      },
+      "location": {
+        "country": "India",
+        "city": "Ghaziabad",
+        "neighborhood": "Crossings Republik",
+        "latitude": 28.6287,
+        "longitude": 77.4366
+      },
+      "photos": {
+        "status": "generated",
+        "requiredForOnboardingCompletion": true,
+        "items": [
+          {
+            "slot": 1,
+            "position": 0,
+            "isMain": true,
+            "filename": "choc50-v1-036__photo-01.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-036__photo-01.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 176859,
+            "sha256": "321daf36a16ce6743c969039f9306bcfb94b93bf69b8b8b19adb4d66565d86ac"
+          },
+          {
+            "slot": 2,
+            "position": 1,
+            "isMain": false,
+            "filename": "choc50-v1-036__photo-02.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-036__photo-02.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 180718,
+            "sha256": "4d299df0bd73d4d1bc7e958467ec31e4a680e15ee2ffeb53b14cc0efe196ac60"
+          }
+        ]
+      },
+      "ageVerificationFixture": "pending-photo-generation-and-seed"
+    },
+    {
+      "syntheticRefId": "choc50-v1-037",
+      "syntheticBatchId": "choc50-v1",
+      "userId": "843a5d44-69c3-575a-b173-6a9390431006",
+      "user": {
+        "id": "843a5d44-69c3-575a-b173-6a9390431006",
+        "fullName": "Rohan Mehta",
+        "email": "choc50-v1-037@example.invalid",
+        "mobileNumber": "+00000000000037",
+        "dateOfBirth": "1988-03-19",
+        "age": 38,
+        "accountStatus": "ACTIVE",
+        "emailVerified": false,
+        "mobileVerified": false,
+        "is18PlusDeclared": true,
+        "isSynthetic": true
+      },
+      "profile": {
+        "userId": "843a5d44-69c3-575a-b173-6a9390431006",
+        "displayName": "Rohan Mehta",
+        "age": 38,
+        "dateOfBirth": "1988-03-19",
+        "genderIdentity": "Man",
+        "interestedIn": [
+          "Women"
+        ],
+        "bio": "I save little recommendations from friends and try one every weekend. I enjoy learning new skills, even when I am only average at them at first. One small joy is a thoughtful message at exactly the right moment.",
+        "selectedPrompt": "A little thing that makes me happy...",
+        "promptAnswer": "a thoughtful message at exactly the right moment",
+        "languages": [
+          "English",
+          "Hindi",
+          "Urdu"
+        ],
+        "interests": [
+          "Music",
+          "Movies",
+          "Nature"
+        ],
+        "lifestyles": [
+          "Relaxed",
+          "Homebody",
+          "Balanced"
+        ],
+        "values": [
+          "Intellectual chemistry",
+          "Humour",
+          "Kindness"
+        ],
+        "conversationStyles": [
+          "Deep conversations",
+          "Spontaneous chats"
+        ],
+        "completedAt": null
+      },
+      "discovery": {
+        "intent": "Long-term relationship",
+        "mode": "algorithmic",
+        "nearbyRadiusKm": 10,
+        "searchRadiusKm": 50,
+        "discoverable": true
+      },
+      "location": {
+        "country": "India",
+        "city": "Delhi",
+        "neighborhood": "Saket",
+        "latitude": 28.5221,
+        "longitude": 77.2042
+      },
+      "photos": {
+        "status": "generated",
+        "requiredForOnboardingCompletion": true,
+        "items": [
+          {
+            "slot": 1,
+            "position": 0,
+            "isMain": true,
+            "filename": "choc50-v1-037__photo-01.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-037__photo-01.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 196558,
+            "sha256": "0d8fa58e3612c9427dfd1f734593bddbed7a01c0b9d723681614153e45102cb7"
+          },
+          {
+            "slot": 2,
+            "position": 1,
+            "isMain": false,
+            "filename": "choc50-v1-037__photo-02.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-037__photo-02.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 197781,
+            "sha256": "8da6841d5564a77ec014e34c8dcb0508d1d94695e38b8715e31512d6b2b5e564"
+          }
+        ]
+      },
+      "ageVerificationFixture": "pending-photo-generation-and-seed"
+    },
+    {
+      "syntheticRefId": "choc50-v1-038",
+      "syntheticBatchId": "choc50-v1",
+      "userId": "1054e46a-994c-5fb3-b577-ffcc06caf273",
+      "user": {
+        "id": "1054e46a-994c-5fb3-b577-ffcc06caf273",
+        "fullName": "Samar Mehta",
+        "email": "choc50-v1-038@example.invalid",
+        "mobileNumber": "+00000000000038",
+        "dateOfBirth": "2003-04-20",
+        "age": 23,
+        "accountStatus": "ACTIVE",
+        "emailVerified": false,
+        "mobileVerified": false,
+        "is18PlusDeclared": true,
+        "isSynthetic": true
+      },
+      "profile": {
+        "userId": "1054e46a-994c-5fb3-b577-ffcc06caf273",
+        "displayName": "Samar Mehta",
+        "age": 23,
+        "dateOfBirth": "2003-04-20",
+        "genderIdentity": "Man",
+        "interestedIn": [
+          "Women"
+        ],
+        "bio": "My ideal plans have good conversation, a walk, and time to notice the city. I enjoy learning new skills, even when I am only average at them at first. One small joy is a friend remembering the tiny detail I mentioned once.",
+        "selectedPrompt": "My ideal weekend looks like...",
+        "promptAnswer": "a friend remembering the tiny detail I mentioned once",
+        "languages": [
+          "English",
+          "Hindi"
+        ],
+        "interests": [
+          "Food",
+          "Gaming",
+          "Spirituality"
+        ],
+        "lifestyles": [
+          "Social",
+          "Adventurous",
+          "Career-focused"
+        ],
+        "values": [
+          "Affection",
+          "Ambition",
+          "Stability"
+        ],
+        "conversationStyles": [
+          "Playful banter",
+          "Meaningful topics"
+        ],
+        "completedAt": null
+      },
+      "discovery": {
+        "intent": "Meaningful connection",
+        "mode": "browse",
+        "nearbyRadiusKm": 25,
+        "searchRadiusKm": 100,
+        "discoverable": true
+      },
+      "location": {
+        "country": "India",
+        "city": "Ghaziabad",
+        "neighborhood": "Kaushambi",
+        "latitude": 28.6437,
+        "longitude": 77.326
+      },
+      "photos": {
+        "status": "generated",
+        "requiredForOnboardingCompletion": true,
+        "items": [
+          {
+            "slot": 1,
+            "position": 0,
+            "isMain": true,
+            "filename": "choc50-v1-038__photo-01.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-038__photo-01.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 178358,
+            "sha256": "76dac4194432f498822b1d3556cb34ea205144ac60dcaa026a4d3b3772abd446"
+          },
+          {
+            "slot": 2,
+            "position": 1,
+            "isMain": false,
+            "filename": "choc50-v1-038__photo-02.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-038__photo-02.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 215531,
+            "sha256": "f339b4ea139a80612170489fc6bef9d51aa5f082b003481f8beba36e5c9c64df"
+          }
+        ]
+      },
+      "ageVerificationFixture": "pending-photo-generation-and-seed"
+    },
+    {
+      "syntheticRefId": "choc50-v1-039",
+      "syntheticBatchId": "choc50-v1",
+      "userId": "e215d97b-a2f1-5fde-a84e-0c4683edf7e5",
+      "user": {
+        "id": "e215d97b-a2f1-5fde-a84e-0c4683edf7e5",
+        "fullName": "Vihaan Mehta",
+        "email": "choc50-v1-039@example.invalid",
+        "mobileNumber": "+00000000000039",
+        "dateOfBirth": "1990-05-21",
+        "age": 36,
+        "accountStatus": "ACTIVE",
+        "emailVerified": false,
+        "mobileVerified": false,
+        "is18PlusDeclared": true,
+        "isSynthetic": true
+      },
+      "profile": {
+        "userId": "e215d97b-a2f1-5fde-a84e-0c4683edf7e5",
+        "displayName": "Vihaan Mehta",
+        "age": 36,
+        "dateOfBirth": "1990-05-21",
+        "genderIdentity": "Man",
+        "interestedIn": [
+          "Everyone"
+        ],
+        "bio": "I like learning how people see the world, especially over a long meal. I enjoy learning new skills, even when I am only average at them at first. One small joy is trying a new recipe and having someone honest taste it.",
+        "selectedPrompt": "Something I'd love to share with someone...",
+        "promptAnswer": "trying a new recipe and having someone honest taste it",
+        "languages": [
+          "English",
+          "Hindi"
+        ],
+        "interests": [
+          "Art",
+          "Pets",
+          "Fitness"
+        ],
+        "lifestyles": [
+          "Homebody",
+          "Balanced",
+          "Active"
+        ],
+        "values": [
+          "Honesty",
+          "Family",
+          "Adventure"
+        ],
+        "conversationStyles": [
+          "Spontaneous chats",
+          "Light and fun"
+        ],
+        "completedAt": null
+      },
+      "discovery": {
+        "intent": "Companionship",
+        "mode": "kismat",
+        "nearbyRadiusKm": 50,
+        "searchRadiusKm": 5,
+        "discoverable": true
+      },
+      "location": {
+        "country": "India",
+        "city": "Delhi",
+        "neighborhood": "Karol Bagh",
+        "latitude": 28.6502,
+        "longitude": 77.1913
+      },
+      "photos": {
+        "status": "generated",
+        "requiredForOnboardingCompletion": true,
+        "items": [
+          {
+            "slot": 1,
+            "position": 0,
+            "isMain": true,
+            "filename": "choc50-v1-039__photo-01.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-039__photo-01.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 183541,
+            "sha256": "ebe2f3910c3647e127ba00f3d429a6cf20b50fc28aa01a0b7afcc4e653dd8519"
+          },
+          {
+            "slot": 2,
+            "position": 1,
+            "isMain": false,
+            "filename": "choc50-v1-039__photo-02.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-039__photo-02.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 217606,
+            "sha256": "1a1fda1934e022df57965ea69f2ebd354529e1a9fa6e4dc44462ffb50b843798"
+          }
+        ]
+      },
+      "ageVerificationFixture": "pending-photo-generation-and-seed"
+    },
+    {
+      "syntheticRefId": "choc50-v1-040",
+      "syntheticBatchId": "choc50-v1",
+      "userId": "07c35d79-be03-5ac5-880c-777ac6d6a975",
+      "user": {
+        "id": "07c35d79-be03-5ac5-880c-777ac6d6a975",
+        "fullName": "Ayaan Mehta",
+        "email": "choc50-v1-040@example.invalid",
+        "mobileNumber": "+00000000000040",
+        "dateOfBirth": "2005-06-22",
+        "age": 21,
+        "accountStatus": "ACTIVE",
+        "emailVerified": false,
+        "mobileVerified": false,
+        "is18PlusDeclared": true,
+        "isSynthetic": true
+      },
+      "profile": {
+        "userId": "07c35d79-be03-5ac5-880c-777ac6d6a975",
+        "displayName": "Ayaan Mehta",
+        "age": 21,
+        "dateOfBirth": "2005-06-22",
+        "genderIdentity": "Man",
+        "interestedIn": [
+          "Women"
+        ],
+        "bio": "Most weeks include a new recipe, a playlist, and a call home. I enjoy learning new skills, even when I am only average at them at first. One small joy is a train window seat and a snack packed from home.",
+        "selectedPrompt": "A little thing that makes me happy...",
+        "promptAnswer": "a train window seat and a snack packed from home",
+        "languages": [
+          "English",
+          "Hindi",
+          "Marathi"
+        ],
+        "interests": [
+          "Technology",
+          "Travel",
+          "Books"
+        ],
+        "lifestyles": [
+          "Adventurous",
+          "Career-focused",
+          "Relaxed"
+        ],
+        "values": [
+          "Emotional connection",
+          "Kindness",
+          "Intellectual chemistry"
+        ],
+        "conversationStyles": [
+          "Meaningful topics",
+          "A bit of everything"
+        ],
+        "completedAt": null
+      },
+      "discovery": {
+        "intent": "Taking it slowly",
+        "mode": "algorithmic",
+        "nearbyRadiusKm": 100,
+        "searchRadiusKm": 10,
+        "discoverable": true
+      },
+      "location": {
+        "country": "India",
+        "city": "Ghaziabad",
+        "neighborhood": "Vasundhara",
+        "latitude": 28.6627,
+        "longitude": 77.3654
+      },
+      "photos": {
+        "status": "generated",
+        "requiredForOnboardingCompletion": true,
+        "items": [
+          {
+            "slot": 1,
+            "position": 0,
+            "isMain": true,
+            "filename": "choc50-v1-040__photo-01.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-040__photo-01.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 223087,
+            "sha256": "909894462bc56fde1e77e2303ce27f241691ca0776644fbc4f9bc1d57e824802"
+          },
+          {
+            "slot": 2,
+            "position": 1,
+            "isMain": false,
+            "filename": "choc50-v1-040__photo-02.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-040__photo-02.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 221760,
+            "sha256": "9e7099f7468796c42225fa5da16be02c9bac3fe0474586098e46210cdc2609c9"
+          }
+        ]
+      },
+      "ageVerificationFixture": "pending-photo-generation-and-seed"
+    },
+    {
+      "syntheticRefId": "choc50-v1-041",
+      "syntheticBatchId": "choc50-v1",
+      "userId": "81e25bf6-2c30-5749-83e8-e2feb2ce3fda",
+      "user": {
+        "id": "81e25bf6-2c30-5749-83e8-e2feb2ce3fda",
+        "fullName": "Dhruv Mehta",
+        "email": "choc50-v1-041@example.invalid",
+        "mobileNumber": "+00000000000041",
+        "dateOfBirth": "1992-07-23",
+        "age": 34,
+        "accountStatus": "ACTIVE",
+        "emailVerified": false,
+        "mobileVerified": false,
+        "is18PlusDeclared": true,
+        "isSynthetic": true
+      },
+      "profile": {
+        "userId": "81e25bf6-2c30-5749-83e8-e2feb2ce3fda",
+        "displayName": "Dhruv Mehta",
+        "age": 34,
+        "dateOfBirth": "1992-07-23",
+        "genderIdentity": "Man",
+        "interestedIn": [
+          "Women"
+        ],
+        "bio": "I am happiest around curious people who can laugh at themselves. I enjoy learning new skills, even when I am only average at them at first. One small joy is a plan that leaves room for one unexpected stop.",
+        "selectedPrompt": "My ideal weekend looks like...",
+        "promptAnswer": "a plan that leaves room for one unexpected stop",
+        "languages": [
+          "English",
+          "Hindi"
+        ],
+        "interests": [
+          "Music",
+          "Movies",
+          "Nature"
+        ],
+        "lifestyles": [
+          "Balanced",
+          "Active",
+          "Social"
+        ],
+        "values": [
+          "Humour",
+          "Stability",
+          "Affection"
+        ],
+        "conversationStyles": [
+          "Light and fun",
+          "Deep conversations"
+        ],
+        "completedAt": null
+      },
+      "discovery": {
+        "intent": "Long-term relationship",
+        "mode": "browse",
+        "nearbyRadiusKm": 10,
+        "searchRadiusKm": 25,
+        "discoverable": true
+      },
+      "location": {
+        "country": "India",
+        "city": "Delhi",
+        "neighborhood": "Vasant Kunj",
+        "latitude": 28.5207,
+        "longitude": 77.157
+      },
+      "photos": {
+        "status": "generated",
+        "requiredForOnboardingCompletion": true,
+        "items": [
+          {
+            "slot": 1,
+            "position": 0,
+            "isMain": true,
+            "filename": "choc50-v1-041__photo-01.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-041__photo-01.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 184503,
+            "sha256": "c4c5ce971326aaaf16ab2e181e2d9c759df915dd3f3b6ae3c92271de4f2e594f"
+          },
+          {
+            "slot": 2,
+            "position": 1,
+            "isMain": false,
+            "filename": "choc50-v1-041__photo-02.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-041__photo-02.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 194786,
+            "sha256": "aebe244c8c94a7e98f737c349e9d760811e579767014e3717001471150765403"
+          }
+        ]
+      },
+      "ageVerificationFixture": "pending-photo-generation-and-seed"
+    },
+    {
+      "syntheticRefId": "choc50-v1-042",
+      "syntheticBatchId": "choc50-v1",
+      "userId": "9c827065-5414-53bb-81f8-d9b2d065c216",
+      "user": {
+        "id": "9c827065-5414-53bb-81f8-d9b2d065c216",
+        "fullName": "Farhan Mehta",
+        "email": "choc50-v1-042@example.invalid",
+        "mobileNumber": "+00000000000042",
+        "dateOfBirth": "2007-08-24",
+        "age": 19,
+        "accountStatus": "ACTIVE",
+        "emailVerified": false,
+        "mobileVerified": false,
+        "is18PlusDeclared": true,
+        "isSynthetic": true
+      },
+      "profile": {
+        "userId": "9c827065-5414-53bb-81f8-d9b2d065c216",
+        "displayName": "Farhan Mehta",
+        "age": 19,
+        "dateOfBirth": "2007-08-24",
+        "genderIdentity": "Man",
+        "interestedIn": [
+          "Women"
+        ],
+        "bio": "I collect bookshop suggestions and keep meaning to visit them all. I enjoy learning new skills, even when I am only average at them at first. One small joy is a good playlist, warm parathas, and an unhurried morning.",
+        "selectedPrompt": "Something I'd love to share with someone...",
+        "promptAnswer": "a good playlist, warm parathas, and an unhurried morning",
+        "languages": [
+          "English",
+          "Hindi"
+        ],
+        "interests": [
+          "Food",
+          "Gaming",
+          "Spirituality"
+        ],
+        "lifestyles": [
+          "Career-focused",
+          "Relaxed",
+          "Homebody"
+        ],
+        "values": [
+          "Ambition",
+          "Adventure",
+          "Honesty"
+        ],
+        "conversationStyles": [
+          "A bit of everything",
+          "Playful banter"
+        ],
+        "completedAt": null
+      },
+      "discovery": {
+        "intent": "Meaningful connection",
+        "mode": "kismat",
+        "nearbyRadiusKm": 25,
+        "searchRadiusKm": 50,
+        "discoverable": true
+      },
+      "location": {
+        "country": "India",
+        "city": "Ghaziabad",
+        "neighborhood": "Kavi Nagar",
+        "latitude": 28.6729,
+        "longitude": 77.4409
+      },
+      "photos": {
+        "status": "generated",
+        "requiredForOnboardingCompletion": true,
+        "items": [
+          {
+            "slot": 1,
+            "position": 0,
+            "isMain": true,
+            "filename": "choc50-v1-042__photo-01.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-042__photo-01.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 225889,
+            "sha256": "ce97944eb9204f17d05d319a1c385d05a19a56c803633f4833458aba6b7d19a2"
+          },
+          {
+            "slot": 2,
+            "position": 1,
+            "isMain": false,
+            "filename": "choc50-v1-042__photo-02.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-042__photo-02.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 196351,
+            "sha256": "4c00378e38ce1e3568f57620d87944f5b9620e0183457c462efb5d19184e8566"
+          }
+        ]
+      },
+      "ageVerificationFixture": "pending-photo-generation-and-seed"
+    },
+    {
+      "syntheticRefId": "choc50-v1-043",
+      "syntheticBatchId": "choc50-v1",
+      "userId": "b388d146-a570-5508-a7da-625260dd02de",
+      "user": {
+        "id": "b388d146-a570-5508-a7da-625260dd02de",
+        "fullName": "Harsh Mehta",
+        "email": "choc50-v1-043@example.invalid",
+        "mobileNumber": "+00000000000043",
+        "dateOfBirth": "1994-09-25",
+        "age": 32,
+        "accountStatus": "ACTIVE",
+        "emailVerified": false,
+        "mobileVerified": false,
+        "is18PlusDeclared": true,
+        "isSynthetic": true
+      },
+      "profile": {
+        "userId": "b388d146-a570-5508-a7da-625260dd02de",
+        "displayName": "Harsh Mehta",
+        "age": 32,
+        "dateOfBirth": "1994-09-25",
+        "genderIdentity": "Man",
+        "interestedIn": [
+          "Women"
+        ],
+        "bio": "A calm morning and an unhurried evening are my kind of balance. I enjoy learning new skills, even when I am only average at them at first. One small joy is a long call with someone who knows all my old stories.",
+        "selectedPrompt": "A little thing that makes me happy...",
+        "promptAnswer": "a long call with someone who knows all my old stories",
+        "languages": [
+          "English",
+          "Hindi",
+          "Kannada"
+        ],
+        "interests": [
+          "Art",
+          "Pets",
+          "Fitness"
+        ],
+        "lifestyles": [
+          "Active",
+          "Social",
+          "Adventurous"
+        ],
+        "values": [
+          "Family",
+          "Intellectual chemistry",
+          "Emotional connection"
+        ],
+        "conversationStyles": [
+          "Deep conversations",
+          "Spontaneous chats"
+        ],
+        "completedAt": null
+      },
+      "discovery": {
+        "intent": "Companionship",
+        "mode": "algorithmic",
+        "nearbyRadiusKm": 50,
+        "searchRadiusKm": 100,
+        "discoverable": true
+      },
+      "location": {
+        "country": "India",
+        "city": "Delhi",
+        "neighborhood": "Janakpuri",
+        "latitude": 28.6231,
+        "longitude": 77.089
+      },
+      "photos": {
+        "status": "generated",
+        "requiredForOnboardingCompletion": true,
+        "items": [
+          {
+            "slot": 1,
+            "position": 0,
+            "isMain": true,
+            "filename": "choc50-v1-043__photo-01.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-043__photo-01.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 199571,
+            "sha256": "e056ae0c9dbe98358b5a31ae9646f761d2045f000e99c163eb3d50667f903c89"
+          },
+          {
+            "slot": 2,
+            "position": 1,
+            "isMain": false,
+            "filename": "choc50-v1-043__photo-02.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-043__photo-02.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 216466,
+            "sha256": "5e10aa9c717275a54dabd5300fa5995cdad18bbfb3f7b3cf3c6277336f4359f0"
+          }
+        ]
+      },
+      "ageVerificationFixture": "pending-photo-generation-and-seed"
+    },
+    {
+      "syntheticRefId": "choc50-v1-044",
+      "syntheticBatchId": "choc50-v1",
+      "userId": "97e1fb0a-9069-5fb7-97d2-30a421b19b34",
+      "user": {
+        "id": "97e1fb0a-9069-5fb7-97d2-30a421b19b34",
+        "fullName": "Kunal Mehta",
+        "email": "choc50-v1-044@example.invalid",
+        "mobileNumber": "+00000000000044",
+        "dateOfBirth": "1981-10-26",
+        "age": 45,
+        "accountStatus": "ACTIVE",
+        "emailVerified": false,
+        "mobileVerified": false,
+        "is18PlusDeclared": true,
+        "isSynthetic": true
+      },
+      "profile": {
+        "userId": "97e1fb0a-9069-5fb7-97d2-30a421b19b34",
+        "displayName": "Kunal Mehta",
+        "age": 45,
+        "dateOfBirth": "1981-10-26",
+        "genderIdentity": "Man",
+        "interestedIn": [
+          "Everyone"
+        ],
+        "bio": "I enjoy making plans, but leave a little room for a spontaneous detour. I enjoy learning new skills, even when I am only average at them at first. One small joy is getting lost in a museum and forgetting to check the time.",
+        "selectedPrompt": "My ideal weekend looks like...",
+        "promptAnswer": "getting lost in a museum and forgetting to check the time",
+        "languages": [
+          "English",
+          "Hindi"
+        ],
+        "interests": [
+          "Technology",
+          "Travel",
+          "Books"
+        ],
+        "lifestyles": [
+          "Relaxed",
+          "Homebody",
+          "Balanced"
+        ],
+        "values": [
+          "Kindness",
+          "Affection",
+          "Humour"
+        ],
+        "conversationStyles": [
+          "Playful banter",
+          "Meaningful topics"
+        ],
+        "completedAt": null
+      },
+      "discovery": {
+        "intent": "Taking it slowly",
+        "mode": "browse",
+        "nearbyRadiusKm": 100,
+        "searchRadiusKm": 5,
+        "discoverable": true
+      },
+      "location": {
+        "country": "India",
+        "city": "Ghaziabad",
+        "neighborhood": "Nehru Nagar",
+        "latitude": 28.6716,
+        "longitude": 77.433
+      },
+      "photos": {
+        "status": "generated",
+        "requiredForOnboardingCompletion": true,
+        "items": [
+          {
+            "slot": 1,
+            "position": 0,
+            "isMain": true,
+            "filename": "choc50-v1-044__photo-01.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-044__photo-01.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 268273,
+            "sha256": "9993354508013104e6e00409f161d7960360571644ea9e9e1d824628e18ea171"
+          },
+          {
+            "slot": 2,
+            "position": 1,
+            "isMain": false,
+            "filename": "choc50-v1-044__photo-02.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-044__photo-02.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 242889,
+            "sha256": "0343ff8fdeced27726479edf503e6cb32a7fcdbc89e731fa2e9e7b47c3c481d3"
+          }
+        ]
+      },
+      "ageVerificationFixture": "pending-photo-generation-and-seed"
+    },
+    {
+      "syntheticRefId": "choc50-v1-045",
+      "syntheticBatchId": "choc50-v1",
+      "userId": "d38df305-0b0d-5c0e-b963-4bdc7412778b",
+      "user": {
+        "id": "d38df305-0b0d-5c0e-b963-4bdc7412778b",
+        "fullName": "Manav Mehta",
+        "email": "choc50-v1-045@example.invalid",
+        "mobileNumber": "+00000000000045",
+        "dateOfBirth": "1996-11-27",
+        "age": 30,
+        "accountStatus": "ACTIVE",
+        "emailVerified": false,
+        "mobileVerified": false,
+        "is18PlusDeclared": true,
+        "isSynthetic": true
+      },
+      "profile": {
+        "userId": "d38df305-0b0d-5c0e-b963-4bdc7412778b",
+        "displayName": "Manav Mehta",
+        "age": 30,
+        "dateOfBirth": "1996-11-27",
+        "genderIdentity": "Man",
+        "interestedIn": [
+          "Women"
+        ],
+        "bio": "I am usually looking for a good story, on a page or across a table. I enjoy learning new skills, even when I am only average at them at first. One small joy is having a proper conversation without looking at the clock.",
+        "selectedPrompt": "Something I'd love to share with someone...",
+        "promptAnswer": "having a proper conversation without looking at the clock",
+        "languages": [
+          "English",
+          "Hindi"
+        ],
+        "interests": [
+          "Music",
+          "Movies",
+          "Nature"
+        ],
+        "lifestyles": [
+          "Social",
+          "Adventurous",
+          "Career-focused"
+        ],
+        "values": [
+          "Stability",
+          "Honesty",
+          "Ambition"
+        ],
+        "conversationStyles": [
+          "Spontaneous chats",
+          "Light and fun"
+        ],
+        "completedAt": null
+      },
+      "discovery": {
+        "intent": "Long-term relationship",
+        "mode": "kismat",
+        "nearbyRadiusKm": 10,
+        "searchRadiusKm": 10,
+        "discoverable": true
+      },
+      "location": {
+        "country": "India",
+        "city": "Delhi",
+        "neighborhood": "Pitampura",
+        "latitude": 28.7057,
+        "longitude": 77.131
+      },
+      "photos": {
+        "status": "generated",
+        "requiredForOnboardingCompletion": true,
+        "items": [
+          {
+            "slot": 1,
+            "position": 0,
+            "isMain": true,
+            "filename": "choc50-v1-045__photo-01.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-045__photo-01.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 183884,
+            "sha256": "8f6b0f58a9fe428f28c1d919231940ade20262a4aeddf94c49e9b0dca8b77d43"
+          },
+          {
+            "slot": 2,
+            "position": 1,
+            "isMain": false,
+            "filename": "choc50-v1-045__photo-02.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-045__photo-02.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 161852,
+            "sha256": "53beb7f7178a3e3e7dc0ef45b912d16fc7a5e303b292ecf91c8e0cab2f165d51"
+          }
+        ]
+      },
+      "ageVerificationFixture": "pending-photo-generation-and-seed"
+    },
+    {
+      "syntheticRefId": "choc50-v1-046",
+      "syntheticBatchId": "choc50-v1",
+      "userId": "aa69fa3f-ac07-58f6-a8c9-fbde8bf1d1a0",
+      "user": {
+        "id": "aa69fa3f-ac07-58f6-a8c9-fbde8bf1d1a0",
+        "fullName": "Nikhil Mehta",
+        "email": "choc50-v1-046@example.invalid",
+        "mobileNumber": "+00000000000046",
+        "dateOfBirth": "1983-01-01",
+        "age": 43,
+        "accountStatus": "ACTIVE",
+        "emailVerified": false,
+        "mobileVerified": false,
+        "is18PlusDeclared": true,
+        "isSynthetic": true
+      },
+      "profile": {
+        "userId": "aa69fa3f-ac07-58f6-a8c9-fbde8bf1d1a0",
+        "displayName": "Nikhil Mehta",
+        "age": 43,
+        "dateOfBirth": "1983-01-01",
+        "genderIdentity": "Man",
+        "interestedIn": [
+          "Women"
+        ],
+        "bio": "The best conversations make an ordinary afternoon feel memorable. I enjoy learning new skills, even when I am only average at them at first. One small joy is a sunset from the terrace after a very ordinary day.",
+        "selectedPrompt": "A little thing that makes me happy...",
+        "promptAnswer": "a sunset from the terrace after a very ordinary day",
+        "languages": [
+          "English",
+          "Hindi",
+          "Bengali"
+        ],
+        "interests": [
+          "Food",
+          "Gaming",
+          "Spirituality"
+        ],
+        "lifestyles": [
+          "Homebody",
+          "Balanced",
+          "Active"
+        ],
+        "values": [
+          "Adventure",
+          "Emotional connection",
+          "Family"
+        ],
+        "conversationStyles": [
+          "Meaningful topics",
+          "A bit of everything"
+        ],
+        "completedAt": null
+      },
+      "discovery": {
+        "intent": "Meaningful connection",
+        "mode": "algorithmic",
+        "nearbyRadiusKm": 25,
+        "searchRadiusKm": 25,
+        "discoverable": true
+      },
+      "location": {
+        "country": "India",
+        "city": "Ghaziabad",
+        "neighborhood": "Siddharth Vihar",
+        "latitude": 28.6257,
+        "longitude": 77.4116
+      },
+      "photos": {
+        "status": "generated",
+        "requiredForOnboardingCompletion": true,
+        "items": [
+          {
+            "slot": 1,
+            "position": 0,
+            "isMain": true,
+            "filename": "choc50-v1-046__photo-01.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-046__photo-01.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 169497,
+            "sha256": "d081eaf1b1dc3502e3de513a26f6d52532d5467a8d323a2bfd677b87aea1f81b"
+          },
+          {
+            "slot": 2,
+            "position": 1,
+            "isMain": false,
+            "filename": "choc50-v1-046__photo-02.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-046__photo-02.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 179418,
+            "sha256": "457bd03942b7f90ca1cfe624bcdd461f37c135549e13a1cde35a7f103f88a159"
+          }
+        ]
+      },
+      "ageVerificationFixture": "pending-photo-generation-and-seed"
+    },
+    {
+      "syntheticRefId": "choc50-v1-047",
+      "syntheticBatchId": "choc50-v1",
+      "userId": "1ee43379-dafc-5587-8857-1be901ee877d",
+      "user": {
+        "id": "1ee43379-dafc-5587-8857-1be901ee877d",
+        "fullName": "Rehan Mehta",
+        "email": "choc50-v1-047@example.invalid",
+        "mobileNumber": "+00000000000047",
+        "dateOfBirth": "1998-02-02",
+        "age": 28,
+        "accountStatus": "ACTIVE",
+        "emailVerified": false,
+        "mobileVerified": false,
+        "is18PlusDeclared": true,
+        "isSynthetic": true
+      },
+      "profile": {
+        "userId": "1ee43379-dafc-5587-8857-1be901ee877d",
+        "displayName": "Rehan Mehta",
+        "age": 28,
+        "dateOfBirth": "1998-02-02",
+        "genderIdentity": "Man",
+        "interestedIn": [
+          "Women"
+        ],
+        "bio": "I have a soft spot for old markets and the stories behind familiar places. I enjoy learning new skills, even when I am only average at them at first. One small joy is discovering that a new friend likes the same old songs.",
+        "selectedPrompt": "My ideal weekend looks like...",
+        "promptAnswer": "discovering that a new friend likes the same old songs",
+        "languages": [
+          "English",
+          "Hindi"
+        ],
+        "interests": [
+          "Art",
+          "Pets",
+          "Fitness"
+        ],
+        "lifestyles": [
+          "Adventurous",
+          "Career-focused",
+          "Relaxed"
+        ],
+        "values": [
+          "Intellectual chemistry",
+          "Humour",
+          "Kindness"
+        ],
+        "conversationStyles": [
+          "Light and fun",
+          "Deep conversations"
+        ],
+        "completedAt": null
+      },
+      "discovery": {
+        "intent": "Companionship",
+        "mode": "browse",
+        "nearbyRadiusKm": 50,
+        "searchRadiusKm": 50,
+        "discoverable": true
+      },
+      "location": {
+        "country": "India",
+        "city": "Delhi",
+        "neighborhood": "Shahdara",
+        "latitude": 28.6716,
+        "longitude": 77.2909
+      },
+      "photos": {
+        "status": "generated",
+        "requiredForOnboardingCompletion": true,
+        "items": [
+          {
+            "slot": 1,
+            "position": 0,
+            "isMain": true,
+            "filename": "choc50-v1-047__photo-01.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-047__photo-01.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 169032,
+            "sha256": "0e1bff02237c89a2bf75f2bd47c0b190f8ec0d499ea1a67881023551440d78dd"
+          },
+          {
+            "slot": 2,
+            "position": 1,
+            "isMain": false,
+            "filename": "choc50-v1-047__photo-02.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-047__photo-02.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 235828,
+            "sha256": "2fc11655ce1321e9215f9fd48515910919cdf94d2824e01248e390b51300b67e"
+          }
+        ]
+      },
+      "ageVerificationFixture": "pending-photo-generation-and-seed"
+    },
+    {
+      "syntheticRefId": "choc50-v1-048",
+      "syntheticBatchId": "choc50-v1",
+      "userId": "75cbe20b-43f6-5e5d-97c0-85ca0af1e889",
+      "user": {
+        "id": "75cbe20b-43f6-5e5d-97c0-85ca0af1e889",
+        "fullName": "Rishi Mehta",
+        "email": "choc50-v1-048@example.invalid",
+        "mobileNumber": "+00000000000048",
+        "dateOfBirth": "1985-03-03",
+        "age": 41,
+        "accountStatus": "ACTIVE",
+        "emailVerified": false,
+        "mobileVerified": false,
+        "is18PlusDeclared": true,
+        "isSynthetic": true
+      },
+      "profile": {
+        "userId": "75cbe20b-43f6-5e5d-97c0-85ca0af1e889",
+        "displayName": "Rishi Mehta",
+        "age": 41,
+        "dateOfBirth": "1985-03-03",
+        "genderIdentity": "Man",
+        "interestedIn": [
+          "Women"
+        ],
+        "bio": "I like meeting people who care about something and can explain why. I enjoy learning new skills, even when I am only average at them at first. One small joy is learning a small skill from somebody patient.",
+        "selectedPrompt": "Something I'd love to share with someone...",
+        "promptAnswer": "learning a small skill from somebody patient",
+        "languages": [
+          "English",
+          "Hindi"
+        ],
+        "interests": [
+          "Technology",
+          "Travel",
+          "Books"
+        ],
+        "lifestyles": [
+          "Balanced",
+          "Active",
+          "Social"
+        ],
+        "values": [
+          "Affection",
+          "Ambition",
+          "Stability"
+        ],
+        "conversationStyles": [
+          "A bit of everything",
+          "Playful banter"
+        ],
+        "completedAt": null
+      },
+      "discovery": {
+        "intent": "Taking it slowly",
+        "mode": "kismat",
+        "nearbyRadiusKm": 100,
+        "searchRadiusKm": 100,
+        "discoverable": true
+      },
+      "location": {
+        "country": "India",
+        "city": "Ghaziabad",
+        "neighborhood": "Sanjay Nagar",
+        "latitude": 28.6918,
+        "longitude": 77.4676
+      },
+      "photos": {
+        "status": "generated",
+        "requiredForOnboardingCompletion": true,
+        "items": [
+          {
+            "slot": 1,
+            "position": 0,
+            "isMain": true,
+            "filename": "choc50-v1-048__photo-01.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-048__photo-01.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 171476,
+            "sha256": "4cb0fdb1629299c1d983aa43373b857b0d0360fe91a328bf927c388550267860"
+          },
+          {
+            "slot": 2,
+            "position": 1,
+            "isMain": false,
+            "filename": "choc50-v1-048__photo-02.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-048__photo-02.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 213662,
+            "sha256": "a0637cff1dc73d995d0d3fed81a467f1eda7122272809b8d2e4be39514eff550"
+          }
+        ]
+      },
+      "ageVerificationFixture": "pending-photo-generation-and-seed"
+    },
+    {
+      "syntheticRefId": "choc50-v1-049",
+      "syntheticBatchId": "choc50-v1",
+      "userId": "a5f76851-f178-5c78-853b-0cfdabb80ce8",
+      "user": {
+        "id": "a5f76851-f178-5c78-853b-0cfdabb80ce8",
+        "fullName": "Shaurya Mehta",
+        "email": "choc50-v1-049@example.invalid",
+        "mobileNumber": "+00000000000049",
+        "dateOfBirth": "2000-04-04",
+        "age": 26,
+        "accountStatus": "ACTIVE",
+        "emailVerified": false,
+        "mobileVerified": false,
+        "is18PlusDeclared": true,
+        "isSynthetic": true
+      },
+      "profile": {
+        "userId": "a5f76851-f178-5c78-853b-0cfdabb80ce8",
+        "displayName": "Shaurya Mehta",
+        "age": 26,
+        "dateOfBirth": "2000-04-04",
+        "genderIdentity": "Man",
+        "interestedIn": [
+          "Everyone"
+        ],
+        "bio": "I keep a small list of places to revisit with the right company. I enjoy learning new skills, even when I am only average at them at first. One small joy is finding a quiet cafe, then walking home by a different street.",
+        "selectedPrompt": "A little thing that makes me happy...",
+        "promptAnswer": "finding a quiet cafe, then walking home by a different street",
+        "languages": [
+          "English",
+          "Hindi",
+          "Tamil"
+        ],
+        "interests": [
+          "Music",
+          "Movies",
+          "Nature"
+        ],
+        "lifestyles": [
+          "Career-focused",
+          "Relaxed",
+          "Homebody"
+        ],
+        "values": [
+          "Honesty",
+          "Family",
+          "Adventure"
+        ],
+        "conversationStyles": [
+          "Deep conversations",
+          "Spontaneous chats"
+        ],
+        "completedAt": null
+      },
+      "discovery": {
+        "intent": "Long-term relationship",
+        "mode": "algorithmic",
+        "nearbyRadiusKm": 10,
+        "searchRadiusKm": 5,
+        "discoverable": true
+      },
+      "location": {
+        "country": "India",
+        "city": "Delhi",
+        "neighborhood": "Hauz Khas",
+        "latitude": 28.5488,
+        "longitude": 77.1995
+      },
+      "photos": {
+        "status": "generated",
+        "requiredForOnboardingCompletion": true,
+        "items": [
+          {
+            "slot": 1,
+            "position": 0,
+            "isMain": true,
+            "filename": "choc50-v1-049__photo-01.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-049__photo-01.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 233809,
+            "sha256": "5902f8020fa293ebcdd92d781da5a7db3be8758e40f964fda9f30a01a8b7e092"
+          },
+          {
+            "slot": 2,
+            "position": 1,
+            "isMain": false,
+            "filename": "choc50-v1-049__photo-02.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-049__photo-02.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 234268,
+            "sha256": "0a54ab27d0c3711f98559e3ae84596812d2cb82246e8ad8e3ce7b1440f02b3fa"
+          }
+        ]
+      },
+      "ageVerificationFixture": "pending-photo-generation-and-seed"
+    },
+    {
+      "syntheticRefId": "choc50-v1-050",
+      "syntheticBatchId": "choc50-v1",
+      "userId": "b7774672-821c-5e86-92b0-03cc4d8c42c4",
+      "user": {
+        "id": "b7774672-821c-5e86-92b0-03cc4d8c42c4",
+        "fullName": "Varun Mehta",
+        "email": "choc50-v1-050@example.invalid",
+        "mobileNumber": "+00000000000050",
+        "dateOfBirth": "1987-05-05",
+        "age": 39,
+        "accountStatus": "ACTIVE",
+        "emailVerified": false,
+        "mobileVerified": false,
+        "is18PlusDeclared": true,
+        "isSynthetic": true
+      },
+      "profile": {
+        "userId": "b7774672-821c-5e86-92b0-03cc4d8c42c4",
+        "displayName": "Varun Mehta",
+        "age": 39,
+        "dateOfBirth": "1987-05-05",
+        "genderIdentity": "Man",
+        "interestedIn": [
+          "Women"
+        ],
+        "bio": "I enjoy a full calendar, then protect one slow evening for myself. I enjoy learning new skills, even when I am only average at them at first. One small joy is a bookshop detour that turns into a chai stop.",
+        "selectedPrompt": "My ideal weekend looks like...",
+        "promptAnswer": "a bookshop detour that turns into a chai stop",
+        "languages": [
+          "English",
+          "Hindi"
+        ],
+        "interests": [
+          "Food",
+          "Gaming",
+          "Spirituality"
+        ],
+        "lifestyles": [
+          "Active",
+          "Social",
+          "Adventurous"
+        ],
+        "values": [
+          "Emotional connection",
+          "Kindness",
+          "Intellectual chemistry"
+        ],
+        "conversationStyles": [
+          "Playful banter",
+          "Meaningful topics"
+        ],
+        "completedAt": null
+      },
+      "discovery": {
+        "intent": "Meaningful connection",
+        "mode": "browse",
+        "nearbyRadiusKm": 25,
+        "searchRadiusKm": 10,
+        "discoverable": true
+      },
+      "location": {
+        "country": "India",
+        "city": "Ghaziabad",
+        "neighborhood": "Indirapuram",
+        "latitude": 28.6414,
+        "longitude": 77.3679
+      },
+      "photos": {
+        "status": "generated",
+        "requiredForOnboardingCompletion": true,
+        "items": [
+          {
+            "slot": 1,
+            "position": 0,
+            "isMain": true,
+            "filename": "choc50-v1-050__photo-01.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-050__photo-01.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 193370,
+            "sha256": "a684dbce0da64dea76e3c434022648e16d91874d61fd9358a7ba7d91839d7dd8"
+          },
+          {
+            "slot": 2,
+            "position": 1,
+            "isMain": false,
+            "filename": "choc50-v1-050__photo-02.jpg",
+            "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-050__photo-02.jpg",
+            "status": "generated",
+            "format": "jpeg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 175937,
+            "sha256": "c7865131a20bff5b56fe5ef2e7160d650b548a09ca361ce474a239af18fdcab3"
+          }
+        ]
+      },
+      "ageVerificationFixture": "pending-photo-generation-and-seed"
+    }
+  ]
+}

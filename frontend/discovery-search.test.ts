@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { calculateDistanceKm, clearNearbySearchContext, formatDistanceKm, getSearchDistanceLabel, type DiscoverySearchResultSet, type SearchCoordinates } from './discovery-search';
+import { calculateDistanceKm, clearNearbySearchContext, formatDistanceKm, getSearchDistanceLabel, shouldAcceptDiscoverySearchResults, type DiscoverySearchResultSet, type SearchCoordinates } from './discovery-search';
 import type { DiscoveryProfile } from './auth-api';
 
 const profile = (overrides: Partial<DiscoveryProfile> & Partial<SearchCoordinates> = {}): DiscoveryProfile => ({
@@ -33,5 +33,14 @@ describe('nearby search clearing', () => {
     expect(clearNearbySearchContext(nearbySearch)).toBeUndefined();
     expect(clearNearbySearchContext(locationSearch)).toBe(locationSearch);
     expect(clearNearbySearchContext(undefined)).toBeUndefined();
+  });
+});
+
+describe('discovery search result generations', () => {
+  it('rejects a search response started before Gender Filters clears its source context', () => {
+    const requestGeneration = 4;
+    const generationAfterApplyingFilters = 5;
+    expect(shouldAcceptDiscoverySearchResults(requestGeneration, generationAfterApplyingFilters)).toBe(false);
+    expect(shouldAcceptDiscoverySearchResults(generationAfterApplyingFilters, generationAfterApplyingFilters)).toBe(true);
   });
 });

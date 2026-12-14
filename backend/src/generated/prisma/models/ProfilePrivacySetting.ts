@@ -30,6 +30,7 @@ export type ProfilePrivacySettingMinAggregateOutputType = {
   neighbourhoodLockEnabled: boolean | null
   areaExclusionEnabled: boolean | null
   undiscoverableEnabled: boolean | null
+  showSexualOrientation: boolean | null
   excludedArea: string | null
   updatedAt: Date | null
 }
@@ -40,6 +41,7 @@ export type ProfilePrivacySettingMaxAggregateOutputType = {
   neighbourhoodLockEnabled: boolean | null
   areaExclusionEnabled: boolean | null
   undiscoverableEnabled: boolean | null
+  showSexualOrientation: boolean | null
   excludedArea: string | null
   updatedAt: Date | null
 }
@@ -50,6 +52,7 @@ export type ProfilePrivacySettingCountAggregateOutputType = {
   neighbourhoodLockEnabled: number
   areaExclusionEnabled: number
   undiscoverableEnabled: number
+  showSexualOrientation: number
   excludedArea: number
   updatedAt: number
   _all: number
@@ -62,6 +65,7 @@ export type ProfilePrivacySettingMinAggregateInputType = {
   neighbourhoodLockEnabled?: true
   areaExclusionEnabled?: true
   undiscoverableEnabled?: true
+  showSexualOrientation?: true
   excludedArea?: true
   updatedAt?: true
 }
@@ -72,6 +76,7 @@ export type ProfilePrivacySettingMaxAggregateInputType = {
   neighbourhoodLockEnabled?: true
   areaExclusionEnabled?: true
   undiscoverableEnabled?: true
+  showSexualOrientation?: true
   excludedArea?: true
   updatedAt?: true
 }
@@ -82,6 +87,7 @@ export type ProfilePrivacySettingCountAggregateInputType = {
   neighbourhoodLockEnabled?: true
   areaExclusionEnabled?: true
   undiscoverableEnabled?: true
+  showSexualOrientation?: true
   excludedArea?: true
   updatedAt?: true
   _all?: true
@@ -165,6 +171,7 @@ export type ProfilePrivacySettingGroupByOutputType = {
   neighbourhoodLockEnabled: boolean
   areaExclusionEnabled: boolean
   undiscoverableEnabled: boolean
+  showSexualOrientation: boolean
   excludedArea: string | null
   updatedAt: Date
   _count: ProfilePrivacySettingCountAggregateOutputType | null
@@ -196,6 +203,7 @@ export type ProfilePrivacySettingWhereInput = {
   neighbourhoodLockEnabled?: Prisma.BoolFilter<"ProfilePrivacySetting"> | boolean
   areaExclusionEnabled?: Prisma.BoolFilter<"ProfilePrivacySetting"> | boolean
   undiscoverableEnabled?: Prisma.BoolFilter<"ProfilePrivacySetting"> | boolean
+  showSexualOrientation?: Prisma.BoolFilter<"ProfilePrivacySetting"> | boolean
   excludedArea?: Prisma.StringNullableFilter<"ProfilePrivacySetting"> | string | null
   updatedAt?: Prisma.DateTimeFilter<"ProfilePrivacySetting"> | Date | string
   owner?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
@@ -207,6 +215,7 @@ export type ProfilePrivacySettingOrderByWithRelationInput = {
   neighbourhoodLockEnabled?: Prisma.SortOrder
   areaExclusionEnabled?: Prisma.SortOrder
   undiscoverableEnabled?: Prisma.SortOrder
+  showSexualOrientation?: Prisma.SortOrder
   excludedArea?: Prisma.SortOrderInput | Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   owner?: Prisma.UserOrderByWithRelationInput
@@ -221,6 +230,7 @@ export type ProfilePrivacySettingWhereUniqueInput = Prisma.AtLeast<{
   neighbourhoodLockEnabled?: Prisma.BoolFilter<"ProfilePrivacySetting"> | boolean
   areaExclusionEnabled?: Prisma.BoolFilter<"ProfilePrivacySetting"> | boolean
   undiscoverableEnabled?: Prisma.BoolFilter<"ProfilePrivacySetting"> | boolean
+  showSexualOrientation?: Prisma.BoolFilter<"ProfilePrivacySetting"> | boolean
   excludedArea?: Prisma.StringNullableFilter<"ProfilePrivacySetting"> | string | null
   updatedAt?: Prisma.DateTimeFilter<"ProfilePrivacySetting"> | Date | string
   owner?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
@@ -232,6 +242,7 @@ export type ProfilePrivacySettingOrderByWithAggregationInput = {
   neighbourhoodLockEnabled?: Prisma.SortOrder
   areaExclusionEnabled?: Prisma.SortOrder
   undiscoverableEnabled?: Prisma.SortOrder
+  showSexualOrientation?: Prisma.SortOrder
   excludedArea?: Prisma.SortOrderInput | Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.ProfilePrivacySettingCountOrderByAggregateInput
@@ -248,6 +259,7 @@ export type ProfilePrivacySettingScalarWhereWithAggregatesInput = {
   neighbourhoodLockEnabled?: Prisma.BoolWithAggregatesFilter<"ProfilePrivacySetting"> | boolean
   areaExclusionEnabled?: Prisma.BoolWithAggregatesFilter<"ProfilePrivacySetting"> | boolean
   undiscoverableEnabled?: Prisma.BoolWithAggregatesFilter<"ProfilePrivacySetting"> | boolean
+  showSexualOrientation?: Prisma.BoolWithAggregatesFilter<"ProfilePrivacySetting"> | boolean
   excludedArea?: Prisma.StringNullableWithAggregatesFilter<"ProfilePrivacySetting"> | string | null
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"ProfilePrivacySetting"> | Date | string
 }
@@ -257,6 +269,7 @@ export type ProfilePrivacySettingCreateInput = {
   neighbourhoodLockEnabled?: boolean
   areaExclusionEnabled?: boolean
   undiscoverableEnabled?: boolean
+  showSexualOrientation?: boolean
   excludedArea?: string | null
   updatedAt?: Date | string
   owner: Prisma.UserCreateNestedOneWithoutPrivacySettingsInput
@@ -268,6 +281,7 @@ export type ProfilePrivacySettingUncheckedCreateInput = {
   neighbourhoodLockEnabled?: boolean
   areaExclusionEnabled?: boolean
   undiscoverableEnabled?: boolean
+  showSexualOrientation?: boolean
   excludedArea?: string | null
   updatedAt?: Date | string
 }
@@ -277,6 +291,7 @@ export type ProfilePrivacySettingUpdateInput = {
   neighbourhoodLockEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   areaExclusionEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   undiscoverableEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  showSexualOrientation?: Prisma.BoolFieldUpdateOperationsInput | boolean
   excludedArea?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   owner?: Prisma.UserUpdateOneRequiredWithoutPrivacySettingsNestedInput
@@ -288,6 +303,7 @@ export type ProfilePrivacySettingUncheckedUpdateInput = {
   neighbourhoodLockEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   areaExclusionEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   undiscoverableEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  showSexualOrientation?: Prisma.BoolFieldUpdateOperationsInput | boolean
   excludedArea?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -298,6 +314,7 @@ export type ProfilePrivacySettingCreateManyInput = {
   neighbourhoodLockEnabled?: boolean
   areaExclusionEnabled?: boolean
   undiscoverableEnabled?: boolean
+  showSexualOrientation?: boolean
   excludedArea?: string | null
   updatedAt?: Date | string
 }
@@ -307,6 +324,7 @@ export type ProfilePrivacySettingUpdateManyMutationInput = {
   neighbourhoodLockEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   areaExclusionEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   undiscoverableEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  showSexualOrientation?: Prisma.BoolFieldUpdateOperationsInput | boolean
   excludedArea?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -317,6 +335,7 @@ export type ProfilePrivacySettingUncheckedUpdateManyInput = {
   neighbourhoodLockEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   areaExclusionEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   undiscoverableEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  showSexualOrientation?: Prisma.BoolFieldUpdateOperationsInput | boolean
   excludedArea?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -332,6 +351,7 @@ export type ProfilePrivacySettingCountOrderByAggregateInput = {
   neighbourhoodLockEnabled?: Prisma.SortOrder
   areaExclusionEnabled?: Prisma.SortOrder
   undiscoverableEnabled?: Prisma.SortOrder
+  showSexualOrientation?: Prisma.SortOrder
   excludedArea?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -342,6 +362,7 @@ export type ProfilePrivacySettingMaxOrderByAggregateInput = {
   neighbourhoodLockEnabled?: Prisma.SortOrder
   areaExclusionEnabled?: Prisma.SortOrder
   undiscoverableEnabled?: Prisma.SortOrder
+  showSexualOrientation?: Prisma.SortOrder
   excludedArea?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -352,6 +373,7 @@ export type ProfilePrivacySettingMinOrderByAggregateInput = {
   neighbourhoodLockEnabled?: Prisma.SortOrder
   areaExclusionEnabled?: Prisma.SortOrder
   undiscoverableEnabled?: Prisma.SortOrder
+  showSexualOrientation?: Prisma.SortOrder
   excludedArea?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -393,6 +415,7 @@ export type ProfilePrivacySettingCreateWithoutOwnerInput = {
   neighbourhoodLockEnabled?: boolean
   areaExclusionEnabled?: boolean
   undiscoverableEnabled?: boolean
+  showSexualOrientation?: boolean
   excludedArea?: string | null
   updatedAt?: Date | string
 }
@@ -402,6 +425,7 @@ export type ProfilePrivacySettingUncheckedCreateWithoutOwnerInput = {
   neighbourhoodLockEnabled?: boolean
   areaExclusionEnabled?: boolean
   undiscoverableEnabled?: boolean
+  showSexualOrientation?: boolean
   excludedArea?: string | null
   updatedAt?: Date | string
 }
@@ -427,6 +451,7 @@ export type ProfilePrivacySettingUpdateWithoutOwnerInput = {
   neighbourhoodLockEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   areaExclusionEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   undiscoverableEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  showSexualOrientation?: Prisma.BoolFieldUpdateOperationsInput | boolean
   excludedArea?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -436,6 +461,7 @@ export type ProfilePrivacySettingUncheckedUpdateWithoutOwnerInput = {
   neighbourhoodLockEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   areaExclusionEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   undiscoverableEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  showSexualOrientation?: Prisma.BoolFieldUpdateOperationsInput | boolean
   excludedArea?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -448,6 +474,7 @@ export type ProfilePrivacySettingSelect<ExtArgs extends runtime.Types.Extensions
   neighbourhoodLockEnabled?: boolean
   areaExclusionEnabled?: boolean
   undiscoverableEnabled?: boolean
+  showSexualOrientation?: boolean
   excludedArea?: boolean
   updatedAt?: boolean
   owner?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -459,6 +486,7 @@ export type ProfilePrivacySettingSelectCreateManyAndReturn<ExtArgs extends runti
   neighbourhoodLockEnabled?: boolean
   areaExclusionEnabled?: boolean
   undiscoverableEnabled?: boolean
+  showSexualOrientation?: boolean
   excludedArea?: boolean
   updatedAt?: boolean
   owner?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -470,6 +498,7 @@ export type ProfilePrivacySettingSelectUpdateManyAndReturn<ExtArgs extends runti
   neighbourhoodLockEnabled?: boolean
   areaExclusionEnabled?: boolean
   undiscoverableEnabled?: boolean
+  showSexualOrientation?: boolean
   excludedArea?: boolean
   updatedAt?: boolean
   owner?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -481,11 +510,12 @@ export type ProfilePrivacySettingSelectScalar = {
   neighbourhoodLockEnabled?: boolean
   areaExclusionEnabled?: boolean
   undiscoverableEnabled?: boolean
+  showSexualOrientation?: boolean
   excludedArea?: boolean
   updatedAt?: boolean
 }
 
-export type ProfilePrivacySettingOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"userId" | "contactLockEnabled" | "neighbourhoodLockEnabled" | "areaExclusionEnabled" | "undiscoverableEnabled" | "excludedArea" | "updatedAt", ExtArgs["result"]["profilePrivacySetting"]>
+export type ProfilePrivacySettingOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"userId" | "contactLockEnabled" | "neighbourhoodLockEnabled" | "areaExclusionEnabled" | "undiscoverableEnabled" | "showSexualOrientation" | "excludedArea" | "updatedAt", ExtArgs["result"]["profilePrivacySetting"]>
 export type ProfilePrivacySettingInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   owner?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
@@ -507,6 +537,7 @@ export type $ProfilePrivacySettingPayload<ExtArgs extends runtime.Types.Extensio
     neighbourhoodLockEnabled: boolean
     areaExclusionEnabled: boolean
     undiscoverableEnabled: boolean
+    showSexualOrientation: boolean
     excludedArea: string | null
     updatedAt: Date
   }, ExtArgs["result"]["profilePrivacySetting"]>
@@ -938,6 +969,7 @@ export interface ProfilePrivacySettingFieldRefs {
   readonly neighbourhoodLockEnabled: Prisma.FieldRef<"ProfilePrivacySetting", 'Boolean'>
   readonly areaExclusionEnabled: Prisma.FieldRef<"ProfilePrivacySetting", 'Boolean'>
   readonly undiscoverableEnabled: Prisma.FieldRef<"ProfilePrivacySetting", 'Boolean'>
+  readonly showSexualOrientation: Prisma.FieldRef<"ProfilePrivacySetting", 'Boolean'>
   readonly excludedArea: Prisma.FieldRef<"ProfilePrivacySetting", 'String'>
   readonly updatedAt: Prisma.FieldRef<"ProfilePrivacySetting", 'DateTime'>
 }

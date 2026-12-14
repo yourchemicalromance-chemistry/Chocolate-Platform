@@ -9,7 +9,9 @@ import {
   Text as RNText,
   View,
   Alert,
+  ActivityIndicator,
 } from 'react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { AppPrivacyProtection } from './AppPrivacyProtection';
 
 import {
@@ -34,7 +36,7 @@ import { ChocolateLoginScreen } from './Chocolate/app/ChocolateLoginScreen';
 import { ChocolatePasswordRecoveryFlow } from './Chocolate/app/ChocolatePasswordRecoveryFlow';
 import { LocationSearchScreen } from './Chocolate/app/LocationSearchScreen';
 import { NearbyScreen } from './Chocolate/app/NearbyScreen';
-import { signup as signupApi, login as loginApi, googleAuth as googleAuthApi, getAccessToken, getAccountStatus, logout, uploadMedia, createVerificationSession, getVideoReviewAccess, getVideoVerificationStatus, saveDatingIntents, saveDiscoveryModes, getDatingIntents, getDiscoveryModes, getOnboardingProfile, saveProfileBasics, saveProfileStory, saveProfileChemistry, attachProfilePhoto, setMainProfilePhoto, removeProfilePhoto, completeProfile, getDiscoveryPrivacy, updateDiscoveryPrivacy, subscribeToAuthenticationExpiry, isAuthenticationExpiredError, type OnboardingProfile, type DiscoveryMode } from './auth-api';
+import { signup as signupApi, login as loginApi, googleAuth as googleAuthApi, getAccessToken, getAccountStatus, logout, uploadMedia, createVerificationSession, getVideoReviewAccess, getVideoVerificationStatus, saveDatingIntents, saveDiscoveryModes, getDatingIntents, getDiscoveryModes, getOnboardingProfile, saveProfileBasics, saveProfileStory, saveProfileChemistry, attachProfilePhoto, setMainProfilePhoto, removeProfilePhoto, completeProfile, getDiscoveryPrivacy, updateDiscoveryPrivacy, subscribeToAuthenticationExpiry, isAuthenticationExpiredError, type OnboardingProfile, type DiscoveryMode, type DiscoveryFeedFilters, type DashboardDiscoveryFilters } from './auth-api';
 import { resolvePostLoginScreen } from './post-login-routing';
 import { ChocolateVideoVerificationStatusScreen } from './Chocolate/app/ChocolateVideoVerificationStatusScreen';
 import { ChocolateVideoReviewScreen } from './Chocolate/app/ChocolateVideoReviewScreen';
@@ -62,7 +64,8 @@ import { UserDashboardScreen as ChocolateUserDashboardScreen } from './Chocolate
 import { restoreLanguage } from './Chocolate/localization';
 import { useIdTokenAuthRequest } from 'expo-auth-session/providers/google';
 import { hasGoogleClientIdForPlatform, type GoogleOAuthClientIds } from './google-auth-config';
-import { clearNearbySearchContext, type DiscoverySearchResultSet } from './discovery-search';
+import { clearNearbySearchContext, shouldAcceptDiscoverySearchResults, type DiscoverySearchResultSet } from './discovery-search';
+import { clearDashboardDiscoveryFilters, loadDashboardDiscoveryFilters, saveDashboardDiscoveryFilters } from './dashboard-discovery-filter-storage';
 
 import { ProfileBasicsScreen } from './Chocolate/app/ChocolateProfileBasicsScreen';
 import { ProfileBasicsScreen2 } from './Chocolate/app/ChocolateProfileBasicsScreen2';
@@ -176,6 +179,14 @@ function AppContent({ googleAuthConfigured, googleAuth, authRecoveryCount }: { g
   const [activeDiscoveryMode, setActiveDiscoveryMode] = useState('Algorithmic');
   const [kismatPreviousMode, setKismatPreviousMode] = useState<DiscoveryMode>('algorithmic');
   const [selectedProfileId, setSelectedProfileId] = useState<string | null>(null);
+  const [selectedProfileIsSynthetic, setSelectedProfileIsSynthetic] = useState(false);
+  const [dashboardDiscoveryFilters, setDashboardDiscoveryFilters] = useState<DashboardDiscoveryFilters>({});
+  const [dashboardFiltersReady, setDashboardFiltersReady] = useState(false);
+  const [dashboardFiltersRestoreFailed, setDashboardFiltersRestoreFailed] = useState(false);
+  const [kismatDiscoveryFilters, setKismatDiscoveryFilters] = useState<DiscoveryFeedFilters>({});
+  const [passedDiscoveryProfileIds, setPassedDiscoveryProfileIds] = useState<string[]>([]);
+  const [resumeSocialPanel, setResumeSocialPanel] = useState<'savedProfiles' | null>(null);
+  const [savedProfilesScrollPosition, setSavedProfilesScrollPosition] = useState(0);
   const [registeredEmail, setRegisteredEmail] = useState('');
   const [emailInitiallyVerified, setEmailInitiallyVerified] = useState(false);
   const [isVideoReviewer, setIsVideoReviewer] = useState(false);
@@ -188,6 +199,28 @@ function AppContent({ googleAuthConfigured, googleAuth, authRecoveryCount }: { g
   const [modalOpacity] = useState(() => new Animated.Value(0));
   const screenHistory = useRef<Screen[]>([]);
   const handledGoogleResponse = useRef<string | null>(null);
+  const dashboardFilterWriteQueue = useRef<Promise<void>>(Promise.resolve());
+
+  const restoreDashboardFilters = useCallback(async () => {
+    setDashboardFiltersReady(false);
+    setDashboardFiltersRestoreFailed(false);
+    try {
+      const restoredFilters = await loadDashboardDiscoveryFilters(AsyncStorage);
+      setDashboardDiscoveryFilters(restoredFilters);
+      setDashboardFiltersReady(true);
+    } catch {
+      setDashboardFiltersRestoreFailed(true);
+    }
+  }, []);
+
+  useEffect(() => { void restoreDashboardFilters(); }, [restoreDashboardFilters]);
+
+  const applyDashboardDiscoveryFilters = useCallback((filters: DashboardDiscoveryFilters) => {
+    setDashboardDiscoveryFilters(filters);
+    dashboardFilterWriteQueue.current = dashboardFilterWriteQueue.current
+      .catch(() => undefined)
+      .then(() => saveDashboardDiscoveryFilters(AsyncStorage, filters));
+  }, []);
 
   const startGoogleSignIn = useCallback(async () => {
     if (!googleAuthConfigured) {
@@ -318,13 +351,15 @@ function AppContent({ googleAuthConfigured, googleAuth, authRecoveryCount }: { g
     setScreen(nextScreen);
   }, [screen]);
 
-  const openKismat = useCallback((previousMode: DiscoveryMode) => {
+  const openKismat = useCallback((previousMode: DiscoveryMode, filters: import('./auth-api').DiscoveryFeedFilters = {}) => {
     setKismatPreviousMode(previousMode === 'kismat' ? 'algorithmic' : previousMode);
+    setKismatDiscoveryFilters(filters);
     navigateTo('kismat');
   }, [navigateTo]);
 
-  const openDiscover = useCallback((profileId?: string) => {
+  const openDiscover = useCallback((profileId?: string, isSyntheticTarget = false) => {
     setSelectedProfileId(profileId ?? null);
+    setSelectedProfileIsSynthetic(isSyntheticTarget);
     navigateTo('profileDetail');
   }, [navigateTo]);
 
@@ -356,10 +391,14 @@ function AppContent({ googleAuthConfigured, googleAuth, authRecoveryCount }: { g
   const [privacySettingsLoading, setPrivacySettingsLoading] = useState(false);
   const [privacySettingsError, setPrivacySettingsError] = useState('');
   const [pendingDiscoverySearch, setPendingDiscoverySearch] = useState<DiscoverySearchResultSet | undefined>();
+  const discoverySearchGeneration = useRef(0);
+  const searchResultsGeneration = discoverySearchGeneration.current;
+  const [dashboardFiltersInvoked, setDashboardFiltersInvoked] = useState(false);
   const [nearbyPreferenceCleared, setNearbyPreferenceCleared] = useState(false);
-  const saveDiscoverySearchResults = useCallback((result: DiscoverySearchResultSet | undefined) => {
-    if (!result) return;
+  const saveDiscoverySearchResults = useCallback((result: DiscoverySearchResultSet | undefined, requestGeneration: number) => {
+    if (!result || !shouldAcceptDiscoverySearchResults(requestGeneration, discoverySearchGeneration.current)) return;
     setPendingDiscoverySearch(result);
+    setDashboardFiltersInvoked(false);
     if (result.source === 'nearby') setNearbyPreferenceCleared(false);
   }, []);
   const clearNearbySearch = useCallback(() => {
@@ -367,7 +406,13 @@ function AppContent({ googleAuthConfigured, googleAuth, authRecoveryCount }: { g
     setPendingDiscoverySearch(clearNearbySearchContext);
   }, []);
   const clearActiveDiscoverySearch = useCallback(() => {
+    discoverySearchGeneration.current += 1;
     setPendingDiscoverySearch(undefined);
+    setDashboardFiltersInvoked(false);
+  }, []);
+  const markDashboardFiltersInvoked = useCallback(() => {
+    discoverySearchGeneration.current += 1;
+    setDashboardFiltersInvoked(true);
   }, []);
   const loadPrivacySettings = useCallback(async () => {
     setPrivacySettingsLoading(true);
@@ -491,7 +536,7 @@ function AppContent({ googleAuthConfigured, googleAuth, authRecoveryCount }: { g
     return (
       <ProfileBasicsScreen
         onBack={goBack}
-        initialDetails={onboardingProfile ? { displayName: onboardingProfile.displayName ?? '', genderIdentity: onboardingProfile.genderIdentity as any, interestedIn: onboardingProfile.interestedIn as any } : undefined}
+        initialDetails={onboardingProfile ? { displayName: onboardingProfile.displayName ?? '', genderIdentity: onboardingProfile.genderIdentity as any, sexualOrientation: onboardingProfile.sexualOrientation as any, interestedIn: onboardingProfile.interestedIn as any } : undefined}
         onContinue={async (details) => {
           try {
           const saved = await saveProfileBasics(details);
@@ -571,15 +616,24 @@ function AppContent({ googleAuthConfigured, googleAuth, authRecoveryCount }: { g
   }
 
   if (screen === 'savedProfiles') {
-    return <ChocolateSavedProfilesScreen onBack={goBack} onOpenProfile={openDiscover} />;
+    return <ChocolateSavedProfilesScreen onBack={goBack} onOpenProfile={(profileId, isSyntheticTarget) => openDiscover(profileId, isSyntheticTarget)} />;
   }
 
   if (screen === 'kismat') {
-    return <ChocolateKismatScreen onBack={goBack} previousMode={kismatPreviousMode} />;
+    return <ChocolateKismatScreen onBack={goBack} previousMode={kismatPreviousMode} filters={kismatDiscoveryFilters} />;
   }
 
   if (screen === 'profileDetail') {
-    return <ChocolateProfileExperienceScreen key={selectedProfileId ?? 'missing-profile'} mode="other" targetId={selectedProfileId ?? undefined} onBack={goBack} />;
+    return <ChocolateProfileExperienceScreen
+      key={selectedProfileId ?? 'missing-profile'}
+      mode="other"
+      targetId={selectedProfileId ?? undefined}
+      isSyntheticTarget={selectedProfileIsSynthetic}
+      onBack={goBack}
+      onProfileRemovedFromDiscovery={(profileId) => {
+        setPassedDiscoveryProfileIds(current => current.includes(profileId) ? current : [...current, profileId]);
+      }}
+    />;
   }
 
   if (screen === 'discover') {
@@ -599,19 +653,51 @@ function AppContent({ googleAuthConfigured, googleAuth, authRecoveryCount }: { g
   }
 
   if (screen === 'userDashboard') {
+    if (!dashboardFiltersReady) {
+      return (
+        <View style={{ flex: 1, backgroundColor: '#160D08', justifyContent: 'center', alignItems: 'center', padding: 24 }}>
+          {dashboardFiltersRestoreFailed ? (
+            <Pressable onPress={() => { void restoreDashboardFilters(); }} accessibilityRole="button">
+              <RNText style={{ color: '#FFF0DF', textAlign: 'center' }}>Unable to restore discovery filters. Tap to retry.</RNText>
+            </Pressable>
+          ) : <ActivityIndicator color="#D5B58C" />}
+        </View>
+      );
+    }
     return (
       <ChocolateUserDashboardScreen
         onLogout={() => {
           void logout().finally(() => {
+            dashboardFilterWriteQueue.current = dashboardFilterWriteQueue.current
+              .catch(() => undefined)
+              .then(() => clearDashboardDiscoveryFilters(AsyncStorage));
             screenHistory.current = [];
+            setDashboardDiscoveryFilters({});
+            setKismatDiscoveryFilters({});
+            setPassedDiscoveryProfileIds([]);
+            setResumeSocialPanel(null);
+            setSavedProfilesScrollPosition(0);
+            setSelectedProfileId(null);
+            setSelectedProfileIsSynthetic(false);
             setScreen('landing');
           });
         }}
         onOpenNearby={() => navigateTo('nearby')}
         onOpenKismat={openKismat}
+        activeDiscoveryFilters={dashboardDiscoveryFilters}
+        onDiscoveryFiltersChange={applyDashboardDiscoveryFilters}
         onDiscoveryModeChange={setActiveDiscoveryMode}
         onOpenProfile={() => navigateTo('myProfile')}
-        onOpenOtherProfile={(profileId) => openDiscover(profileId)}
+        onOpenOtherProfile={(profileId, isSyntheticTarget) => openDiscover(profileId, isSyntheticTarget)}
+        onOpenSavedProfile={(profileId, isSyntheticTarget) => {
+          setResumeSocialPanel('savedProfiles');
+          openDiscover(profileId, isSyntheticTarget);
+        }}
+        resumeSocialPanel={resumeSocialPanel}
+        onSocialPanelResumeConsumed={() => setResumeSocialPanel(null)}
+        savedProfilesScrollPosition={savedProfilesScrollPosition}
+        onSavedProfilesScrollPositionChange={setSavedProfilesScrollPosition}
+        passedProfileIds={passedDiscoveryProfileIds}
         onOpenSavedProfiles={() => navigateTo('savedProfiles')}
         onOpenLocationSearch={() => navigateTo('locationSearch')}
         onOpenPrivacyLock={openPrivacySettings}
@@ -619,9 +705,10 @@ function AppContent({ googleAuthConfigured, googleAuth, authRecoveryCount }: { g
           setActiveDashboardFilter(filterType);
           navigateTo('dashboardFilter');
         }}
+        onDashboardFiltersInvoked={markDashboardFiltersInvoked}
         activeDiscoveryMode={activeDiscoveryMode}
         activeSearchIntent={activeSearchIntent}
-        initialDiscoverySearch={pendingDiscoverySearch}
+        initialDiscoverySearch={dashboardFiltersInvoked ? undefined : pendingDiscoverySearch}
         onReturnToNormalFeed={clearActiveDiscoverySearch}
         isVideoReviewer={isVideoReviewer}
         videoReviewPending={videoReviewPending}
@@ -688,7 +775,7 @@ function AppContent({ googleAuthConfigured, googleAuth, authRecoveryCount }: { g
   if (screen === 'nearby') {
     return <NearbyScreen
       onBack={goBack}
-      onResults={saveDiscoverySearchResults}
+      onResults={(result) => saveDiscoverySearchResults(result, searchResultsGeneration)}
       onClearNearbySearch={clearNearbySearch}
       activeSearch={pendingDiscoverySearch}
       nearbyPreferenceCleared={nearbyPreferenceCleared}
@@ -696,7 +783,7 @@ function AppContent({ googleAuthConfigured, googleAuth, authRecoveryCount }: { g
   }
 
   if (screen === 'locationSearch') {
-    return <LocationSearchScreen onBack={goBack} onResults={saveDiscoverySearchResults} activeSearch={pendingDiscoverySearch} />;
+    return <LocationSearchScreen onBack={goBack} onResults={(result) => saveDiscoverySearchResults(result, searchResultsGeneration)} activeSearch={pendingDiscoverySearch} />;
   }
 
   if (screen === 'privacyLock') {

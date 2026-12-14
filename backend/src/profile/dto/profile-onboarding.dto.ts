@@ -2,6 +2,7 @@ import { ArrayMaxSize, ArrayUnique, IsArray, IsIn, IsOptional, IsString, MaxLeng
 
 export const GENDERS = ['Woman', 'Man', 'Non-binary', 'Genderqueer', 'Another identity'] as const;
 export const MEETING = ['Women', 'Men', 'Non-binary People', 'Everyone', 'Prefer not to say'] as const;
+export const SEXUAL_ORIENTATIONS = ['HETEROSEXUAL', 'GAY', 'LESBIAN', 'BISEXUAL', 'PANSEXUAL', 'ASEXUAL', 'QUEER', 'QUESTIONING', 'ANOTHER', 'PREFER_NOT_TO_SAY'] as const;
 export const LANGUAGES = ['English', 'Hindi', 'Bengali', 'Tamil', 'Telugu', 'Marathi', 'Gujarati', 'Kannada', 'Urdu', 'Other'] as const;
 export const PROMPTS = ['A little thing that makes me happy...', 'My ideal weekend looks like...', "Something I'd love to share with someone..."] as const;
 export const INTERESTS = ['Music', 'Travel', 'Fitness', 'Food', 'Movies', 'Books', 'Art', 'Gaming', 'Nature', 'Technology', 'Pets', 'Spirituality'] as const;
@@ -12,6 +13,7 @@ export const CONVERSATION_STYLES = ['Deep conversations', 'Playful banter', 'Spo
 export class UpdateBasicsDto {
   @IsOptional() @IsString() @MinLength(1) @MaxLength(30) displayName?: string;
   @IsOptional() @IsIn(GENDERS) genderIdentity?: typeof GENDERS[number] | null;
+  @IsOptional() @IsIn(SEXUAL_ORIENTATIONS) sexualOrientation?: typeof SEXUAL_ORIENTATIONS[number] | null;
   @IsOptional() @IsArray() @ArrayUnique() @IsIn(MEETING, { each: true }) interestedIn?: typeof MEETING[number][];
 }
 export class UpdateStoryDto {

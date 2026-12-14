@@ -22,6 +22,8 @@ import { MediaStorageService } from './media-storage.service.js';
 import { VERIFICATION_ANALYSIS_PROVIDER } from './verification-analysis.provider.js';
 import type { VerificationAnalysisProvider } from './verification-analysis.provider.js';
 import { DiscoveryPrivacyService } from '../discovery/discovery-privacy.service.js';
+import { isAuthorizedSyntheticProfileViewer } from '../discovery/synthetic-profile-authorization.js';
+import { SUPPORTED_SYNTHETIC_IMPORT_BATCH_ID, SYNTHETIC_BATCH_IMPORT_CAPABILITY } from './synthetic-batch-import.capability.js';
 
 const DELETION_GRACE_MS = 7 * 24 * 60 * 60 * 1000;
 const CHALLENGE_ACTIONS = [
@@ -67,6 +69,41 @@ export class MediaService {
     challengeToken?: string;
   }) {
     await this.assertActiveUser(userId);
+    return this.reserveUploadCore(userId, input);
+  }
+
+  /**
+   * Internal-only reservation path for the trusted synthetic batch importer.
+   * It is intentionally not bound to an HTTP route. The capability must be the
+   * in-process symbol and the owner/profile/batch tuple is revalidated in DB.
+   */
+  async reserveSyntheticBatchUpload(capability: symbol, userId: string, batchId: string, input: {
+    mediaType: MediaType;
+    contentLength: number;
+    reservationId: string;
+    assetId: string;
+  }) {
+    if (capability !== SYNTHETIC_BATCH_IMPORT_CAPABILITY || batchId !== SUPPORTED_SYNTHETIC_IMPORT_BATCH_ID) {
+      throw new ForbiddenException('Synthetic batch media import is not authorized.');
+    }
+    const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+    if (!uuid.test(input.reservationId) || !uuid.test(input.assetId)) throw new BadRequestException('Synthetic batch upload identifiers are invalid.');
+    const account = await this.prisma.user.findUnique({
+      where: { id: userId },
+      select: { accountStatus: true, isSynthetic: true, syntheticBatchId: true, profile: { select: { userId: true } } },
+    });
+    if (account?.accountStatus !== 'ACTIVE' || account.isSynthetic !== true || account.syntheticBatchId !== batchId || account.profile?.userId !== userId) {
+      throw new ForbiddenException('Synthetic batch media import is not authorized.');
+    }
+    return this.reserveUploadCore(userId, input, batchId, { reservationId: input.reservationId, assetId: input.assetId });
+  }
+
+  private async reserveUploadCore(userId: string, input: {
+    mediaType: MediaType;
+    contentLength: number;
+    verificationSessionId?: string;
+    challengeToken?: string;
+  }, syntheticImportBatchId?: string, identifiers?: { reservationId: string; assetId: string }) {
     if (!Number.isSafeInteger(input.contentLength) || input.contentLength < 1 || input.contentLength > this.settings.maxUploadBytes) {
       throw new BadRequestException('Upload size is outside the configured limit.');
     }
@@ -78,19 +115,38 @@ export class MediaService {
     // Reclaim expired attempts before the quota check so retries do not depend on
     // the periodic worker having run first.
     await this.cleanupExpiredUploadsForUser(userId);
-    const reservationId = randomUUID();
-    const assetId = randomUUID();
+    const reservationId = identifiers?.reservationId ?? randomUUID();
+    const assetId = identifiers?.assetId ?? randomUUID();
     const keyPrefix = isInterview ? 'videos' : 'photos';
     const extension = isInterview ? 'mp4' : 'webp';
     const storageKey = `${keyPrefix}/${userId}/${randomUUID()}.${extension}`;
     const expiresAt = new Date(Date.now() + this.settings.reservationTtlMs);
 
-    await this.prisma.$transaction(async (tx) => {
+    const existingReservation = await this.prisma.$transaction(async (tx) => {
       // Serialize reservations per owner so simultaneous requests cannot bypass the
       // one-pending-submission rule.
       await tx.$queryRaw`SELECT "id" FROM "User" WHERE "id" = ${userId}::uuid FOR UPDATE`;
-      const account = await tx.user.findUnique({ where: { id: userId }, select: { accountStatus: true } });
+      const account = await tx.user.findUnique({ where: { id: userId }, select: { accountStatus: true, isSynthetic: true, syntheticBatchId: true } });
       if (!account || account.accountStatus !== 'ACTIVE') throw new ForbiddenException('Account is unavailable for uploads.');
+      if (syntheticImportBatchId
+        ? (!account.isSynthetic || account.syntheticBatchId !== syntheticImportBatchId || !(await tx.profile.findUnique({ where: { userId }, select: { userId: true } })))
+        : account.isSynthetic) {
+        throw new ForbiddenException('Synthetic batch media import is not authorized.');
+      }
+      if (identifiers) {
+        const existing = await tx.mediaStorageReservation.findUnique({ where: { id: reservationId }, include: { mediaAsset: true } });
+        if (existing) {
+          if (existing.userId !== userId || existing.mediaType !== input.mediaType || !existing.mediaAsset
+            || existing.mediaAsset.id !== assetId || existing.mediaAsset.userId !== userId
+            || existing.mediaAsset.originalSizeBytes !== BigInt(input.contentLength)) {
+            throw new ConflictException('Synthetic batch upload identifier is already bound to different media.');
+          }
+          if (!['ACTIVE', 'RECEIVING', 'COMMITTED'].includes(existing.status)) {
+            throw new ConflictException('Synthetic batch upload reservation is terminal; use a new checkpoint attempt.');
+          }
+          return existing;
+        }
+      }
       if (isInterview) {
         const pending = await tx.humanVerification.findFirst({
           where: { userId, status: { in: ['PENDING', 'MANUAL_REVIEW'] } }, select: { id: true },
@@ -143,9 +199,15 @@ export class MediaService {
         });
         if (consumed.count !== 1) throw new BadRequestException('Verification session has already been used.');
       }
+      return null;
     });
 
-    return { reservationId, assetId, expiresAt, uploadPath: `/media/storage-reservations/${reservationId}/content` };
+    return {
+      reservationId,
+      assetId: existingReservation?.mediaAsset?.id ?? assetId,
+      expiresAt: existingReservation?.expiresAt ?? expiresAt,
+      uploadPath: `/media/storage-reservations/${reservationId}/content`,
+    };
   }
 
   async receiveUpload(userId: string, reservationId: string, contentLength: number | undefined, input: Readable) {
@@ -215,9 +277,10 @@ export class MediaService {
   }
 
   async getPrivateMedia(userId: string, assetId: string) {
-    const asset = await this.prisma.mediaAsset.findUnique({ where: { id: assetId } });
+    const asset = await this.prisma.mediaAsset.findUnique({ where: { id: assetId }, include: { owner: { select: { isSynthetic: true } } } });
     if (!asset || asset.processingStatus !== MediaProcessingStatus.READY) throw new NotFoundException('Media was not found.');
     const isOwner = asset.userId === userId;
+    if (asset.owner?.isSynthetic && !isAuthorizedSyntheticProfileViewer(userId)) throw new NotFoundException('Media was not found.');
     const isReviewer = asset.type === MediaType.AGE_INTERVIEW_VIDEO && this.isReviewer(userId);
     if (!isOwner && !isReviewer) throw new ForbiddenException('You cannot access this media.');
     return {
@@ -227,8 +290,11 @@ export class MediaService {
     };
   }
 
-  async getDiscoveryProfilePhoto(viewerId: string, ownerId: string, assetId: string) {
-    if (!await this.discoveryPrivacy.canAccessProfile(viewerId, ownerId)) throw new NotFoundException('Media was not found.');
+  async getDiscoveryProfilePhoto(viewerId: string, ownerId: string, assetId: string, selectedGenders?: readonly string[], genderFilterApplied = false) {
+    const canAccess = genderFilterApplied
+      ? await this.discoveryPrivacy.canAccessProfile(viewerId, ownerId, selectedGenders, true)
+      : await this.discoveryPrivacy.canAccessProfile(viewerId, ownerId, selectedGenders);
+    if (!canAccess) throw new NotFoundException('Media was not found.');
     const asset = await this.prisma.mediaAsset.findFirst({
       where: { id: assetId, userId: ownerId, type: MediaType.PROFILE_PHOTO, processingStatus: MediaProcessingStatus.READY,
         profilePhoto: { is: { userId: ownerId } } },
@@ -717,9 +783,10 @@ export class MediaService {
   }
 
   private async assertActiveUser(userId: string): Promise<void> {
-    const user = await this.prisma.user.findUnique({ where: { id: userId }, select: { accountStatus: true } });
+    const user = await this.prisma.user.findUnique({ where: { id: userId }, select: { accountStatus: true, isSynthetic: true } });
     if (!user) throw new UnauthorizedException('Account is unavailable.');
     if (user.accountStatus !== 'ACTIVE') throw new ForbiddenException('Account deletion is pending.');
+    if (user.isSynthetic) throw new ForbiddenException('Synthetic accounts cannot create media.');
   }
 
   private isReviewer(userId: string): boolean {

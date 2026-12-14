@@ -6,10 +6,18 @@ import * as ImagePicker from 'expo-image-picker';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Text } from '../../components/Text';
 import { AuthenticatedProfilePhoto } from '../../components/AuthenticatedProfilePhoto';
+import { CompatibilityBreakdown } from '../components/CompatibilityPresentation';
 import { ChocolatePieceIcon } from '../components/ChocolatePieceIcon';
-import { attachProfilePhoto, blockDiscoveryProfile, getBlockedDiscoveryProfiles, getDatingIntents, getDiscoveryModes, getDiscoveryPhotoUrl, getDiscoveryProfile, getOnboardingProfile, getVideoAccessHeaders, recordProfileAction, removeProfilePhoto, removeSavedDiscoveryProfile, reorderProfilePhotos, reportDiscoveryProfile, saveDatingIntents, saveDiscoveryModes, saveDiscoveryProfile, saveProfileBasics, saveProfileChemistry, saveProfileStory, setMainProfilePhoto, unblockDiscoveryProfile, uploadMedia, type BlockedDiscoveryUser, type DatingIntent, type DiscoveryMode, type DiscoveryProfileDetail, type OnboardingProfile, type SavedProfilePhoto } from '../../auth-api';
+import { requestDiscoveryRemovalConfirmation } from '../../discovery-removal';
+import { attachProfilePhoto, blockDiscoveryProfile, getBlockedDiscoveryProfiles, getDatingIntents, getDiscoveryModes, getDiscoveryPhotoUrl, getDiscoveryProfile, getOnboardingProfile, getVideoAccessHeaders, recordProfileAction, removeProfilePhoto, removeSavedDiscoveryProfile, reorderProfilePhotos, reportDiscoveryProfile, saveDatingIntents, saveDiscoveryModes, saveDiscoveryProfile, saveProfileBasics, saveProfileChemistry, saveProfileStory, setMainProfilePhoto, unblockDiscoveryProfile, updateDiscoveryPrivacy, uploadMedia, type BlockedDiscoveryUser, type DatingIntent, type DiscoveryMode, type DiscoveryProfileDetail, type OnboardingProfile, type SavedProfilePhoto, type SexualOrientation } from '../../auth-api';
 
-type Props = { mode: 'mine' | 'other'; targetId?: string; onBack: () => void };
+type Props = {
+  mode: 'mine' | 'other';
+  targetId?: string;
+  isSyntheticTarget?: boolean;
+  onBack: () => void;
+  onProfileRemovedFromDiscovery?: (profileId: string) => void;
+};
 type OwnerProfile = OnboardingProfile & { age?: number | null };
 const CREAM = '#FFF0DF';
 const GOLD = '#F8DCC6';
@@ -28,10 +36,17 @@ const MODE_OPTIONS: { value: DiscoveryMode; label: string }[] = [
   { value: 'algorithmic', label: 'Algorithmic Recommendations' }, { value: 'browse', label: 'Self Search / Browse' },
   { value: 'kismat', label: 'KISMAT' },
 ];
+const ORIENTATION_OPTIONS: { value: SexualOrientation; label: string }[] = [
+  { value: 'HETEROSEXUAL', label: 'Straight / Heterosexual' }, { value: 'GAY', label: 'Gay' },
+  { value: 'LESBIAN', label: 'Lesbian' }, { value: 'BISEXUAL', label: 'Bisexual' },
+  { value: 'PANSEXUAL', label: 'Pansexual' }, { value: 'ASEXUAL', label: 'Asexual' },
+  { value: 'QUEER', label: 'Queer' }, { value: 'QUESTIONING', label: 'Questioning' },
+  { value: 'ANOTHER', label: 'Another orientation' }, { value: 'PREFER_NOT_TO_SAY', label: 'Prefer not to say' },
+];
 const blankOwner = (): OwnerProfile => ({ displayName: null, age: null, genderIdentity: null, interestedIn: [], bio: null, selectedPrompt: null, promptAnswer: null, languages: [], interests: [], lifestyles: [], values: [], conversationStyles: [], photos: [], completed: false });
 const split = (value: string) => [...new Set(value.split(',').map(item => item.trim()).filter(Boolean))];
 
-export function ChocolateProfileExperienceScreen({ mode, targetId, onBack }: Props) {
+export function ChocolateProfileExperienceScreen({ mode, targetId, isSyntheticTarget = false, onBack, onProfileRemovedFromDiscovery }: Props) {
   const mine = mode === 'mine';
   const [owner, setOwner] = useState<OwnerProfile>(blankOwner);
   const [detail, setDetail] = useState<DiscoveryProfileDetail | null>(null);
@@ -45,6 +60,8 @@ export function ChocolateProfileExperienceScreen({ mode, targetId, onBack }: Pro
   const [edit, setEdit] = useState(false);
   const [displayName, setDisplayName] = useState('');
   const [genderIdentity, setGenderIdentity] = useState('');
+  const [sexualOrientation, setSexualOrientation] = useState<SexualOrientation | null>(null);
+  const [showSexualOrientation, setShowSexualOrientation] = useState(false);
   const [interestedIn, setInterestedIn] = useState('');
   const [bio, setBio] = useState('');
   const [prompt, setPrompt] = useState('');
@@ -69,7 +86,7 @@ export function ChocolateProfileExperienceScreen({ mode, targetId, onBack }: Pro
       if (mine) {
         const [profile, dating, discovery] = await Promise.all([getOnboardingProfile(), getDatingIntents(), getDiscoveryModes()]);
         setOwner(profile); setIntents(dating.intents); setModes(discovery.mode ? [discovery.mode] : []);
-        setDisplayName(profile.displayName ?? ''); setGenderIdentity(profile.genderIdentity ?? ''); setInterestedIn(profile.interestedIn.join(', '));
+        setDisplayName(profile.displayName ?? ''); setGenderIdentity(profile.genderIdentity ?? ''); setSexualOrientation(profile.sexualOrientation ?? null); setShowSexualOrientation(profile.showSexualOrientation ?? false); setInterestedIn(profile.interestedIn.join(', '));
         const actualLanguages = profile.storedLanguages ?? profile.languages;
         setBio(profile.bio ?? ''); setPrompt(profile.selectedPrompt ?? ''); setPromptAnswer(profile.promptAnswer ?? ''); setLanguages(actualLanguages.join(', '));
         setInterests(profile.interests.join(', ')); setLifestyles(profile.lifestyles.join(', ')); setValues(profile.values.join(', '));
@@ -96,9 +113,13 @@ export function ChocolateProfileExperienceScreen({ mode, targetId, onBack }: Pro
     setBusy(true);
     try {
       if (section === 'basics') {
-        const basics: Parameters<typeof saveProfileBasics>[0] = { genderIdentity: genderIdentity.trim() || null, interestedIn: split(interestedIn) };
-        if (displayName.trim()) basics.displayName = displayName.trim();
-        await saveProfileBasics(basics);
+        const basics: Parameters<typeof saveProfileBasics>[0] = {};
+        if (displayName.trim() !== (owner.displayName ?? '')) basics.displayName = displayName.trim() || undefined;
+        if ((genderIdentity.trim() || null) !== owner.genderIdentity) basics.genderIdentity = genderIdentity.trim() || null;
+        if (sexualOrientation !== (owner.sexualOrientation ?? null)) basics.sexualOrientation = sexualOrientation;
+        if (JSON.stringify(split(interestedIn)) !== JSON.stringify(owner.interestedIn)) basics.interestedIn = split(interestedIn);
+        if (Object.keys(basics).length) await saveProfileBasics(basics);
+        if (showSexualOrientation !== (owner.showSexualOrientation ?? false)) await updateDiscoveryPrivacy({ showSexualOrientation });
       }
       if (section === 'story') {
         const story: Parameters<typeof saveProfileStory>[0] = { selectedPrompt: prompt || null, promptAnswer: prompt ? promptAnswer.trim() || null : null };
@@ -200,6 +221,34 @@ export function ChocolateProfileExperienceScreen({ mode, targetId, onBack }: Pro
     finally { setBusy(false); }
   };
 
+  const confirmRemoveFromDiscovery = () => {
+    if (!detail || busy) return;
+    requestDiscoveryRemovalConfirmation(
+      (title, message, buttons) => Alert.alert(title, message, buttons),
+      async () => {
+        if (reactionLock.current) throw new Error('Another profile action is in progress.');
+        reactionLock.current = true;
+        setBusy(true);
+        try {
+          await recordProfileAction(detail.id, 'PASS');
+        } finally {
+          reactionLock.current = false;
+          setBusy(false);
+        }
+      },
+      () => {
+        onProfileRemovedFromDiscovery?.(detail.id);
+        onBack();
+      },
+      error => Alert.alert(
+        'Profile not removed',
+        isSyntheticTarget
+          ? 'Synthetic profiles cannot be removed from discovery. No changes were made.'
+          : error instanceof Error ? error.message : 'Please try again.',
+      ),
+    );
+  };
+
   const name = mine ? owner.displayName || 'Your profile' : detail?.name ?? 'Profile';
   const age = mine ? owner.age : detail?.age;
   const photos = mine ? owner.photos.filter(photo => photo.ready).map(photo => ({ uri: photo.uri, isMain: photo.isMain })) : detail?.photos.map(photo => ({ ...photo, uri: getDiscoveryPhotoUrl(photo.uri) })) ?? [];
@@ -228,9 +277,10 @@ export function ChocolateProfileExperienceScreen({ mode, targetId, onBack }: Pro
         <View style={styles.heroText}><Text variant="heading1" color={CREAM}>{name}{age ? `, ${age}` : ''}</Text>{!mine && <Text variant="caption" color={GOLD}>{[detail?.distanceBand, detail?.verified ? 'Verified profile' : null].filter(Boolean).join('  ·  ')}</Text>}</View>
         {photos.length > 1 && <View style={styles.galleryControls}><Pressable onPress={() => setGalleryIndex((galleryIndex - 1 + photos.length) % photos.length)} style={styles.roundButton}><Ionicons name="chevron-back" size={20} color={CREAM} /></Pressable><Text variant="caption" color={CREAM}>{galleryIndex + 1} / {photos.length}</Text><Pressable onPress={() => setGalleryIndex((galleryIndex + 1) % photos.length)} style={styles.roundButton}><Ionicons name="chevron-forward" size={20} color={CREAM} /></Pressable></View>}
       </View>
+      {!mine && <CompatibilityBreakdown result={detail ?? undefined} />}
       {mine && <View style={styles.photoTools}><Text variant="caption" color={GOLD}>{owner.photos.length} of 5 photos · {owner.photos.some(photo => photo.isMain) ? 'Main photo selected' : 'Choose a main photo'}</Text><View style={styles.photoRail}>{owner.photos.map(photo => <Pressable key={photo.id} disabled={photoBusy} onPress={() => managePhoto(photo)}><AuthenticatedProfilePhoto uri={photo.uri} headers={headers} style={[styles.thumb, photo.isMain && styles.thumbMain, photoBusy && styles.disabledPhoto]} /></Pressable>)}{owner.photos.length < 5 && <Pressable disabled={photoBusy} style={[styles.addPhoto, photoBusy && styles.disabledButton]} onPress={() => void addPhoto()}><Ionicons name="add" size={27} color={GOLD} /></Pressable>}</View>{photoBusy ? <View style={styles.photoProgress}><ActivityIndicator size="small" color={GOLD} /><Text variant="caption" color={CREAM}>Working on your photo…</Text></View> : <Text variant="caption" color="#CBB8A5">Tap a photo to make it main or delete it.</Text>}</View>}
       {mine && edit ? <>
-        <View style={styles.section}><Text variant="heading3" color={CREAM}>Basics</Text>{field('DISPLAY NAME', displayName, setDisplayName)}{field('GENDER IDENTITY', genderIdentity, setGenderIdentity)}{field('WHO YOU WANT TO MEET', interestedIn, setInterestedIn)}{saveButton('SAVE BASICS', 'basics')}</View>
+        <View style={styles.section}><Text variant="heading3" color={CREAM}>Basics</Text>{field('DISPLAY NAME', displayName, setDisplayName)}{field('GENDER IDENTITY', genderIdentity, setGenderIdentity)}<Text variant="caption" color={GOLD}>SEXUAL ORIENTATION</Text>{ORIENTATION_OPTIONS.map(option => { const selected = sexualOrientation === option.value; return <Pressable key={option.value} accessibilityRole="radio" accessibilityState={{ selected }} onPress={() => setSexualOrientation(selected ? null : option.value)} style={[styles.option, selected && styles.optionSelected, busy && styles.disabledButton]}><Ionicons name={selected ? 'radio-button-on' : 'radio-button-off'} size={19} color={selected ? GOLD : '#CBB8A5'} /><Text variant="bodySmall" color={CREAM}>{option.label}</Text></Pressable>; })}<Pressable accessibilityRole="switch" accessibilityState={{ checked: showSexualOrientation }} onPress={() => setShowSexualOrientation(value => !value)} style={styles.option}><Ionicons name={showSexualOrientation ? 'checkbox' : 'square-outline'} size={19} color={GOLD} /><Text variant="bodySmall" color={CREAM}>Show my orientation to people who can view my profile</Text></Pressable><Text variant="caption" color="#CBB8A5">Hidden from other people by default. You can always see it on your profile.</Text>{field('WHO YOU WANT TO MEET', interestedIn, setInterestedIn)}{saveButton('SAVE BASICS', 'basics')}</View>
         <View style={styles.section}><Text variant="heading3" color={CREAM}>Your story</Text>{field('BIOGRAPHY', bio, setBio, true)}<Text variant="caption" color="#CBB8A5">Clear the field to remove your biography.</Text><Text variant="caption" color={GOLD}>PROFILE PROMPT</Text><Pressable style={[styles.option, !prompt && styles.optionSelected]} onPress={() => { setPrompt(''); setPromptAnswer(''); }}><Ionicons name={!prompt ? 'radio-button-on' : 'radio-button-off'} size={19} color={GOLD} /><Text variant="bodySmall" color={CREAM}>No prompt</Text></Pressable>{PROMPT_OPTIONS.map(option => <Pressable key={option} accessibilityRole="radio" accessibilityState={{ selected: prompt === option }} style={[styles.option, prompt === option && styles.optionSelected]} onPress={() => setPrompt(option)}><Ionicons name={prompt === option ? 'radio-button-on' : 'radio-button-off'} size={19} color={GOLD} /><Text variant="bodySmall" color={CREAM}>{option}</Text></Pressable>)}{prompt ? field('PROMPT ANSWER', promptAnswer, setPromptAnswer, true) : null}{field('LANGUAGES', languages, setLanguages)}{saveButton('SAVE STORY', 'story')}</View>
         <View style={styles.section}><Text variant="heading3" color={CREAM}>Interests & lifestyle</Text>{field('INTERESTS', interests, setInterests)}{field('LIFESTYLE', lifestyles, setLifestyles)}{field('VALUES', values, setValues)}{field('CONVERSATION PREFERENCES', conversationStyles, setConversationStyles)}{saveButton('SAVE PROFILE DETAILS', 'chemistry')}</View>
         {selectableOptions('Dating intentions', INTENT_OPTIONS, intents as DatingIntent[], toggleIntent, 'intents')}
@@ -238,6 +288,7 @@ export function ChocolateProfileExperienceScreen({ mode, targetId, onBack }: Pro
       </> : <>
         {mine && <View style={styles.section}><Text variant="caption" color={GOLD}>PROFILE STATUS</Text><Text variant="heading3" color={CREAM}>{owner.completed ? 'Profile complete' : 'Profile in progress'}</Text></View>}
         {mine ? tagSection('Gender identity', owner.genderIdentity ? [owner.genderIdentity] : [], 'person-outline') : tagSection('Gender identity', detail?.genderIdentity ? [detail.genderIdentity] : [], 'person-outline')}
+        {mine ? tagSection('Sexual orientation', owner.sexualOrientation ? [ORIENTATION_OPTIONS.find(item => item.value === owner.sexualOrientation)?.label ?? owner.sexualOrientation] : [], 'heart-circle-outline') : tagSection('Sexual orientation', detail?.sexualOrientation ? [ORIENTATION_OPTIONS.find(item => item.value === detail.sexualOrientation)?.label ?? detail.sexualOrientation] : [], 'heart-circle-outline')}
         {mine ? tagSection('Dating preferences', owner.interestedIn, 'heart-outline') : tagSection('Dating preferences', detail?.interestedIn ?? [], 'heart-outline')}
         {(mine ? owner.bio : detail?.about) ? <View style={styles.section}><Text variant="label" color={GOLD}>ABOUT</Text><Text variant="body" color={CREAM}>{mine ? owner.bio : detail?.about}</Text></View> : null}
         {((mine ? owner.selectedPrompt : detail?.prompt) ?? '') ? <View style={styles.prompt}><Text variant="caption" color={GOLD}>PROMPT</Text><Text variant="heading3" color={CREAM}>{mine ? owner.selectedPrompt : detail?.prompt}</Text>{(mine ? owner.promptAnswer : detail?.promptAnswer) ? <Text variant="body" color={CREAM}>{mine ? owner.promptAnswer : detail?.promptAnswer}</Text> : null}</View> : null}
@@ -251,6 +302,7 @@ export function ChocolateProfileExperienceScreen({ mode, targetId, onBack }: Pro
         {mine && tagSection('Discovery preferences', modes, 'compass-outline')}
         {mine && blockedProfiles.length > 0 && <View style={styles.section}><Text variant="heading3" color={CREAM}>Blocked profiles</Text>{blockedProfiles.map(profile => <View key={profile.id} style={styles.blockRow}><Text variant="bodySmall" color={CREAM}>{profile.name}</Text><Pressable onPress={() => void unblockDiscoveryProfile(profile.id).then(() => setBlockedProfiles(rows => rows.filter(row => row.id !== profile.id))).catch(error => Alert.alert('Unable to unblock', error instanceof Error ? error.message : 'Please try again.'))}><Text variant="label" color={GOLD}>UNBLOCK</Text></Pressable></View>)}</View>}
         {!mine && <View style={styles.actions}><Pressable disabled={busy || detail?.isSaved} style={[styles.primaryButton, detail?.isSaved && styles.disabledButton]} onPress={() => void act('LIKE')}><Ionicons name="heart" size={18} color={ESPRESSO} /><Text variant="label" color={ESPRESSO}>{detail?.isSaved ? 'SAVED' : 'LIKE'}</Text></Pressable><Pressable disabled={busy} style={styles.secondaryButton} onPress={() => void act('CHOCOLATE')}><ChocolatePieceIcon size={22} /><Text variant="label" color={GOLD}>CHOCOLATE</Text></Pressable>{detail?.isSaved && <Pressable disabled={busy} style={styles.secondaryButton} onPress={() => void toggleSave()}><Ionicons name="bookmark-outline" size={18} color={GOLD} /><Text variant="label" color={GOLD}>REMOVE FROM SAVED</Text></Pressable>}<Pressable disabled={busy} style={styles.secondaryButton} onPress={blockProfile}><Ionicons name="ban-outline" size={18} color={GOLD} /><Text variant="label" color={GOLD}>BLOCK</Text></Pressable><Pressable disabled={busy} style={styles.secondaryButton} onPress={() => setReportVisible(true)}><Ionicons name="flag-outline" size={18} color={GOLD} /><Text variant="label" color={GOLD}>REPORT</Text></Pressable></View>}
+        {!mine && detail && <View style={styles.removeDiscoverySection}><Pressable accessibilityRole="button" accessibilityLabel="Remove from Discovery" disabled={busy} style={[styles.secondaryButton, busy && styles.disabledButton]} onPress={confirmRemoveFromDiscovery}><Text variant="label" color={GOLD}>Remove from Discovery</Text></Pressable></View>}
       </>}
     </ScrollView>}
     <Modal visible={reportVisible} transparent animationType="fade" onRequestClose={() => setReportVisible(false)}>
@@ -260,5 +312,5 @@ export function ChocolateProfileExperienceScreen({ mode, targetId, onBack }: Pro
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: ESPRESSO }, header: { minHeight: 58, paddingHorizontal: 18, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', borderBottomWidth: 1, borderBottomColor: '#4A2C20' }, back: { width: 42, height: 42, alignItems: 'flex-start', justifyContent: 'center' }, center: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 26, gap: 16 }, content: { paddingBottom: 40 }, hero: { height: 470, position: 'relative', backgroundColor: '#2B1A12' }, heroImage: { width: '100%', height: '100%' }, noPhoto: { alignItems: 'center', justifyContent: 'center', gap: 10 }, heroShade: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }, heroText: { position: 'absolute', left: 22, right: 22, bottom: 25, gap: 6 }, galleryControls: { position: 'absolute', top: 18, right: 18, flexDirection: 'row', alignItems: 'center', gap: 10 }, roundButton: { width: 38, height: 38, borderRadius: 19, backgroundColor: '#160D08AA', alignItems: 'center', justifyContent: 'center' }, photoTools: { paddingHorizontal: 20, paddingTop: 18, gap: 10 }, photoRail: { flexDirection: 'row', gap: 10, alignItems: 'center' }, thumb: { width: 66, height: 82, borderRadius: 12, borderWidth: 1, borderColor: '#674B37' }, thumbMain: { borderColor: GOLD, borderWidth: 2 }, disabledPhoto: { opacity: 0.45 }, photoProgress: { flexDirection: 'row', alignItems: 'center', gap: 8 }, addPhoto: { width: 56, height: 56, borderRadius: 28, borderWidth: 1, borderColor: GOLD, alignItems: 'center', justifyContent: 'center' }, section: { marginHorizontal: 20, marginTop: 24, padding: 18, gap: 12, borderRadius: 18, borderWidth: 1, borderColor: '#4A2C20', backgroundColor: '#24130D' }, sectionTitle: { flexDirection: 'row', alignItems: 'center', gap: 8 }, tags: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 }, tag: { paddingHorizontal: 12, paddingVertical: 8, borderRadius: 16, borderWidth: 1, borderColor: '#77533B', backgroundColor: '#382116' }, option: { minHeight: 42, paddingHorizontal: 12, flexDirection: 'row', alignItems: 'center', gap: 10, borderRadius: 10, borderWidth: 1, borderColor: '#674B37', backgroundColor: '#2D190F' }, optionSelected: { borderColor: GOLD, backgroundColor: '#3A2418' }, disabledButton: { opacity: 0.55 }, prompt: { marginHorizontal: 20, marginTop: 20, padding: 20, borderLeftWidth: 2, borderLeftColor: GOLD, gap: 8, backgroundColor: '#24130D' }, field: { gap: 6 }, input: { minHeight: 44, borderWidth: 1, borderColor: '#77533B', borderRadius: 10, color: CREAM, paddingHorizontal: 12, paddingVertical: 10, fontFamily: 'Montserrat_400Regular' }, multiline: { minHeight: 90, textAlignVertical: 'top' }, primaryButton: { minHeight: 44, paddingHorizontal: 16, borderRadius: 22, backgroundColor: GOLD, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 }, secondaryButton: { minHeight: 44, paddingHorizontal: 15, borderRadius: 22, borderWidth: 1, borderColor: GOLD, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 }, actions: { marginHorizontal: 20, marginTop: 24, flexDirection: 'row', flexWrap: 'wrap', gap: 10, justifyContent: 'center' }, blockRow: { minHeight: 40, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', borderBottomWidth: 1, borderColor: '#674B37' }, reportBackdrop: { flex: 1, backgroundColor: 'rgba(0,0,0,0.7)', justifyContent: 'center', padding: 20 }, reportCard: { maxHeight: '92%', borderRadius: 18, padding: 18, gap: 10, borderWidth: 1, borderColor: '#77533B', backgroundColor: '#24130D' },
+  screen: { flex: 1, backgroundColor: ESPRESSO }, header: { minHeight: 58, paddingHorizontal: 18, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', borderBottomWidth: 1, borderBottomColor: '#4A2C20' }, back: { width: 42, height: 42, alignItems: 'flex-start', justifyContent: 'center' }, center: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 26, gap: 16 }, content: { paddingBottom: 40 }, hero: { height: 470, position: 'relative', backgroundColor: '#2B1A12' }, heroImage: { width: '100%', height: '100%' }, noPhoto: { alignItems: 'center', justifyContent: 'center', gap: 10 }, heroShade: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }, heroText: { position: 'absolute', left: 22, right: 22, bottom: 25, gap: 6 }, galleryControls: { position: 'absolute', top: 18, right: 18, flexDirection: 'row', alignItems: 'center', gap: 10 }, roundButton: { width: 38, height: 38, borderRadius: 19, backgroundColor: '#160D08AA', alignItems: 'center', justifyContent: 'center' }, photoTools: { paddingHorizontal: 20, paddingTop: 18, gap: 10 }, photoRail: { flexDirection: 'row', gap: 10, alignItems: 'center' }, thumb: { width: 66, height: 82, borderRadius: 12, borderWidth: 1, borderColor: '#674B37' }, thumbMain: { borderColor: GOLD, borderWidth: 2 }, disabledPhoto: { opacity: 0.45 }, photoProgress: { flexDirection: 'row', alignItems: 'center', gap: 8 }, addPhoto: { width: 56, height: 56, borderRadius: 28, borderWidth: 1, borderColor: GOLD, alignItems: 'center', justifyContent: 'center' }, section: { marginHorizontal: 20, marginTop: 24, padding: 18, gap: 12, borderRadius: 18, borderWidth: 1, borderColor: '#4A2C20', backgroundColor: '#24130D' }, sectionTitle: { flexDirection: 'row', alignItems: 'center', gap: 8 }, tags: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 }, tag: { paddingHorizontal: 12, paddingVertical: 8, borderRadius: 16, borderWidth: 1, borderColor: '#77533B', backgroundColor: '#382116' }, option: { minHeight: 42, paddingHorizontal: 12, flexDirection: 'row', alignItems: 'center', gap: 10, borderRadius: 10, borderWidth: 1, borderColor: '#674B37', backgroundColor: '#2D190F' }, optionSelected: { borderColor: GOLD, backgroundColor: '#3A2418' }, disabledButton: { opacity: 0.55 }, prompt: { marginHorizontal: 20, marginTop: 20, padding: 20, borderLeftWidth: 2, borderLeftColor: GOLD, gap: 8, backgroundColor: '#24130D' }, field: { gap: 6 }, input: { minHeight: 44, borderWidth: 1, borderColor: '#77533B', borderRadius: 10, color: CREAM, paddingHorizontal: 12, paddingVertical: 10, fontFamily: 'Montserrat_400Regular' }, multiline: { minHeight: 90, textAlignVertical: 'top' }, primaryButton: { minHeight: 44, paddingHorizontal: 16, borderRadius: 22, backgroundColor: GOLD, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 }, secondaryButton: { minHeight: 44, paddingHorizontal: 15, borderRadius: 22, borderWidth: 1, borderColor: GOLD, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 }, actions: { marginHorizontal: 20, marginTop: 24, flexDirection: 'row', flexWrap: 'wrap', gap: 10, justifyContent: 'center' }, removeDiscoverySection: { marginHorizontal: 20, marginTop: 12 }, blockRow: { minHeight: 40, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', borderBottomWidth: 1, borderColor: '#674B37' }, reportBackdrop: { flex: 1, backgroundColor: 'rgba(0,0,0,0.7)', justifyContent: 'center', padding: 20 }, reportCard: { maxHeight: '92%', borderRadius: 18, padding: 18, gap: 10, borderWidth: 1, borderColor: '#77533B', backgroundColor: '#24130D' },
 });

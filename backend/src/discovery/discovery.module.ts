@@ -7,6 +7,7 @@ import { DiscoveryPrivacyService } from './discovery-privacy.service.js';
 import { DiscoveryService } from './discovery.service.js';
 import { DiscoveryRateLimitGuard } from './discovery-rate-limit.guard.js';
 import { DiscoveryRateLimitService } from './discovery-rate-limit.service.js';
+import { ProfileCompatibilityService } from './profile-compatibility.service.js';
 
-@Module({ imports: [AuthModule, PrismaModule], controllers: [DiscoveryController], providers: [JwtAuthGuard, DiscoveryRateLimitGuard, DiscoveryRateLimitService, DiscoveryService, DiscoveryPrivacyService], exports: [DiscoveryPrivacyService, DiscoveryService] })
+@Module({ imports: [AuthModule, PrismaModule], controllers: [DiscoveryController], providers: [JwtAuthGuard, DiscoveryRateLimitGuard, DiscoveryRateLimitService, DiscoveryService, DiscoveryPrivacyService, ProfileCompatibilityService], exports: [DiscoveryPrivacyService, DiscoveryService, ProfileCompatibilityService] })
 export class DiscoveryModule {}

@@ -7,7 +7,7 @@ import api from './auth-api.ts?raw';
 
 describe('Like and Chocolate profile interaction wiring', () => {
   it('uses Like for a private saved profile and Chocolate as a separate pending action', () => {
-    expect(dashboard).toContain("action: 'LIKE' | 'CHOCOLATE' | 'PASS' | 'VIEW'");
+    expect(dashboard).toContain("action: 'LIKE' | 'CHOCOLATE' | 'VIEW'");
     expect(dashboard).toContain("if (action === 'LIKE')");
     expect(dashboard).toContain('setSavedProfiles(current => current.includes(profile.id) ? current : [...current, profile.id])');
     expect(dashboard).toContain("if (action === 'CHOCOLATE')");

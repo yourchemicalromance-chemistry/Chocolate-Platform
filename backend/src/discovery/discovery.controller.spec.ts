@@ -27,7 +27,7 @@ describe('DiscoveryController authenticated ownership', () => {
     const request = { user: { id: 'authenticated-user-id' } } as never;
     const input = Object.assign(new DirectUserSearchDto(), { query: '+91 98765 43210', userId: 'other-user-id' });
     await expect(controller.directSearch(request, input)).resolves.toEqual([]);
-    expect(service.directSearch).toHaveBeenCalledExactlyOnceWith('authenticated-user-id', '+91 98765 43210');
+    expect(service.directSearch).toHaveBeenCalledExactlyOnceWith('authenticated-user-id', '+91 98765 43210', undefined);
   });
 
   it('applies the JWT guard at controller scope', () => {

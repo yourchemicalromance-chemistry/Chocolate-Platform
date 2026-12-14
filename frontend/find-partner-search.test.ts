@@ -12,10 +12,11 @@ describe('Find Your Partner search bar', () => {
 
   it('keeps the Dashboard discovery filters accessible outside the search bar', () => {
     expect(dashboard).toContain('accessibilityLabel="Dashboard discovery filters"');
-    expect(dashboard).toContain('setFilterVisible(true)');
-    expect(dashboard).toContain('<Modal visible={filterVisible}');
+    expect(dashboard).toContain('setFilterVisible(visible => !visible)');
+    expect(dashboard).toContain('filterVisible && (');
+    expect(dashboard).not.toContain('<Modal visible={filterVisible}');
     expect(dashboard).toContain('MIN AGE');
-    expect(dashboard).toContain('GENDER IDENTITY');
+    expect(dashboard).not.toContain('GENDER IDENTITY');
   });
 
   it('routes Find Your Partner searches through direct search and not the discovery feed', () => {

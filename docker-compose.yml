@@ -70,10 +70,6 @@ services:
       - chocolate_api
 
 volumes:
-  # Retained for existing local MySQL data; no service mounts these volumes.
-  mysql_data:
-  mysql_data_recovery:
-    name: chocolate_mysql_data_recovery
   redis_data:
 
 networks:

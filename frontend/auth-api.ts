@@ -173,9 +173,19 @@ export function saveDiscoveryModes(mode: DiscoveryMode): Promise<{ mode: Discove
   return authenticatedRequest('/profile/discovery-modes', { method: 'PUT', body: JSON.stringify({ mode }) });
 }
 
-export type DiscoveryProfile = { id: string; name: string; age: number; distanceKm: number | null; distanceBand: string | null; location: string; profession: string; interests: string; about: string; image: string; online: boolean; isSaved: boolean; verified?: boolean; cardMarker?: 'Ⓢ' };
+export type CompatibilityDimensionKey = 'interests' | 'lifestyle' | 'values' | 'conversationStyles' | 'languages';
+export type CompatibilityDimensionResult = { percentage: number | null; status: 'available' | 'insufficient_information' };
+export type DiscoveryCompatibility = {
+  compatibilityPercentage?: number | null;
+  compatibilityStatus?: 'available' | 'insufficient_information';
+  compatibilityDimensions?: Partial<Record<CompatibilityDimensionKey, CompatibilityDimensionResult>>;
+  dimensionCoverage?: { availableDimensions: number; totalDimensions: 5; percentage: number };
+  evidenceCoveragePercentage?: number;
+  scoreVersion?: 'profile-v1';
+};
+export type DiscoveryProfile = { id: string; name: string; age: number; distanceKm: number | null; distanceBand: string | null; location: string; profession: string; interests: string; about: string; image: string; online: boolean; isSaved: boolean; verified?: boolean; cardMarker?: 'Ⓢ' } & DiscoveryCompatibility;
 export type DiscoveryProfileDetail = DiscoveryProfile & {
-  genderIdentity: string | null; interestedIn: string[]; prompt: string | null; promptAnswer?: string | null; languages: string[];
+  genderIdentity: string | null; sexualOrientation?: SexualOrientation | null; interestedIn: string[]; prompt: string | null; promptAnswer?: string | null; languages: string[];
   lifestyles: string[]; values: string[]; conversationStyles: string[]; datingIntents: DatingIntent[];
   photos: { uri: string; isMain: boolean }[]; verified: boolean;
 };
@@ -185,11 +195,39 @@ export type DiscoveryNotification = { id: string; type: string; read: boolean; c
 export type BlockedDiscoveryUser = { id: string; name: string; createdAt: string };
 export type ModerationReport = { id: string; category: string; description: string | null; status: string; createdAt: string; reportedId: string; reporterId: string };
 export type DiscoveryAreaExclusionZone = { id: string; areaLabel: string | null; latitude: number | null; longitude: number | null; radiusKm: number };
-export type DiscoveryPrivacySettings = { contactLockEnabled: boolean; neighbourhoodLockEnabled: boolean; areaExclusionEnabled: boolean; undiscoverableEnabled: boolean; excludedArea: string | null; areaExclusionZones: DiscoveryAreaExclusionZone[] };
+export type DiscoveryPrivacySettings = { contactLockEnabled: boolean; neighbourhoodLockEnabled: boolean; areaExclusionEnabled: boolean; undiscoverableEnabled: boolean; showSexualOrientation?: boolean; excludedArea: string | null; areaExclusionZones: DiscoveryAreaExclusionZone[] };
 export type DiscoveryAreaExclusionZoneInput = { id?: string; areaLabel?: string | null; latitude?: number | null; longitude?: number | null; radiusKm: number };
-export type DiscoveryFeedFilters = { minAge?: number; maxAge?: number; genderIdentity?: string };
-export const getDiscoveryFeed = (mode: DiscoveryMode, query?: string, page = 0, pageSize = 30, filters: DiscoveryFeedFilters = {}) => authenticatedRequest<DiscoveryProfile[]>(`/discovery/feed?${new URLSearchParams({ mode, ...(query ? { query } : {}), ...(filters.minAge !== undefined ? { minAge: String(filters.minAge) } : {}), ...(filters.maxAge !== undefined ? { maxAge: String(filters.maxAge) } : {}), ...(filters.genderIdentity ? { genderIdentity: filters.genderIdentity } : {}), page: String(page), pageSize: String(pageSize) }).toString()}`);
-export const searchDirectDiscoveryUsers = (query: string) => authenticatedRequest<DiscoveryProfile[]>('/discovery/direct-search', { method: 'POST', body: JSON.stringify({ query }) });
+export type DiscoveryFeedFilters = { minAge?: number; maxAge?: number; genderIdentities?: string[]; genderIdentity?: string; genderFilterApplied?: boolean };
+export type DashboardDiscoveryFilters = Pick<DiscoveryFeedFilters, 'minAge' | 'maxAge'>;
+export type DiscoveryFeedSnapshotPage = {
+  snapshotId: string;
+  profiles: DiscoveryProfile[];
+  nextCursor: string | null;
+  exhausted: boolean;
+  positionOrdinal: number;
+  positionRevision: number;
+};
+export type BrowsePreferenceValues = { minAge: number; maxAge: number; interests: string[]; lifestyles: string[] };
+export type BrowsePreferencesResponse = {
+  preferences: BrowsePreferenceValues;
+  availableOptions: { interests: string[]; lifestyles: string[] };
+};
+export const getBrowsePreferences = () => authenticatedRequest<BrowsePreferencesResponse>('/discovery/browse-preferences');
+export const saveBrowsePreferences = (preferences: BrowsePreferenceValues) => authenticatedRequest<BrowsePreferencesResponse>('/discovery/browse-preferences', { method: 'PUT', body: JSON.stringify(preferences) });
+export const getDiscoveryFeed = (mode: DiscoveryMode, query?: string, page = 0, pageSize = 30, filters: DiscoveryFeedFilters = {}, intent?: DatingIntent) => authenticatedRequest<DiscoveryProfile[]>(`/discovery/feed?${new URLSearchParams({ mode, ...(intent ? { intent } : {}), ...(query ? { query } : {}), ...(filters.minAge !== undefined ? { minAge: String(filters.minAge) } : {}), ...(filters.maxAge !== undefined ? { maxAge: String(filters.maxAge) } : {}), ...(filters.genderIdentity ? { genderIdentity: filters.genderIdentity } : {}), ...(filters.genderIdentities?.length ? { genderIdentities: filters.genderIdentities.join(',') } : {}), ...(filters.genderFilterApplied ? { genderFilterApplied: 'true' } : {}), page: String(page), pageSize: String(pageSize) }).toString()}`);
+export const startDiscoveryFeedSnapshot = (input: { mode: DiscoveryMode; intent?: DatingIntent; pageSize?: number; filters?: DashboardDiscoveryFilters; action: 'resume' | 'refresh'; requestId: string }) => authenticatedRequest<DiscoveryFeedSnapshotPage>('/discovery/feed-snapshots', {
+  method: 'POST',
+  body: JSON.stringify({ mode: input.mode, ...(input.intent ? { intent: input.intent } : {}), ...(input.filters ?? {}), pageSize: input.pageSize ?? 30, action: input.action, requestId: input.requestId }),
+});
+export const continueDiscoveryFeedSnapshot = (snapshotId: string, cursor: string) => authenticatedRequest<DiscoveryFeedSnapshotPage>(`/discovery/feed-snapshots/${encodeURIComponent(snapshotId)}/pages`, {
+  method: 'POST',
+  body: JSON.stringify({ cursor }),
+});
+export const updateDiscoveryFeedSnapshotPosition = (snapshotId: string, profileId: string, positionRevision: number) => authenticatedRequest<{ positionOrdinal: number; positionRevision: number }>(`/discovery/feed-snapshots/${encodeURIComponent(snapshotId)}/position`, {
+  method: 'PUT',
+  body: JSON.stringify({ profileId, positionRevision }),
+});
+export const searchDirectDiscoveryUsers = (query: string, genderIdentities?: string[], genderFilterApplied = false) => authenticatedRequest<DiscoveryProfile[]>('/discovery/direct-search', { method: 'POST', body: JSON.stringify({ query, ...(genderIdentities?.length ? { genderIdentities } : {}), ...(genderFilterApplied ? { genderFilterApplied: true } : {}) }) });
 export const resetSyntheticDiscoveryImpressions = () => authenticatedRequest<{ resetCount: number }>('/discovery/reset-synthetic-impressions', { method: 'POST' });
 export const getDiscoveryStats = () => authenticatedRequest<{ likes: number; matches: number; messages: number | null }>('/discovery/stats');
 export const getDiscoveryMatches = (page = 0, pageSize = 30) => authenticatedRequest<DiscoveryMatch[]>(`/discovery/matches?${new URLSearchParams({ page: String(page), pageSize: String(pageSize) }).toString()}`);
@@ -208,8 +246,8 @@ export const getMatchDetails = (matchId: string) => authenticatedRequest<{ match
 export const getDiscoverySaved = (page = 0, pageSize = 30) => authenticatedRequest<DiscoveryProfile[]>(`/discovery/saved?${new URLSearchParams({ page: String(page), pageSize: String(pageSize) }).toString()}`);
 export const getDiscoveryPrivacy = () => authenticatedRequest<DiscoveryPrivacySettings>('/discovery/privacy');
 export const updateDiscoveryPrivacy = (settings: Omit<Partial<DiscoveryPrivacySettings>, 'areaExclusionZones'> & { excludedLatitude?: number; excludedLongitude?: number; contacts?: string[]; areaExclusionZones?: DiscoveryAreaExclusionZoneInput[] }) => authenticatedRequest<DiscoveryPrivacySettings>('/discovery/privacy', { method: 'PUT', body: JSON.stringify(settings) });
-export const getDiscoveryProfile = (id: string) => authenticatedRequest<DiscoveryProfileDetail>(`/discovery/profiles/${encodeURIComponent(id)}`);
-export const recordProfileAction = (id: string, action: 'LIKE' | 'CHOCOLATE' | 'PASS' | 'VIEW') => authenticatedRequest<{ action: string; mutualMatch: boolean }>(`/discovery/profiles/${encodeURIComponent(id)}/actions`, { method: 'POST', body: JSON.stringify({ action }) });
+export const getDiscoveryProfile = (id: string, genderIdentities?: string[], genderFilterApplied = false) => authenticatedRequest<DiscoveryProfileDetail>(`/discovery/profiles/${encodeURIComponent(id)}${genderIdentities?.length || genderFilterApplied ? `?${new URLSearchParams({ ...(genderIdentities?.length ? { genderIdentities: genderIdentities.join(',') } : {}), ...(genderFilterApplied ? { genderFilterApplied: 'true' } : {}) })}` : ''}`);
+export const recordProfileAction = (id: string, action: 'LIKE' | 'CHOCOLATE' | 'PASS' | 'VIEW', genderIdentities?: string[], genderFilterApplied = false) => authenticatedRequest<{ action: string; mutualMatch: boolean }>(`/discovery/profiles/${encodeURIComponent(id)}/actions`, { method: 'POST', body: JSON.stringify({ action, ...(genderIdentities?.length ? { genderIdentities } : {}), ...(genderFilterApplied ? { genderFilterApplied: true } : {}) }) });
 export const saveDiscoveryProfile = (id: string) => authenticatedRequest<{ saved: boolean }>(`/discovery/profiles/${encodeURIComponent(id)}/saved`, { method: 'POST' });
 export const removeSavedDiscoveryProfile = (id: string) => authenticatedRequest<{ saved: boolean }>(`/discovery/profiles/${encodeURIComponent(id)}/saved`, { method: 'DELETE' });
 export const searchDiscoveryLocation = (input: { latitude: number; longitude: number; locationLabel: string; radiusKm: number }) => authenticatedRequest<DiscoveryProfile[]>('/discovery/location-search', { method: 'POST', body: JSON.stringify(input) });
@@ -262,8 +300,9 @@ function logVideoUploadDiagnostic(reservationId: string, blob: Blob, uri: string
 }
 
 export type SavedProfilePhoto = { id: string; assetId: string; position: number; isMain: boolean; ready: boolean; uri: string };
+export type SexualOrientation = 'HETEROSEXUAL' | 'GAY' | 'LESBIAN' | 'BISEXUAL' | 'PANSEXUAL' | 'ASEXUAL' | 'QUEER' | 'QUESTIONING' | 'ANOTHER' | 'PREFER_NOT_TO_SAY';
 export type OnboardingProfile = {
-  displayName: string | null; age?: number | null; genderIdentity: string | null; interestedIn: string[];
+  displayName: string | null; age?: number | null; genderIdentity: string | null; sexualOrientation?: SexualOrientation | null; showSexualOrientation?: boolean; interestedIn: string[];
   bio: string | null; selectedPrompt: string | null; promptAnswer?: string | null; languages: string[];
   storedLanguages?: string[];
   interests: string[]; lifestyles: string[]; values: string[]; conversationStyles: string[];
@@ -273,7 +312,7 @@ export async function getOnboardingProfile(): Promise<OnboardingProfile> {
   const profile = await authenticatedRequest<OnboardingProfile>('/profile');
   return { ...profile, photos: profile.photos.map(photo => ({ ...photo, uri: apiUrl(photo.uri) })) };
 }
-export function saveProfileBasics(input: { displayName?: string; genderIdentity?: string | null; interestedIn?: string[] }): Promise<OnboardingProfile> {
+export function saveProfileBasics(input: { displayName?: string; genderIdentity?: string | null; sexualOrientation?: SexualOrientation | null; interestedIn?: string[] }): Promise<OnboardingProfile> {
   return authenticatedRequest('/profile/basics', { method: 'PUT', body: JSON.stringify(input) });
 }
 export function saveProfileStory(input: { bio?: string | null; selectedPrompt?: string | null; promptAnswer?: string | null; languages?: string[] }): Promise<OnboardingProfile> {

@@ -350,6 +350,7 @@ export type UserWhereInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneListRelationFilter
   contactHashes?: Prisma.ProfileContactHashListRelationFilter
   discoveryPreference?: Prisma.XOR<Prisma.DiscoverySearchPreferenceNullableScalarRelationFilter, Prisma.DiscoverySearchPreferenceWhereInput> | null
+  browsePreference?: Prisma.XOR<Prisma.BrowsePreferenceNullableScalarRelationFilter, Prisma.BrowsePreferenceWhereInput> | null
   reactionsSent?: Prisma.ProfileReactionListRelationFilter
   reactionsReceived?: Prisma.ProfileReactionListRelationFilter
   reactionEventsSent?: Prisma.ProfileReactionHistoryListRelationFilter
@@ -370,6 +371,7 @@ export type UserWhereInput = {
   moderationActionsReceived?: Prisma.ModerationActionListRelationFilter
   otpChallenges?: Prisma.OtpChallengeListRelationFilter
   passwordResetTokens?: Prisma.PasswordResetTokenListRelationFilter
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -407,6 +409,7 @@ export type UserOrderByWithRelationInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneOrderByRelationAggregateInput
   contactHashes?: Prisma.ProfileContactHashOrderByRelationAggregateInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceOrderByWithRelationInput
+  browsePreference?: Prisma.BrowsePreferenceOrderByWithRelationInput
   reactionsSent?: Prisma.ProfileReactionOrderByRelationAggregateInput
   reactionsReceived?: Prisma.ProfileReactionOrderByRelationAggregateInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryOrderByRelationAggregateInput
@@ -427,6 +430,7 @@ export type UserOrderByWithRelationInput = {
   moderationActionsReceived?: Prisma.ModerationActionOrderByRelationAggregateInput
   otpChallenges?: Prisma.OtpChallengeOrderByRelationAggregateInput
   passwordResetTokens?: Prisma.PasswordResetTokenOrderByRelationAggregateInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -467,6 +471,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   areaExclusionZones?: Prisma.AreaExclusionZoneListRelationFilter
   contactHashes?: Prisma.ProfileContactHashListRelationFilter
   discoveryPreference?: Prisma.XOR<Prisma.DiscoverySearchPreferenceNullableScalarRelationFilter, Prisma.DiscoverySearchPreferenceWhereInput> | null
+  browsePreference?: Prisma.XOR<Prisma.BrowsePreferenceNullableScalarRelationFilter, Prisma.BrowsePreferenceWhereInput> | null
   reactionsSent?: Prisma.ProfileReactionListRelationFilter
   reactionsReceived?: Prisma.ProfileReactionListRelationFilter
   reactionEventsSent?: Prisma.ProfileReactionHistoryListRelationFilter
@@ -487,6 +492,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   moderationActionsReceived?: Prisma.ModerationActionListRelationFilter
   otpChallenges?: Prisma.OtpChallengeListRelationFilter
   passwordResetTokens?: Prisma.PasswordResetTokenListRelationFilter
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotListRelationFilter
 }, "id" | "email" | "mobileNumber" | "googleSubject" | "syntheticRefId">
 
 export type UserOrderByWithAggregationInput = {
@@ -578,6 +584,7 @@ export type UserCreateInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneCreateNestedManyWithoutOwnerInput
   contactHashes?: Prisma.ProfileContactHashCreateNestedManyWithoutOwnerInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceCreateNestedOneWithoutOwnerInput
+  browsePreference?: Prisma.BrowsePreferenceCreateNestedOneWithoutOwnerInput
   reactionsSent?: Prisma.ProfileReactionCreateNestedManyWithoutActorInput
   reactionsReceived?: Prisma.ProfileReactionCreateNestedManyWithoutTargetInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryCreateNestedManyWithoutActorInput
@@ -598,6 +605,7 @@ export type UserCreateInput = {
   moderationActionsReceived?: Prisma.ModerationActionCreateNestedManyWithoutTargetInput
   otpChallenges?: Prisma.OtpChallengeCreateNestedManyWithoutOwnerInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutOwnerInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotCreateNestedManyWithoutOwnerInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -635,6 +643,7 @@ export type UserUncheckedCreateInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneUncheckedCreateNestedManyWithoutOwnerInput
   contactHashes?: Prisma.ProfileContactHashUncheckedCreateNestedManyWithoutOwnerInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUncheckedCreateNestedOneWithoutOwnerInput
+  browsePreference?: Prisma.BrowsePreferenceUncheckedCreateNestedOneWithoutOwnerInput
   reactionsSent?: Prisma.ProfileReactionUncheckedCreateNestedManyWithoutActorInput
   reactionsReceived?: Prisma.ProfileReactionUncheckedCreateNestedManyWithoutTargetInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUncheckedCreateNestedManyWithoutActorInput
@@ -655,6 +664,7 @@ export type UserUncheckedCreateInput = {
   moderationActionsReceived?: Prisma.ModerationActionUncheckedCreateNestedManyWithoutTargetInput
   otpChallenges?: Prisma.OtpChallengeUncheckedCreateNestedManyWithoutOwnerInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutOwnerInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUncheckedCreateNestedManyWithoutOwnerInput
 }
 
 export type UserUpdateInput = {
@@ -692,6 +702,7 @@ export type UserUpdateInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneUpdateManyWithoutOwnerNestedInput
   contactHashes?: Prisma.ProfileContactHashUpdateManyWithoutOwnerNestedInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUpdateOneWithoutOwnerNestedInput
+  browsePreference?: Prisma.BrowsePreferenceUpdateOneWithoutOwnerNestedInput
   reactionsSent?: Prisma.ProfileReactionUpdateManyWithoutActorNestedInput
   reactionsReceived?: Prisma.ProfileReactionUpdateManyWithoutTargetNestedInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUpdateManyWithoutActorNestedInput
@@ -712,6 +723,7 @@ export type UserUpdateInput = {
   moderationActionsReceived?: Prisma.ModerationActionUpdateManyWithoutTargetNestedInput
   otpChallenges?: Prisma.OtpChallengeUpdateManyWithoutOwnerNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutOwnerNestedInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -749,6 +761,7 @@ export type UserUncheckedUpdateInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneUncheckedUpdateManyWithoutOwnerNestedInput
   contactHashes?: Prisma.ProfileContactHashUncheckedUpdateManyWithoutOwnerNestedInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUncheckedUpdateOneWithoutOwnerNestedInput
+  browsePreference?: Prisma.BrowsePreferenceUncheckedUpdateOneWithoutOwnerNestedInput
   reactionsSent?: Prisma.ProfileReactionUncheckedUpdateManyWithoutActorNestedInput
   reactionsReceived?: Prisma.ProfileReactionUncheckedUpdateManyWithoutTargetNestedInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUncheckedUpdateManyWithoutActorNestedInput
@@ -769,6 +782,7 @@ export type UserUncheckedUpdateInput = {
   moderationActionsReceived?: Prisma.ModerationActionUncheckedUpdateManyWithoutTargetNestedInput
   otpChallenges?: Prisma.OtpChallengeUncheckedUpdateManyWithoutOwnerNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutOwnerNestedInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUncheckedUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -1247,6 +1261,34 @@ export type UserUpdateOneRequiredWithoutDiscoveryPreferenceNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutDiscoveryPreferenceInput, Prisma.UserUpdateWithoutDiscoveryPreferenceInput>, Prisma.UserUncheckedUpdateWithoutDiscoveryPreferenceInput>
 }
 
+export type UserCreateNestedOneWithoutBrowsePreferenceInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutBrowsePreferenceInput, Prisma.UserUncheckedCreateWithoutBrowsePreferenceInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutBrowsePreferenceInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutBrowsePreferenceNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutBrowsePreferenceInput, Prisma.UserUncheckedCreateWithoutBrowsePreferenceInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutBrowsePreferenceInput
+  upsert?: Prisma.UserUpsertWithoutBrowsePreferenceInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutBrowsePreferenceInput, Prisma.UserUpdateWithoutBrowsePreferenceInput>, Prisma.UserUncheckedUpdateWithoutBrowsePreferenceInput>
+}
+
+export type UserCreateNestedOneWithoutDiscoveryFeedSnapshotsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutDiscoveryFeedSnapshotsInput, Prisma.UserUncheckedCreateWithoutDiscoveryFeedSnapshotsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutDiscoveryFeedSnapshotsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutDiscoveryFeedSnapshotsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutDiscoveryFeedSnapshotsInput, Prisma.UserUncheckedCreateWithoutDiscoveryFeedSnapshotsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutDiscoveryFeedSnapshotsInput
+  upsert?: Prisma.UserUpsertWithoutDiscoveryFeedSnapshotsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutDiscoveryFeedSnapshotsInput, Prisma.UserUpdateWithoutDiscoveryFeedSnapshotsInput>, Prisma.UserUncheckedUpdateWithoutDiscoveryFeedSnapshotsInput>
+}
+
 export type UserCreateNestedOneWithoutReactionsSentInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutReactionsSentInput, Prisma.UserUncheckedCreateWithoutReactionsSentInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutReactionsSentInput
@@ -1479,6 +1521,7 @@ export type UserCreateWithoutProfileInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneCreateNestedManyWithoutOwnerInput
   contactHashes?: Prisma.ProfileContactHashCreateNestedManyWithoutOwnerInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceCreateNestedOneWithoutOwnerInput
+  browsePreference?: Prisma.BrowsePreferenceCreateNestedOneWithoutOwnerInput
   reactionsSent?: Prisma.ProfileReactionCreateNestedManyWithoutActorInput
   reactionsReceived?: Prisma.ProfileReactionCreateNestedManyWithoutTargetInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryCreateNestedManyWithoutActorInput
@@ -1499,6 +1542,7 @@ export type UserCreateWithoutProfileInput = {
   moderationActionsReceived?: Prisma.ModerationActionCreateNestedManyWithoutTargetInput
   otpChallenges?: Prisma.OtpChallengeCreateNestedManyWithoutOwnerInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutOwnerInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotCreateNestedManyWithoutOwnerInput
 }
 
 export type UserUncheckedCreateWithoutProfileInput = {
@@ -1535,6 +1579,7 @@ export type UserUncheckedCreateWithoutProfileInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneUncheckedCreateNestedManyWithoutOwnerInput
   contactHashes?: Prisma.ProfileContactHashUncheckedCreateNestedManyWithoutOwnerInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUncheckedCreateNestedOneWithoutOwnerInput
+  browsePreference?: Prisma.BrowsePreferenceUncheckedCreateNestedOneWithoutOwnerInput
   reactionsSent?: Prisma.ProfileReactionUncheckedCreateNestedManyWithoutActorInput
   reactionsReceived?: Prisma.ProfileReactionUncheckedCreateNestedManyWithoutTargetInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUncheckedCreateNestedManyWithoutActorInput
@@ -1555,6 +1600,7 @@ export type UserUncheckedCreateWithoutProfileInput = {
   moderationActionsReceived?: Prisma.ModerationActionUncheckedCreateNestedManyWithoutTargetInput
   otpChallenges?: Prisma.OtpChallengeUncheckedCreateNestedManyWithoutOwnerInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutOwnerInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUncheckedCreateNestedManyWithoutOwnerInput
 }
 
 export type UserCreateOrConnectWithoutProfileInput = {
@@ -1607,6 +1653,7 @@ export type UserUpdateWithoutProfileInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneUpdateManyWithoutOwnerNestedInput
   contactHashes?: Prisma.ProfileContactHashUpdateManyWithoutOwnerNestedInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUpdateOneWithoutOwnerNestedInput
+  browsePreference?: Prisma.BrowsePreferenceUpdateOneWithoutOwnerNestedInput
   reactionsSent?: Prisma.ProfileReactionUpdateManyWithoutActorNestedInput
   reactionsReceived?: Prisma.ProfileReactionUpdateManyWithoutTargetNestedInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUpdateManyWithoutActorNestedInput
@@ -1627,6 +1674,7 @@ export type UserUpdateWithoutProfileInput = {
   moderationActionsReceived?: Prisma.ModerationActionUpdateManyWithoutTargetNestedInput
   otpChallenges?: Prisma.OtpChallengeUpdateManyWithoutOwnerNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutOwnerNestedInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutProfileInput = {
@@ -1663,6 +1711,7 @@ export type UserUncheckedUpdateWithoutProfileInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneUncheckedUpdateManyWithoutOwnerNestedInput
   contactHashes?: Prisma.ProfileContactHashUncheckedUpdateManyWithoutOwnerNestedInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUncheckedUpdateOneWithoutOwnerNestedInput
+  browsePreference?: Prisma.BrowsePreferenceUncheckedUpdateOneWithoutOwnerNestedInput
   reactionsSent?: Prisma.ProfileReactionUncheckedUpdateManyWithoutActorNestedInput
   reactionsReceived?: Prisma.ProfileReactionUncheckedUpdateManyWithoutTargetNestedInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUncheckedUpdateManyWithoutActorNestedInput
@@ -1683,6 +1732,7 @@ export type UserUncheckedUpdateWithoutProfileInput = {
   moderationActionsReceived?: Prisma.ModerationActionUncheckedUpdateManyWithoutTargetNestedInput
   otpChallenges?: Prisma.OtpChallengeUncheckedUpdateManyWithoutOwnerNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutOwnerNestedInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUncheckedUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserCreateWithoutDatingIntentSelectionsInput = {
@@ -1719,6 +1769,7 @@ export type UserCreateWithoutDatingIntentSelectionsInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneCreateNestedManyWithoutOwnerInput
   contactHashes?: Prisma.ProfileContactHashCreateNestedManyWithoutOwnerInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceCreateNestedOneWithoutOwnerInput
+  browsePreference?: Prisma.BrowsePreferenceCreateNestedOneWithoutOwnerInput
   reactionsSent?: Prisma.ProfileReactionCreateNestedManyWithoutActorInput
   reactionsReceived?: Prisma.ProfileReactionCreateNestedManyWithoutTargetInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryCreateNestedManyWithoutActorInput
@@ -1739,6 +1790,7 @@ export type UserCreateWithoutDatingIntentSelectionsInput = {
   moderationActionsReceived?: Prisma.ModerationActionCreateNestedManyWithoutTargetInput
   otpChallenges?: Prisma.OtpChallengeCreateNestedManyWithoutOwnerInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutOwnerInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotCreateNestedManyWithoutOwnerInput
 }
 
 export type UserUncheckedCreateWithoutDatingIntentSelectionsInput = {
@@ -1775,6 +1827,7 @@ export type UserUncheckedCreateWithoutDatingIntentSelectionsInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneUncheckedCreateNestedManyWithoutOwnerInput
   contactHashes?: Prisma.ProfileContactHashUncheckedCreateNestedManyWithoutOwnerInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUncheckedCreateNestedOneWithoutOwnerInput
+  browsePreference?: Prisma.BrowsePreferenceUncheckedCreateNestedOneWithoutOwnerInput
   reactionsSent?: Prisma.ProfileReactionUncheckedCreateNestedManyWithoutActorInput
   reactionsReceived?: Prisma.ProfileReactionUncheckedCreateNestedManyWithoutTargetInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUncheckedCreateNestedManyWithoutActorInput
@@ -1795,6 +1848,7 @@ export type UserUncheckedCreateWithoutDatingIntentSelectionsInput = {
   moderationActionsReceived?: Prisma.ModerationActionUncheckedCreateNestedManyWithoutTargetInput
   otpChallenges?: Prisma.OtpChallengeUncheckedCreateNestedManyWithoutOwnerInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutOwnerInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUncheckedCreateNestedManyWithoutOwnerInput
 }
 
 export type UserCreateOrConnectWithoutDatingIntentSelectionsInput = {
@@ -1847,6 +1901,7 @@ export type UserUpdateWithoutDatingIntentSelectionsInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneUpdateManyWithoutOwnerNestedInput
   contactHashes?: Prisma.ProfileContactHashUpdateManyWithoutOwnerNestedInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUpdateOneWithoutOwnerNestedInput
+  browsePreference?: Prisma.BrowsePreferenceUpdateOneWithoutOwnerNestedInput
   reactionsSent?: Prisma.ProfileReactionUpdateManyWithoutActorNestedInput
   reactionsReceived?: Prisma.ProfileReactionUpdateManyWithoutTargetNestedInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUpdateManyWithoutActorNestedInput
@@ -1867,6 +1922,7 @@ export type UserUpdateWithoutDatingIntentSelectionsInput = {
   moderationActionsReceived?: Prisma.ModerationActionUpdateManyWithoutTargetNestedInput
   otpChallenges?: Prisma.OtpChallengeUpdateManyWithoutOwnerNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutOwnerNestedInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutDatingIntentSelectionsInput = {
@@ -1903,6 +1959,7 @@ export type UserUncheckedUpdateWithoutDatingIntentSelectionsInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneUncheckedUpdateManyWithoutOwnerNestedInput
   contactHashes?: Prisma.ProfileContactHashUncheckedUpdateManyWithoutOwnerNestedInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUncheckedUpdateOneWithoutOwnerNestedInput
+  browsePreference?: Prisma.BrowsePreferenceUncheckedUpdateOneWithoutOwnerNestedInput
   reactionsSent?: Prisma.ProfileReactionUncheckedUpdateManyWithoutActorNestedInput
   reactionsReceived?: Prisma.ProfileReactionUncheckedUpdateManyWithoutTargetNestedInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUncheckedUpdateManyWithoutActorNestedInput
@@ -1923,6 +1980,7 @@ export type UserUncheckedUpdateWithoutDatingIntentSelectionsInput = {
   moderationActionsReceived?: Prisma.ModerationActionUncheckedUpdateManyWithoutTargetNestedInput
   otpChallenges?: Prisma.OtpChallengeUncheckedUpdateManyWithoutOwnerNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutOwnerNestedInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUncheckedUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserCreateWithoutDiscoveryModeSelectionsInput = {
@@ -1959,6 +2017,7 @@ export type UserCreateWithoutDiscoveryModeSelectionsInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneCreateNestedManyWithoutOwnerInput
   contactHashes?: Prisma.ProfileContactHashCreateNestedManyWithoutOwnerInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceCreateNestedOneWithoutOwnerInput
+  browsePreference?: Prisma.BrowsePreferenceCreateNestedOneWithoutOwnerInput
   reactionsSent?: Prisma.ProfileReactionCreateNestedManyWithoutActorInput
   reactionsReceived?: Prisma.ProfileReactionCreateNestedManyWithoutTargetInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryCreateNestedManyWithoutActorInput
@@ -1979,6 +2038,7 @@ export type UserCreateWithoutDiscoveryModeSelectionsInput = {
   moderationActionsReceived?: Prisma.ModerationActionCreateNestedManyWithoutTargetInput
   otpChallenges?: Prisma.OtpChallengeCreateNestedManyWithoutOwnerInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutOwnerInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotCreateNestedManyWithoutOwnerInput
 }
 
 export type UserUncheckedCreateWithoutDiscoveryModeSelectionsInput = {
@@ -2015,6 +2075,7 @@ export type UserUncheckedCreateWithoutDiscoveryModeSelectionsInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneUncheckedCreateNestedManyWithoutOwnerInput
   contactHashes?: Prisma.ProfileContactHashUncheckedCreateNestedManyWithoutOwnerInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUncheckedCreateNestedOneWithoutOwnerInput
+  browsePreference?: Prisma.BrowsePreferenceUncheckedCreateNestedOneWithoutOwnerInput
   reactionsSent?: Prisma.ProfileReactionUncheckedCreateNestedManyWithoutActorInput
   reactionsReceived?: Prisma.ProfileReactionUncheckedCreateNestedManyWithoutTargetInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUncheckedCreateNestedManyWithoutActorInput
@@ -2035,6 +2096,7 @@ export type UserUncheckedCreateWithoutDiscoveryModeSelectionsInput = {
   moderationActionsReceived?: Prisma.ModerationActionUncheckedCreateNestedManyWithoutTargetInput
   otpChallenges?: Prisma.OtpChallengeUncheckedCreateNestedManyWithoutOwnerInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutOwnerInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUncheckedCreateNestedManyWithoutOwnerInput
 }
 
 export type UserCreateOrConnectWithoutDiscoveryModeSelectionsInput = {
@@ -2087,6 +2149,7 @@ export type UserUpdateWithoutDiscoveryModeSelectionsInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneUpdateManyWithoutOwnerNestedInput
   contactHashes?: Prisma.ProfileContactHashUpdateManyWithoutOwnerNestedInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUpdateOneWithoutOwnerNestedInput
+  browsePreference?: Prisma.BrowsePreferenceUpdateOneWithoutOwnerNestedInput
   reactionsSent?: Prisma.ProfileReactionUpdateManyWithoutActorNestedInput
   reactionsReceived?: Prisma.ProfileReactionUpdateManyWithoutTargetNestedInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUpdateManyWithoutActorNestedInput
@@ -2107,6 +2170,7 @@ export type UserUpdateWithoutDiscoveryModeSelectionsInput = {
   moderationActionsReceived?: Prisma.ModerationActionUpdateManyWithoutTargetNestedInput
   otpChallenges?: Prisma.OtpChallengeUpdateManyWithoutOwnerNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutOwnerNestedInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutDiscoveryModeSelectionsInput = {
@@ -2143,6 +2207,7 @@ export type UserUncheckedUpdateWithoutDiscoveryModeSelectionsInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneUncheckedUpdateManyWithoutOwnerNestedInput
   contactHashes?: Prisma.ProfileContactHashUncheckedUpdateManyWithoutOwnerNestedInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUncheckedUpdateOneWithoutOwnerNestedInput
+  browsePreference?: Prisma.BrowsePreferenceUncheckedUpdateOneWithoutOwnerNestedInput
   reactionsSent?: Prisma.ProfileReactionUncheckedUpdateManyWithoutActorNestedInput
   reactionsReceived?: Prisma.ProfileReactionUncheckedUpdateManyWithoutTargetNestedInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUncheckedUpdateManyWithoutActorNestedInput
@@ -2163,6 +2228,7 @@ export type UserUncheckedUpdateWithoutDiscoveryModeSelectionsInput = {
   moderationActionsReceived?: Prisma.ModerationActionUncheckedUpdateManyWithoutTargetNestedInput
   otpChallenges?: Prisma.OtpChallengeUncheckedUpdateManyWithoutOwnerNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutOwnerNestedInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUncheckedUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserCreateWithoutMatchesAsFirstInput = {
@@ -2200,6 +2266,7 @@ export type UserCreateWithoutMatchesAsFirstInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneCreateNestedManyWithoutOwnerInput
   contactHashes?: Prisma.ProfileContactHashCreateNestedManyWithoutOwnerInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceCreateNestedOneWithoutOwnerInput
+  browsePreference?: Prisma.BrowsePreferenceCreateNestedOneWithoutOwnerInput
   reactionsSent?: Prisma.ProfileReactionCreateNestedManyWithoutActorInput
   reactionsReceived?: Prisma.ProfileReactionCreateNestedManyWithoutTargetInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryCreateNestedManyWithoutActorInput
@@ -2219,6 +2286,7 @@ export type UserCreateWithoutMatchesAsFirstInput = {
   moderationActionsReceived?: Prisma.ModerationActionCreateNestedManyWithoutTargetInput
   otpChallenges?: Prisma.OtpChallengeCreateNestedManyWithoutOwnerInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutOwnerInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotCreateNestedManyWithoutOwnerInput
 }
 
 export type UserUncheckedCreateWithoutMatchesAsFirstInput = {
@@ -2256,6 +2324,7 @@ export type UserUncheckedCreateWithoutMatchesAsFirstInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneUncheckedCreateNestedManyWithoutOwnerInput
   contactHashes?: Prisma.ProfileContactHashUncheckedCreateNestedManyWithoutOwnerInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUncheckedCreateNestedOneWithoutOwnerInput
+  browsePreference?: Prisma.BrowsePreferenceUncheckedCreateNestedOneWithoutOwnerInput
   reactionsSent?: Prisma.ProfileReactionUncheckedCreateNestedManyWithoutActorInput
   reactionsReceived?: Prisma.ProfileReactionUncheckedCreateNestedManyWithoutTargetInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUncheckedCreateNestedManyWithoutActorInput
@@ -2275,6 +2344,7 @@ export type UserUncheckedCreateWithoutMatchesAsFirstInput = {
   moderationActionsReceived?: Prisma.ModerationActionUncheckedCreateNestedManyWithoutTargetInput
   otpChallenges?: Prisma.OtpChallengeUncheckedCreateNestedManyWithoutOwnerInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutOwnerInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUncheckedCreateNestedManyWithoutOwnerInput
 }
 
 export type UserCreateOrConnectWithoutMatchesAsFirstInput = {
@@ -2317,6 +2387,7 @@ export type UserCreateWithoutMatchesAsSecondInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneCreateNestedManyWithoutOwnerInput
   contactHashes?: Prisma.ProfileContactHashCreateNestedManyWithoutOwnerInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceCreateNestedOneWithoutOwnerInput
+  browsePreference?: Prisma.BrowsePreferenceCreateNestedOneWithoutOwnerInput
   reactionsSent?: Prisma.ProfileReactionCreateNestedManyWithoutActorInput
   reactionsReceived?: Prisma.ProfileReactionCreateNestedManyWithoutTargetInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryCreateNestedManyWithoutActorInput
@@ -2336,6 +2407,7 @@ export type UserCreateWithoutMatchesAsSecondInput = {
   moderationActionsReceived?: Prisma.ModerationActionCreateNestedManyWithoutTargetInput
   otpChallenges?: Prisma.OtpChallengeCreateNestedManyWithoutOwnerInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutOwnerInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotCreateNestedManyWithoutOwnerInput
 }
 
 export type UserUncheckedCreateWithoutMatchesAsSecondInput = {
@@ -2373,6 +2445,7 @@ export type UserUncheckedCreateWithoutMatchesAsSecondInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneUncheckedCreateNestedManyWithoutOwnerInput
   contactHashes?: Prisma.ProfileContactHashUncheckedCreateNestedManyWithoutOwnerInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUncheckedCreateNestedOneWithoutOwnerInput
+  browsePreference?: Prisma.BrowsePreferenceUncheckedCreateNestedOneWithoutOwnerInput
   reactionsSent?: Prisma.ProfileReactionUncheckedCreateNestedManyWithoutActorInput
   reactionsReceived?: Prisma.ProfileReactionUncheckedCreateNestedManyWithoutTargetInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUncheckedCreateNestedManyWithoutActorInput
@@ -2392,6 +2465,7 @@ export type UserUncheckedCreateWithoutMatchesAsSecondInput = {
   moderationActionsReceived?: Prisma.ModerationActionUncheckedCreateNestedManyWithoutTargetInput
   otpChallenges?: Prisma.OtpChallengeUncheckedCreateNestedManyWithoutOwnerInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutOwnerInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUncheckedCreateNestedManyWithoutOwnerInput
 }
 
 export type UserCreateOrConnectWithoutMatchesAsSecondInput = {
@@ -2434,6 +2508,7 @@ export type UserCreateWithoutMatchesEndedInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneCreateNestedManyWithoutOwnerInput
   contactHashes?: Prisma.ProfileContactHashCreateNestedManyWithoutOwnerInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceCreateNestedOneWithoutOwnerInput
+  browsePreference?: Prisma.BrowsePreferenceCreateNestedOneWithoutOwnerInput
   reactionsSent?: Prisma.ProfileReactionCreateNestedManyWithoutActorInput
   reactionsReceived?: Prisma.ProfileReactionCreateNestedManyWithoutTargetInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryCreateNestedManyWithoutActorInput
@@ -2453,6 +2528,7 @@ export type UserCreateWithoutMatchesEndedInput = {
   moderationActionsReceived?: Prisma.ModerationActionCreateNestedManyWithoutTargetInput
   otpChallenges?: Prisma.OtpChallengeCreateNestedManyWithoutOwnerInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutOwnerInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotCreateNestedManyWithoutOwnerInput
 }
 
 export type UserUncheckedCreateWithoutMatchesEndedInput = {
@@ -2490,6 +2566,7 @@ export type UserUncheckedCreateWithoutMatchesEndedInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneUncheckedCreateNestedManyWithoutOwnerInput
   contactHashes?: Prisma.ProfileContactHashUncheckedCreateNestedManyWithoutOwnerInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUncheckedCreateNestedOneWithoutOwnerInput
+  browsePreference?: Prisma.BrowsePreferenceUncheckedCreateNestedOneWithoutOwnerInput
   reactionsSent?: Prisma.ProfileReactionUncheckedCreateNestedManyWithoutActorInput
   reactionsReceived?: Prisma.ProfileReactionUncheckedCreateNestedManyWithoutTargetInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUncheckedCreateNestedManyWithoutActorInput
@@ -2509,6 +2586,7 @@ export type UserUncheckedCreateWithoutMatchesEndedInput = {
   moderationActionsReceived?: Prisma.ModerationActionUncheckedCreateNestedManyWithoutTargetInput
   otpChallenges?: Prisma.OtpChallengeUncheckedCreateNestedManyWithoutOwnerInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutOwnerInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUncheckedCreateNestedManyWithoutOwnerInput
 }
 
 export type UserCreateOrConnectWithoutMatchesEndedInput = {
@@ -2562,6 +2640,7 @@ export type UserUpdateWithoutMatchesAsFirstInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneUpdateManyWithoutOwnerNestedInput
   contactHashes?: Prisma.ProfileContactHashUpdateManyWithoutOwnerNestedInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUpdateOneWithoutOwnerNestedInput
+  browsePreference?: Prisma.BrowsePreferenceUpdateOneWithoutOwnerNestedInput
   reactionsSent?: Prisma.ProfileReactionUpdateManyWithoutActorNestedInput
   reactionsReceived?: Prisma.ProfileReactionUpdateManyWithoutTargetNestedInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUpdateManyWithoutActorNestedInput
@@ -2581,6 +2660,7 @@ export type UserUpdateWithoutMatchesAsFirstInput = {
   moderationActionsReceived?: Prisma.ModerationActionUpdateManyWithoutTargetNestedInput
   otpChallenges?: Prisma.OtpChallengeUpdateManyWithoutOwnerNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutOwnerNestedInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutMatchesAsFirstInput = {
@@ -2618,6 +2698,7 @@ export type UserUncheckedUpdateWithoutMatchesAsFirstInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneUncheckedUpdateManyWithoutOwnerNestedInput
   contactHashes?: Prisma.ProfileContactHashUncheckedUpdateManyWithoutOwnerNestedInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUncheckedUpdateOneWithoutOwnerNestedInput
+  browsePreference?: Prisma.BrowsePreferenceUncheckedUpdateOneWithoutOwnerNestedInput
   reactionsSent?: Prisma.ProfileReactionUncheckedUpdateManyWithoutActorNestedInput
   reactionsReceived?: Prisma.ProfileReactionUncheckedUpdateManyWithoutTargetNestedInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUncheckedUpdateManyWithoutActorNestedInput
@@ -2637,6 +2718,7 @@ export type UserUncheckedUpdateWithoutMatchesAsFirstInput = {
   moderationActionsReceived?: Prisma.ModerationActionUncheckedUpdateManyWithoutTargetNestedInput
   otpChallenges?: Prisma.OtpChallengeUncheckedUpdateManyWithoutOwnerNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutOwnerNestedInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUncheckedUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUpsertWithoutMatchesAsSecondInput = {
@@ -2685,6 +2767,7 @@ export type UserUpdateWithoutMatchesAsSecondInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneUpdateManyWithoutOwnerNestedInput
   contactHashes?: Prisma.ProfileContactHashUpdateManyWithoutOwnerNestedInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUpdateOneWithoutOwnerNestedInput
+  browsePreference?: Prisma.BrowsePreferenceUpdateOneWithoutOwnerNestedInput
   reactionsSent?: Prisma.ProfileReactionUpdateManyWithoutActorNestedInput
   reactionsReceived?: Prisma.ProfileReactionUpdateManyWithoutTargetNestedInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUpdateManyWithoutActorNestedInput
@@ -2704,6 +2787,7 @@ export type UserUpdateWithoutMatchesAsSecondInput = {
   moderationActionsReceived?: Prisma.ModerationActionUpdateManyWithoutTargetNestedInput
   otpChallenges?: Prisma.OtpChallengeUpdateManyWithoutOwnerNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutOwnerNestedInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutMatchesAsSecondInput = {
@@ -2741,6 +2825,7 @@ export type UserUncheckedUpdateWithoutMatchesAsSecondInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneUncheckedUpdateManyWithoutOwnerNestedInput
   contactHashes?: Prisma.ProfileContactHashUncheckedUpdateManyWithoutOwnerNestedInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUncheckedUpdateOneWithoutOwnerNestedInput
+  browsePreference?: Prisma.BrowsePreferenceUncheckedUpdateOneWithoutOwnerNestedInput
   reactionsSent?: Prisma.ProfileReactionUncheckedUpdateManyWithoutActorNestedInput
   reactionsReceived?: Prisma.ProfileReactionUncheckedUpdateManyWithoutTargetNestedInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUncheckedUpdateManyWithoutActorNestedInput
@@ -2760,6 +2845,7 @@ export type UserUncheckedUpdateWithoutMatchesAsSecondInput = {
   moderationActionsReceived?: Prisma.ModerationActionUncheckedUpdateManyWithoutTargetNestedInput
   otpChallenges?: Prisma.OtpChallengeUncheckedUpdateManyWithoutOwnerNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutOwnerNestedInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUncheckedUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUpsertWithoutMatchesEndedInput = {
@@ -2808,6 +2894,7 @@ export type UserUpdateWithoutMatchesEndedInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneUpdateManyWithoutOwnerNestedInput
   contactHashes?: Prisma.ProfileContactHashUpdateManyWithoutOwnerNestedInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUpdateOneWithoutOwnerNestedInput
+  browsePreference?: Prisma.BrowsePreferenceUpdateOneWithoutOwnerNestedInput
   reactionsSent?: Prisma.ProfileReactionUpdateManyWithoutActorNestedInput
   reactionsReceived?: Prisma.ProfileReactionUpdateManyWithoutTargetNestedInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUpdateManyWithoutActorNestedInput
@@ -2827,6 +2914,7 @@ export type UserUpdateWithoutMatchesEndedInput = {
   moderationActionsReceived?: Prisma.ModerationActionUpdateManyWithoutTargetNestedInput
   otpChallenges?: Prisma.OtpChallengeUpdateManyWithoutOwnerNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutOwnerNestedInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutMatchesEndedInput = {
@@ -2864,6 +2952,7 @@ export type UserUncheckedUpdateWithoutMatchesEndedInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneUncheckedUpdateManyWithoutOwnerNestedInput
   contactHashes?: Prisma.ProfileContactHashUncheckedUpdateManyWithoutOwnerNestedInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUncheckedUpdateOneWithoutOwnerNestedInput
+  browsePreference?: Prisma.BrowsePreferenceUncheckedUpdateOneWithoutOwnerNestedInput
   reactionsSent?: Prisma.ProfileReactionUncheckedUpdateManyWithoutActorNestedInput
   reactionsReceived?: Prisma.ProfileReactionUncheckedUpdateManyWithoutTargetNestedInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUncheckedUpdateManyWithoutActorNestedInput
@@ -2883,6 +2972,7 @@ export type UserUncheckedUpdateWithoutMatchesEndedInput = {
   moderationActionsReceived?: Prisma.ModerationActionUncheckedUpdateManyWithoutTargetNestedInput
   otpChallenges?: Prisma.OtpChallengeUncheckedUpdateManyWithoutOwnerNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutOwnerNestedInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUncheckedUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserCreateWithoutNotificationsReceivedInput = {
@@ -2920,6 +3010,7 @@ export type UserCreateWithoutNotificationsReceivedInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneCreateNestedManyWithoutOwnerInput
   contactHashes?: Prisma.ProfileContactHashCreateNestedManyWithoutOwnerInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceCreateNestedOneWithoutOwnerInput
+  browsePreference?: Prisma.BrowsePreferenceCreateNestedOneWithoutOwnerInput
   reactionsSent?: Prisma.ProfileReactionCreateNestedManyWithoutActorInput
   reactionsReceived?: Prisma.ProfileReactionCreateNestedManyWithoutTargetInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryCreateNestedManyWithoutActorInput
@@ -2939,6 +3030,7 @@ export type UserCreateWithoutNotificationsReceivedInput = {
   moderationActionsReceived?: Prisma.ModerationActionCreateNestedManyWithoutTargetInput
   otpChallenges?: Prisma.OtpChallengeCreateNestedManyWithoutOwnerInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutOwnerInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotCreateNestedManyWithoutOwnerInput
 }
 
 export type UserUncheckedCreateWithoutNotificationsReceivedInput = {
@@ -2976,6 +3068,7 @@ export type UserUncheckedCreateWithoutNotificationsReceivedInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneUncheckedCreateNestedManyWithoutOwnerInput
   contactHashes?: Prisma.ProfileContactHashUncheckedCreateNestedManyWithoutOwnerInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUncheckedCreateNestedOneWithoutOwnerInput
+  browsePreference?: Prisma.BrowsePreferenceUncheckedCreateNestedOneWithoutOwnerInput
   reactionsSent?: Prisma.ProfileReactionUncheckedCreateNestedManyWithoutActorInput
   reactionsReceived?: Prisma.ProfileReactionUncheckedCreateNestedManyWithoutTargetInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUncheckedCreateNestedManyWithoutActorInput
@@ -2995,6 +3088,7 @@ export type UserUncheckedCreateWithoutNotificationsReceivedInput = {
   moderationActionsReceived?: Prisma.ModerationActionUncheckedCreateNestedManyWithoutTargetInput
   otpChallenges?: Prisma.OtpChallengeUncheckedCreateNestedManyWithoutOwnerInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutOwnerInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUncheckedCreateNestedManyWithoutOwnerInput
 }
 
 export type UserCreateOrConnectWithoutNotificationsReceivedInput = {
@@ -3037,6 +3131,7 @@ export type UserCreateWithoutNotificationsSentInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneCreateNestedManyWithoutOwnerInput
   contactHashes?: Prisma.ProfileContactHashCreateNestedManyWithoutOwnerInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceCreateNestedOneWithoutOwnerInput
+  browsePreference?: Prisma.BrowsePreferenceCreateNestedOneWithoutOwnerInput
   reactionsSent?: Prisma.ProfileReactionCreateNestedManyWithoutActorInput
   reactionsReceived?: Prisma.ProfileReactionCreateNestedManyWithoutTargetInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryCreateNestedManyWithoutActorInput
@@ -3056,6 +3151,7 @@ export type UserCreateWithoutNotificationsSentInput = {
   moderationActionsReceived?: Prisma.ModerationActionCreateNestedManyWithoutTargetInput
   otpChallenges?: Prisma.OtpChallengeCreateNestedManyWithoutOwnerInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutOwnerInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotCreateNestedManyWithoutOwnerInput
 }
 
 export type UserUncheckedCreateWithoutNotificationsSentInput = {
@@ -3093,6 +3189,7 @@ export type UserUncheckedCreateWithoutNotificationsSentInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneUncheckedCreateNestedManyWithoutOwnerInput
   contactHashes?: Prisma.ProfileContactHashUncheckedCreateNestedManyWithoutOwnerInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUncheckedCreateNestedOneWithoutOwnerInput
+  browsePreference?: Prisma.BrowsePreferenceUncheckedCreateNestedOneWithoutOwnerInput
   reactionsSent?: Prisma.ProfileReactionUncheckedCreateNestedManyWithoutActorInput
   reactionsReceived?: Prisma.ProfileReactionUncheckedCreateNestedManyWithoutTargetInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUncheckedCreateNestedManyWithoutActorInput
@@ -3112,6 +3209,7 @@ export type UserUncheckedCreateWithoutNotificationsSentInput = {
   moderationActionsReceived?: Prisma.ModerationActionUncheckedCreateNestedManyWithoutTargetInput
   otpChallenges?: Prisma.OtpChallengeUncheckedCreateNestedManyWithoutOwnerInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutOwnerInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUncheckedCreateNestedManyWithoutOwnerInput
 }
 
 export type UserCreateOrConnectWithoutNotificationsSentInput = {
@@ -3165,6 +3263,7 @@ export type UserUpdateWithoutNotificationsReceivedInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneUpdateManyWithoutOwnerNestedInput
   contactHashes?: Prisma.ProfileContactHashUpdateManyWithoutOwnerNestedInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUpdateOneWithoutOwnerNestedInput
+  browsePreference?: Prisma.BrowsePreferenceUpdateOneWithoutOwnerNestedInput
   reactionsSent?: Prisma.ProfileReactionUpdateManyWithoutActorNestedInput
   reactionsReceived?: Prisma.ProfileReactionUpdateManyWithoutTargetNestedInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUpdateManyWithoutActorNestedInput
@@ -3184,6 +3283,7 @@ export type UserUpdateWithoutNotificationsReceivedInput = {
   moderationActionsReceived?: Prisma.ModerationActionUpdateManyWithoutTargetNestedInput
   otpChallenges?: Prisma.OtpChallengeUpdateManyWithoutOwnerNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutOwnerNestedInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutNotificationsReceivedInput = {
@@ -3221,6 +3321,7 @@ export type UserUncheckedUpdateWithoutNotificationsReceivedInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneUncheckedUpdateManyWithoutOwnerNestedInput
   contactHashes?: Prisma.ProfileContactHashUncheckedUpdateManyWithoutOwnerNestedInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUncheckedUpdateOneWithoutOwnerNestedInput
+  browsePreference?: Prisma.BrowsePreferenceUncheckedUpdateOneWithoutOwnerNestedInput
   reactionsSent?: Prisma.ProfileReactionUncheckedUpdateManyWithoutActorNestedInput
   reactionsReceived?: Prisma.ProfileReactionUncheckedUpdateManyWithoutTargetNestedInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUncheckedUpdateManyWithoutActorNestedInput
@@ -3240,6 +3341,7 @@ export type UserUncheckedUpdateWithoutNotificationsReceivedInput = {
   moderationActionsReceived?: Prisma.ModerationActionUncheckedUpdateManyWithoutTargetNestedInput
   otpChallenges?: Prisma.OtpChallengeUncheckedUpdateManyWithoutOwnerNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutOwnerNestedInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUncheckedUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUpsertWithoutNotificationsSentInput = {
@@ -3288,6 +3390,7 @@ export type UserUpdateWithoutNotificationsSentInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneUpdateManyWithoutOwnerNestedInput
   contactHashes?: Prisma.ProfileContactHashUpdateManyWithoutOwnerNestedInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUpdateOneWithoutOwnerNestedInput
+  browsePreference?: Prisma.BrowsePreferenceUpdateOneWithoutOwnerNestedInput
   reactionsSent?: Prisma.ProfileReactionUpdateManyWithoutActorNestedInput
   reactionsReceived?: Prisma.ProfileReactionUpdateManyWithoutTargetNestedInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUpdateManyWithoutActorNestedInput
@@ -3307,6 +3410,7 @@ export type UserUpdateWithoutNotificationsSentInput = {
   moderationActionsReceived?: Prisma.ModerationActionUpdateManyWithoutTargetNestedInput
   otpChallenges?: Prisma.OtpChallengeUpdateManyWithoutOwnerNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutOwnerNestedInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutNotificationsSentInput = {
@@ -3344,6 +3448,7 @@ export type UserUncheckedUpdateWithoutNotificationsSentInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneUncheckedUpdateManyWithoutOwnerNestedInput
   contactHashes?: Prisma.ProfileContactHashUncheckedUpdateManyWithoutOwnerNestedInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUncheckedUpdateOneWithoutOwnerNestedInput
+  browsePreference?: Prisma.BrowsePreferenceUncheckedUpdateOneWithoutOwnerNestedInput
   reactionsSent?: Prisma.ProfileReactionUncheckedUpdateManyWithoutActorNestedInput
   reactionsReceived?: Prisma.ProfileReactionUncheckedUpdateManyWithoutTargetNestedInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUncheckedUpdateManyWithoutActorNestedInput
@@ -3363,6 +3468,7 @@ export type UserUncheckedUpdateWithoutNotificationsSentInput = {
   moderationActionsReceived?: Prisma.ModerationActionUncheckedUpdateManyWithoutTargetNestedInput
   otpChallenges?: Prisma.OtpChallengeUncheckedUpdateManyWithoutOwnerNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutOwnerNestedInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUncheckedUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserCreateWithoutBlockedUsersInput = {
@@ -3400,6 +3506,7 @@ export type UserCreateWithoutBlockedUsersInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneCreateNestedManyWithoutOwnerInput
   contactHashes?: Prisma.ProfileContactHashCreateNestedManyWithoutOwnerInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceCreateNestedOneWithoutOwnerInput
+  browsePreference?: Prisma.BrowsePreferenceCreateNestedOneWithoutOwnerInput
   reactionsSent?: Prisma.ProfileReactionCreateNestedManyWithoutActorInput
   reactionsReceived?: Prisma.ProfileReactionCreateNestedManyWithoutTargetInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryCreateNestedManyWithoutActorInput
@@ -3419,6 +3526,7 @@ export type UserCreateWithoutBlockedUsersInput = {
   moderationActionsReceived?: Prisma.ModerationActionCreateNestedManyWithoutTargetInput
   otpChallenges?: Prisma.OtpChallengeCreateNestedManyWithoutOwnerInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutOwnerInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotCreateNestedManyWithoutOwnerInput
 }
 
 export type UserUncheckedCreateWithoutBlockedUsersInput = {
@@ -3456,6 +3564,7 @@ export type UserUncheckedCreateWithoutBlockedUsersInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneUncheckedCreateNestedManyWithoutOwnerInput
   contactHashes?: Prisma.ProfileContactHashUncheckedCreateNestedManyWithoutOwnerInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUncheckedCreateNestedOneWithoutOwnerInput
+  browsePreference?: Prisma.BrowsePreferenceUncheckedCreateNestedOneWithoutOwnerInput
   reactionsSent?: Prisma.ProfileReactionUncheckedCreateNestedManyWithoutActorInput
   reactionsReceived?: Prisma.ProfileReactionUncheckedCreateNestedManyWithoutTargetInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUncheckedCreateNestedManyWithoutActorInput
@@ -3475,6 +3584,7 @@ export type UserUncheckedCreateWithoutBlockedUsersInput = {
   moderationActionsReceived?: Prisma.ModerationActionUncheckedCreateNestedManyWithoutTargetInput
   otpChallenges?: Prisma.OtpChallengeUncheckedCreateNestedManyWithoutOwnerInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutOwnerInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUncheckedCreateNestedManyWithoutOwnerInput
 }
 
 export type UserCreateOrConnectWithoutBlockedUsersInput = {
@@ -3517,6 +3627,7 @@ export type UserCreateWithoutBlockedByUsersInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneCreateNestedManyWithoutOwnerInput
   contactHashes?: Prisma.ProfileContactHashCreateNestedManyWithoutOwnerInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceCreateNestedOneWithoutOwnerInput
+  browsePreference?: Prisma.BrowsePreferenceCreateNestedOneWithoutOwnerInput
   reactionsSent?: Prisma.ProfileReactionCreateNestedManyWithoutActorInput
   reactionsReceived?: Prisma.ProfileReactionCreateNestedManyWithoutTargetInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryCreateNestedManyWithoutActorInput
@@ -3536,6 +3647,7 @@ export type UserCreateWithoutBlockedByUsersInput = {
   moderationActionsReceived?: Prisma.ModerationActionCreateNestedManyWithoutTargetInput
   otpChallenges?: Prisma.OtpChallengeCreateNestedManyWithoutOwnerInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutOwnerInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotCreateNestedManyWithoutOwnerInput
 }
 
 export type UserUncheckedCreateWithoutBlockedByUsersInput = {
@@ -3573,6 +3685,7 @@ export type UserUncheckedCreateWithoutBlockedByUsersInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneUncheckedCreateNestedManyWithoutOwnerInput
   contactHashes?: Prisma.ProfileContactHashUncheckedCreateNestedManyWithoutOwnerInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUncheckedCreateNestedOneWithoutOwnerInput
+  browsePreference?: Prisma.BrowsePreferenceUncheckedCreateNestedOneWithoutOwnerInput
   reactionsSent?: Prisma.ProfileReactionUncheckedCreateNestedManyWithoutActorInput
   reactionsReceived?: Prisma.ProfileReactionUncheckedCreateNestedManyWithoutTargetInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUncheckedCreateNestedManyWithoutActorInput
@@ -3592,6 +3705,7 @@ export type UserUncheckedCreateWithoutBlockedByUsersInput = {
   moderationActionsReceived?: Prisma.ModerationActionUncheckedCreateNestedManyWithoutTargetInput
   otpChallenges?: Prisma.OtpChallengeUncheckedCreateNestedManyWithoutOwnerInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutOwnerInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUncheckedCreateNestedManyWithoutOwnerInput
 }
 
 export type UserCreateOrConnectWithoutBlockedByUsersInput = {
@@ -3645,6 +3759,7 @@ export type UserUpdateWithoutBlockedUsersInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneUpdateManyWithoutOwnerNestedInput
   contactHashes?: Prisma.ProfileContactHashUpdateManyWithoutOwnerNestedInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUpdateOneWithoutOwnerNestedInput
+  browsePreference?: Prisma.BrowsePreferenceUpdateOneWithoutOwnerNestedInput
   reactionsSent?: Prisma.ProfileReactionUpdateManyWithoutActorNestedInput
   reactionsReceived?: Prisma.ProfileReactionUpdateManyWithoutTargetNestedInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUpdateManyWithoutActorNestedInput
@@ -3664,6 +3779,7 @@ export type UserUpdateWithoutBlockedUsersInput = {
   moderationActionsReceived?: Prisma.ModerationActionUpdateManyWithoutTargetNestedInput
   otpChallenges?: Prisma.OtpChallengeUpdateManyWithoutOwnerNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutOwnerNestedInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutBlockedUsersInput = {
@@ -3701,6 +3817,7 @@ export type UserUncheckedUpdateWithoutBlockedUsersInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneUncheckedUpdateManyWithoutOwnerNestedInput
   contactHashes?: Prisma.ProfileContactHashUncheckedUpdateManyWithoutOwnerNestedInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUncheckedUpdateOneWithoutOwnerNestedInput
+  browsePreference?: Prisma.BrowsePreferenceUncheckedUpdateOneWithoutOwnerNestedInput
   reactionsSent?: Prisma.ProfileReactionUncheckedUpdateManyWithoutActorNestedInput
   reactionsReceived?: Prisma.ProfileReactionUncheckedUpdateManyWithoutTargetNestedInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUncheckedUpdateManyWithoutActorNestedInput
@@ -3720,6 +3837,7 @@ export type UserUncheckedUpdateWithoutBlockedUsersInput = {
   moderationActionsReceived?: Prisma.ModerationActionUncheckedUpdateManyWithoutTargetNestedInput
   otpChallenges?: Prisma.OtpChallengeUncheckedUpdateManyWithoutOwnerNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutOwnerNestedInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUncheckedUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUpsertWithoutBlockedByUsersInput = {
@@ -3768,6 +3886,7 @@ export type UserUpdateWithoutBlockedByUsersInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneUpdateManyWithoutOwnerNestedInput
   contactHashes?: Prisma.ProfileContactHashUpdateManyWithoutOwnerNestedInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUpdateOneWithoutOwnerNestedInput
+  browsePreference?: Prisma.BrowsePreferenceUpdateOneWithoutOwnerNestedInput
   reactionsSent?: Prisma.ProfileReactionUpdateManyWithoutActorNestedInput
   reactionsReceived?: Prisma.ProfileReactionUpdateManyWithoutTargetNestedInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUpdateManyWithoutActorNestedInput
@@ -3787,6 +3906,7 @@ export type UserUpdateWithoutBlockedByUsersInput = {
   moderationActionsReceived?: Prisma.ModerationActionUpdateManyWithoutTargetNestedInput
   otpChallenges?: Prisma.OtpChallengeUpdateManyWithoutOwnerNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutOwnerNestedInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutBlockedByUsersInput = {
@@ -3824,6 +3944,7 @@ export type UserUncheckedUpdateWithoutBlockedByUsersInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneUncheckedUpdateManyWithoutOwnerNestedInput
   contactHashes?: Prisma.ProfileContactHashUncheckedUpdateManyWithoutOwnerNestedInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUncheckedUpdateOneWithoutOwnerNestedInput
+  browsePreference?: Prisma.BrowsePreferenceUncheckedUpdateOneWithoutOwnerNestedInput
   reactionsSent?: Prisma.ProfileReactionUncheckedUpdateManyWithoutActorNestedInput
   reactionsReceived?: Prisma.ProfileReactionUncheckedUpdateManyWithoutTargetNestedInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUncheckedUpdateManyWithoutActorNestedInput
@@ -3843,6 +3964,7 @@ export type UserUncheckedUpdateWithoutBlockedByUsersInput = {
   moderationActionsReceived?: Prisma.ModerationActionUncheckedUpdateManyWithoutTargetNestedInput
   otpChallenges?: Prisma.OtpChallengeUncheckedUpdateManyWithoutOwnerNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutOwnerNestedInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUncheckedUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserCreateWithoutReportsSentInput = {
@@ -3880,6 +4002,7 @@ export type UserCreateWithoutReportsSentInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneCreateNestedManyWithoutOwnerInput
   contactHashes?: Prisma.ProfileContactHashCreateNestedManyWithoutOwnerInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceCreateNestedOneWithoutOwnerInput
+  browsePreference?: Prisma.BrowsePreferenceCreateNestedOneWithoutOwnerInput
   reactionsSent?: Prisma.ProfileReactionCreateNestedManyWithoutActorInput
   reactionsReceived?: Prisma.ProfileReactionCreateNestedManyWithoutTargetInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryCreateNestedManyWithoutActorInput
@@ -3899,6 +4022,7 @@ export type UserCreateWithoutReportsSentInput = {
   moderationActionsReceived?: Prisma.ModerationActionCreateNestedManyWithoutTargetInput
   otpChallenges?: Prisma.OtpChallengeCreateNestedManyWithoutOwnerInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutOwnerInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotCreateNestedManyWithoutOwnerInput
 }
 
 export type UserUncheckedCreateWithoutReportsSentInput = {
@@ -3936,6 +4060,7 @@ export type UserUncheckedCreateWithoutReportsSentInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneUncheckedCreateNestedManyWithoutOwnerInput
   contactHashes?: Prisma.ProfileContactHashUncheckedCreateNestedManyWithoutOwnerInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUncheckedCreateNestedOneWithoutOwnerInput
+  browsePreference?: Prisma.BrowsePreferenceUncheckedCreateNestedOneWithoutOwnerInput
   reactionsSent?: Prisma.ProfileReactionUncheckedCreateNestedManyWithoutActorInput
   reactionsReceived?: Prisma.ProfileReactionUncheckedCreateNestedManyWithoutTargetInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUncheckedCreateNestedManyWithoutActorInput
@@ -3955,6 +4080,7 @@ export type UserUncheckedCreateWithoutReportsSentInput = {
   moderationActionsReceived?: Prisma.ModerationActionUncheckedCreateNestedManyWithoutTargetInput
   otpChallenges?: Prisma.OtpChallengeUncheckedCreateNestedManyWithoutOwnerInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutOwnerInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUncheckedCreateNestedManyWithoutOwnerInput
 }
 
 export type UserCreateOrConnectWithoutReportsSentInput = {
@@ -3997,6 +4123,7 @@ export type UserCreateWithoutReportsReceivedInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneCreateNestedManyWithoutOwnerInput
   contactHashes?: Prisma.ProfileContactHashCreateNestedManyWithoutOwnerInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceCreateNestedOneWithoutOwnerInput
+  browsePreference?: Prisma.BrowsePreferenceCreateNestedOneWithoutOwnerInput
   reactionsSent?: Prisma.ProfileReactionCreateNestedManyWithoutActorInput
   reactionsReceived?: Prisma.ProfileReactionCreateNestedManyWithoutTargetInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryCreateNestedManyWithoutActorInput
@@ -4016,6 +4143,7 @@ export type UserCreateWithoutReportsReceivedInput = {
   moderationActionsReceived?: Prisma.ModerationActionCreateNestedManyWithoutTargetInput
   otpChallenges?: Prisma.OtpChallengeCreateNestedManyWithoutOwnerInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutOwnerInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotCreateNestedManyWithoutOwnerInput
 }
 
 export type UserUncheckedCreateWithoutReportsReceivedInput = {
@@ -4053,6 +4181,7 @@ export type UserUncheckedCreateWithoutReportsReceivedInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneUncheckedCreateNestedManyWithoutOwnerInput
   contactHashes?: Prisma.ProfileContactHashUncheckedCreateNestedManyWithoutOwnerInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUncheckedCreateNestedOneWithoutOwnerInput
+  browsePreference?: Prisma.BrowsePreferenceUncheckedCreateNestedOneWithoutOwnerInput
   reactionsSent?: Prisma.ProfileReactionUncheckedCreateNestedManyWithoutActorInput
   reactionsReceived?: Prisma.ProfileReactionUncheckedCreateNestedManyWithoutTargetInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUncheckedCreateNestedManyWithoutActorInput
@@ -4072,6 +4201,7 @@ export type UserUncheckedCreateWithoutReportsReceivedInput = {
   moderationActionsReceived?: Prisma.ModerationActionUncheckedCreateNestedManyWithoutTargetInput
   otpChallenges?: Prisma.OtpChallengeUncheckedCreateNestedManyWithoutOwnerInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutOwnerInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUncheckedCreateNestedManyWithoutOwnerInput
 }
 
 export type UserCreateOrConnectWithoutReportsReceivedInput = {
@@ -4114,6 +4244,7 @@ export type UserCreateWithoutReportsReviewedInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneCreateNestedManyWithoutOwnerInput
   contactHashes?: Prisma.ProfileContactHashCreateNestedManyWithoutOwnerInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceCreateNestedOneWithoutOwnerInput
+  browsePreference?: Prisma.BrowsePreferenceCreateNestedOneWithoutOwnerInput
   reactionsSent?: Prisma.ProfileReactionCreateNestedManyWithoutActorInput
   reactionsReceived?: Prisma.ProfileReactionCreateNestedManyWithoutTargetInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryCreateNestedManyWithoutActorInput
@@ -4133,6 +4264,7 @@ export type UserCreateWithoutReportsReviewedInput = {
   moderationActionsReceived?: Prisma.ModerationActionCreateNestedManyWithoutTargetInput
   otpChallenges?: Prisma.OtpChallengeCreateNestedManyWithoutOwnerInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutOwnerInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotCreateNestedManyWithoutOwnerInput
 }
 
 export type UserUncheckedCreateWithoutReportsReviewedInput = {
@@ -4170,6 +4302,7 @@ export type UserUncheckedCreateWithoutReportsReviewedInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneUncheckedCreateNestedManyWithoutOwnerInput
   contactHashes?: Prisma.ProfileContactHashUncheckedCreateNestedManyWithoutOwnerInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUncheckedCreateNestedOneWithoutOwnerInput
+  browsePreference?: Prisma.BrowsePreferenceUncheckedCreateNestedOneWithoutOwnerInput
   reactionsSent?: Prisma.ProfileReactionUncheckedCreateNestedManyWithoutActorInput
   reactionsReceived?: Prisma.ProfileReactionUncheckedCreateNestedManyWithoutTargetInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUncheckedCreateNestedManyWithoutActorInput
@@ -4189,6 +4322,7 @@ export type UserUncheckedCreateWithoutReportsReviewedInput = {
   moderationActionsReceived?: Prisma.ModerationActionUncheckedCreateNestedManyWithoutTargetInput
   otpChallenges?: Prisma.OtpChallengeUncheckedCreateNestedManyWithoutOwnerInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutOwnerInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUncheckedCreateNestedManyWithoutOwnerInput
 }
 
 export type UserCreateOrConnectWithoutReportsReviewedInput = {
@@ -4242,6 +4376,7 @@ export type UserUpdateWithoutReportsSentInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneUpdateManyWithoutOwnerNestedInput
   contactHashes?: Prisma.ProfileContactHashUpdateManyWithoutOwnerNestedInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUpdateOneWithoutOwnerNestedInput
+  browsePreference?: Prisma.BrowsePreferenceUpdateOneWithoutOwnerNestedInput
   reactionsSent?: Prisma.ProfileReactionUpdateManyWithoutActorNestedInput
   reactionsReceived?: Prisma.ProfileReactionUpdateManyWithoutTargetNestedInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUpdateManyWithoutActorNestedInput
@@ -4261,6 +4396,7 @@ export type UserUpdateWithoutReportsSentInput = {
   moderationActionsReceived?: Prisma.ModerationActionUpdateManyWithoutTargetNestedInput
   otpChallenges?: Prisma.OtpChallengeUpdateManyWithoutOwnerNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutOwnerNestedInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReportsSentInput = {
@@ -4298,6 +4434,7 @@ export type UserUncheckedUpdateWithoutReportsSentInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneUncheckedUpdateManyWithoutOwnerNestedInput
   contactHashes?: Prisma.ProfileContactHashUncheckedUpdateManyWithoutOwnerNestedInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUncheckedUpdateOneWithoutOwnerNestedInput
+  browsePreference?: Prisma.BrowsePreferenceUncheckedUpdateOneWithoutOwnerNestedInput
   reactionsSent?: Prisma.ProfileReactionUncheckedUpdateManyWithoutActorNestedInput
   reactionsReceived?: Prisma.ProfileReactionUncheckedUpdateManyWithoutTargetNestedInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUncheckedUpdateManyWithoutActorNestedInput
@@ -4317,6 +4454,7 @@ export type UserUncheckedUpdateWithoutReportsSentInput = {
   moderationActionsReceived?: Prisma.ModerationActionUncheckedUpdateManyWithoutTargetNestedInput
   otpChallenges?: Prisma.OtpChallengeUncheckedUpdateManyWithoutOwnerNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutOwnerNestedInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUncheckedUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUpsertWithoutReportsReceivedInput = {
@@ -4365,6 +4503,7 @@ export type UserUpdateWithoutReportsReceivedInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneUpdateManyWithoutOwnerNestedInput
   contactHashes?: Prisma.ProfileContactHashUpdateManyWithoutOwnerNestedInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUpdateOneWithoutOwnerNestedInput
+  browsePreference?: Prisma.BrowsePreferenceUpdateOneWithoutOwnerNestedInput
   reactionsSent?: Prisma.ProfileReactionUpdateManyWithoutActorNestedInput
   reactionsReceived?: Prisma.ProfileReactionUpdateManyWithoutTargetNestedInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUpdateManyWithoutActorNestedInput
@@ -4384,6 +4523,7 @@ export type UserUpdateWithoutReportsReceivedInput = {
   moderationActionsReceived?: Prisma.ModerationActionUpdateManyWithoutTargetNestedInput
   otpChallenges?: Prisma.OtpChallengeUpdateManyWithoutOwnerNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutOwnerNestedInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReportsReceivedInput = {
@@ -4421,6 +4561,7 @@ export type UserUncheckedUpdateWithoutReportsReceivedInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneUncheckedUpdateManyWithoutOwnerNestedInput
   contactHashes?: Prisma.ProfileContactHashUncheckedUpdateManyWithoutOwnerNestedInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUncheckedUpdateOneWithoutOwnerNestedInput
+  browsePreference?: Prisma.BrowsePreferenceUncheckedUpdateOneWithoutOwnerNestedInput
   reactionsSent?: Prisma.ProfileReactionUncheckedUpdateManyWithoutActorNestedInput
   reactionsReceived?: Prisma.ProfileReactionUncheckedUpdateManyWithoutTargetNestedInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUncheckedUpdateManyWithoutActorNestedInput
@@ -4440,6 +4581,7 @@ export type UserUncheckedUpdateWithoutReportsReceivedInput = {
   moderationActionsReceived?: Prisma.ModerationActionUncheckedUpdateManyWithoutTargetNestedInput
   otpChallenges?: Prisma.OtpChallengeUncheckedUpdateManyWithoutOwnerNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutOwnerNestedInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUncheckedUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUpsertWithoutReportsReviewedInput = {
@@ -4488,6 +4630,7 @@ export type UserUpdateWithoutReportsReviewedInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneUpdateManyWithoutOwnerNestedInput
   contactHashes?: Prisma.ProfileContactHashUpdateManyWithoutOwnerNestedInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUpdateOneWithoutOwnerNestedInput
+  browsePreference?: Prisma.BrowsePreferenceUpdateOneWithoutOwnerNestedInput
   reactionsSent?: Prisma.ProfileReactionUpdateManyWithoutActorNestedInput
   reactionsReceived?: Prisma.ProfileReactionUpdateManyWithoutTargetNestedInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUpdateManyWithoutActorNestedInput
@@ -4507,6 +4650,7 @@ export type UserUpdateWithoutReportsReviewedInput = {
   moderationActionsReceived?: Prisma.ModerationActionUpdateManyWithoutTargetNestedInput
   otpChallenges?: Prisma.OtpChallengeUpdateManyWithoutOwnerNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutOwnerNestedInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReportsReviewedInput = {
@@ -4544,6 +4688,7 @@ export type UserUncheckedUpdateWithoutReportsReviewedInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneUncheckedUpdateManyWithoutOwnerNestedInput
   contactHashes?: Prisma.ProfileContactHashUncheckedUpdateManyWithoutOwnerNestedInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUncheckedUpdateOneWithoutOwnerNestedInput
+  browsePreference?: Prisma.BrowsePreferenceUncheckedUpdateOneWithoutOwnerNestedInput
   reactionsSent?: Prisma.ProfileReactionUncheckedUpdateManyWithoutActorNestedInput
   reactionsReceived?: Prisma.ProfileReactionUncheckedUpdateManyWithoutTargetNestedInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUncheckedUpdateManyWithoutActorNestedInput
@@ -4563,6 +4708,7 @@ export type UserUncheckedUpdateWithoutReportsReviewedInput = {
   moderationActionsReceived?: Prisma.ModerationActionUncheckedUpdateManyWithoutTargetNestedInput
   otpChallenges?: Prisma.OtpChallengeUncheckedUpdateManyWithoutOwnerNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutOwnerNestedInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUncheckedUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserCreateWithoutModerationActionsTakenInput = {
@@ -4600,6 +4746,7 @@ export type UserCreateWithoutModerationActionsTakenInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneCreateNestedManyWithoutOwnerInput
   contactHashes?: Prisma.ProfileContactHashCreateNestedManyWithoutOwnerInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceCreateNestedOneWithoutOwnerInput
+  browsePreference?: Prisma.BrowsePreferenceCreateNestedOneWithoutOwnerInput
   reactionsSent?: Prisma.ProfileReactionCreateNestedManyWithoutActorInput
   reactionsReceived?: Prisma.ProfileReactionCreateNestedManyWithoutTargetInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryCreateNestedManyWithoutActorInput
@@ -4619,6 +4766,7 @@ export type UserCreateWithoutModerationActionsTakenInput = {
   moderationActionsReceived?: Prisma.ModerationActionCreateNestedManyWithoutTargetInput
   otpChallenges?: Prisma.OtpChallengeCreateNestedManyWithoutOwnerInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutOwnerInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotCreateNestedManyWithoutOwnerInput
 }
 
 export type UserUncheckedCreateWithoutModerationActionsTakenInput = {
@@ -4656,6 +4804,7 @@ export type UserUncheckedCreateWithoutModerationActionsTakenInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneUncheckedCreateNestedManyWithoutOwnerInput
   contactHashes?: Prisma.ProfileContactHashUncheckedCreateNestedManyWithoutOwnerInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUncheckedCreateNestedOneWithoutOwnerInput
+  browsePreference?: Prisma.BrowsePreferenceUncheckedCreateNestedOneWithoutOwnerInput
   reactionsSent?: Prisma.ProfileReactionUncheckedCreateNestedManyWithoutActorInput
   reactionsReceived?: Prisma.ProfileReactionUncheckedCreateNestedManyWithoutTargetInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUncheckedCreateNestedManyWithoutActorInput
@@ -4675,6 +4824,7 @@ export type UserUncheckedCreateWithoutModerationActionsTakenInput = {
   moderationActionsReceived?: Prisma.ModerationActionUncheckedCreateNestedManyWithoutTargetInput
   otpChallenges?: Prisma.OtpChallengeUncheckedCreateNestedManyWithoutOwnerInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutOwnerInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUncheckedCreateNestedManyWithoutOwnerInput
 }
 
 export type UserCreateOrConnectWithoutModerationActionsTakenInput = {
@@ -4717,6 +4867,7 @@ export type UserCreateWithoutModerationActionsReceivedInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneCreateNestedManyWithoutOwnerInput
   contactHashes?: Prisma.ProfileContactHashCreateNestedManyWithoutOwnerInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceCreateNestedOneWithoutOwnerInput
+  browsePreference?: Prisma.BrowsePreferenceCreateNestedOneWithoutOwnerInput
   reactionsSent?: Prisma.ProfileReactionCreateNestedManyWithoutActorInput
   reactionsReceived?: Prisma.ProfileReactionCreateNestedManyWithoutTargetInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryCreateNestedManyWithoutActorInput
@@ -4736,6 +4887,7 @@ export type UserCreateWithoutModerationActionsReceivedInput = {
   moderationActionsTaken?: Prisma.ModerationActionCreateNestedManyWithoutActorInput
   otpChallenges?: Prisma.OtpChallengeCreateNestedManyWithoutOwnerInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutOwnerInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotCreateNestedManyWithoutOwnerInput
 }
 
 export type UserUncheckedCreateWithoutModerationActionsReceivedInput = {
@@ -4773,6 +4925,7 @@ export type UserUncheckedCreateWithoutModerationActionsReceivedInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneUncheckedCreateNestedManyWithoutOwnerInput
   contactHashes?: Prisma.ProfileContactHashUncheckedCreateNestedManyWithoutOwnerInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUncheckedCreateNestedOneWithoutOwnerInput
+  browsePreference?: Prisma.BrowsePreferenceUncheckedCreateNestedOneWithoutOwnerInput
   reactionsSent?: Prisma.ProfileReactionUncheckedCreateNestedManyWithoutActorInput
   reactionsReceived?: Prisma.ProfileReactionUncheckedCreateNestedManyWithoutTargetInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUncheckedCreateNestedManyWithoutActorInput
@@ -4792,6 +4945,7 @@ export type UserUncheckedCreateWithoutModerationActionsReceivedInput = {
   moderationActionsTaken?: Prisma.ModerationActionUncheckedCreateNestedManyWithoutActorInput
   otpChallenges?: Prisma.OtpChallengeUncheckedCreateNestedManyWithoutOwnerInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutOwnerInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUncheckedCreateNestedManyWithoutOwnerInput
 }
 
 export type UserCreateOrConnectWithoutModerationActionsReceivedInput = {
@@ -4845,6 +4999,7 @@ export type UserUpdateWithoutModerationActionsTakenInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneUpdateManyWithoutOwnerNestedInput
   contactHashes?: Prisma.ProfileContactHashUpdateManyWithoutOwnerNestedInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUpdateOneWithoutOwnerNestedInput
+  browsePreference?: Prisma.BrowsePreferenceUpdateOneWithoutOwnerNestedInput
   reactionsSent?: Prisma.ProfileReactionUpdateManyWithoutActorNestedInput
   reactionsReceived?: Prisma.ProfileReactionUpdateManyWithoutTargetNestedInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUpdateManyWithoutActorNestedInput
@@ -4864,6 +5019,7 @@ export type UserUpdateWithoutModerationActionsTakenInput = {
   moderationActionsReceived?: Prisma.ModerationActionUpdateManyWithoutTargetNestedInput
   otpChallenges?: Prisma.OtpChallengeUpdateManyWithoutOwnerNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutOwnerNestedInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutModerationActionsTakenInput = {
@@ -4901,6 +5057,7 @@ export type UserUncheckedUpdateWithoutModerationActionsTakenInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneUncheckedUpdateManyWithoutOwnerNestedInput
   contactHashes?: Prisma.ProfileContactHashUncheckedUpdateManyWithoutOwnerNestedInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUncheckedUpdateOneWithoutOwnerNestedInput
+  browsePreference?: Prisma.BrowsePreferenceUncheckedUpdateOneWithoutOwnerNestedInput
   reactionsSent?: Prisma.ProfileReactionUncheckedUpdateManyWithoutActorNestedInput
   reactionsReceived?: Prisma.ProfileReactionUncheckedUpdateManyWithoutTargetNestedInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUncheckedUpdateManyWithoutActorNestedInput
@@ -4920,6 +5077,7 @@ export type UserUncheckedUpdateWithoutModerationActionsTakenInput = {
   moderationActionsReceived?: Prisma.ModerationActionUncheckedUpdateManyWithoutTargetNestedInput
   otpChallenges?: Prisma.OtpChallengeUncheckedUpdateManyWithoutOwnerNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutOwnerNestedInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUncheckedUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUpsertWithoutModerationActionsReceivedInput = {
@@ -4968,6 +5126,7 @@ export type UserUpdateWithoutModerationActionsReceivedInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneUpdateManyWithoutOwnerNestedInput
   contactHashes?: Prisma.ProfileContactHashUpdateManyWithoutOwnerNestedInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUpdateOneWithoutOwnerNestedInput
+  browsePreference?: Prisma.BrowsePreferenceUpdateOneWithoutOwnerNestedInput
   reactionsSent?: Prisma.ProfileReactionUpdateManyWithoutActorNestedInput
   reactionsReceived?: Prisma.ProfileReactionUpdateManyWithoutTargetNestedInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUpdateManyWithoutActorNestedInput
@@ -4987,6 +5146,7 @@ export type UserUpdateWithoutModerationActionsReceivedInput = {
   moderationActionsTaken?: Prisma.ModerationActionUpdateManyWithoutActorNestedInput
   otpChallenges?: Prisma.OtpChallengeUpdateManyWithoutOwnerNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutOwnerNestedInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutModerationActionsReceivedInput = {
@@ -5024,6 +5184,7 @@ export type UserUncheckedUpdateWithoutModerationActionsReceivedInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneUncheckedUpdateManyWithoutOwnerNestedInput
   contactHashes?: Prisma.ProfileContactHashUncheckedUpdateManyWithoutOwnerNestedInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUncheckedUpdateOneWithoutOwnerNestedInput
+  browsePreference?: Prisma.BrowsePreferenceUncheckedUpdateOneWithoutOwnerNestedInput
   reactionsSent?: Prisma.ProfileReactionUncheckedUpdateManyWithoutActorNestedInput
   reactionsReceived?: Prisma.ProfileReactionUncheckedUpdateManyWithoutTargetNestedInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUncheckedUpdateManyWithoutActorNestedInput
@@ -5043,6 +5204,7 @@ export type UserUncheckedUpdateWithoutModerationActionsReceivedInput = {
   moderationActionsTaken?: Prisma.ModerationActionUncheckedUpdateManyWithoutActorNestedInput
   otpChallenges?: Prisma.OtpChallengeUncheckedUpdateManyWithoutOwnerNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutOwnerNestedInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUncheckedUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserCreateWithoutDiscoveryLocationInput = {
@@ -5079,6 +5241,7 @@ export type UserCreateWithoutDiscoveryLocationInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneCreateNestedManyWithoutOwnerInput
   contactHashes?: Prisma.ProfileContactHashCreateNestedManyWithoutOwnerInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceCreateNestedOneWithoutOwnerInput
+  browsePreference?: Prisma.BrowsePreferenceCreateNestedOneWithoutOwnerInput
   reactionsSent?: Prisma.ProfileReactionCreateNestedManyWithoutActorInput
   reactionsReceived?: Prisma.ProfileReactionCreateNestedManyWithoutTargetInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryCreateNestedManyWithoutActorInput
@@ -5099,6 +5262,7 @@ export type UserCreateWithoutDiscoveryLocationInput = {
   moderationActionsReceived?: Prisma.ModerationActionCreateNestedManyWithoutTargetInput
   otpChallenges?: Prisma.OtpChallengeCreateNestedManyWithoutOwnerInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutOwnerInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotCreateNestedManyWithoutOwnerInput
 }
 
 export type UserUncheckedCreateWithoutDiscoveryLocationInput = {
@@ -5135,6 +5299,7 @@ export type UserUncheckedCreateWithoutDiscoveryLocationInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneUncheckedCreateNestedManyWithoutOwnerInput
   contactHashes?: Prisma.ProfileContactHashUncheckedCreateNestedManyWithoutOwnerInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUncheckedCreateNestedOneWithoutOwnerInput
+  browsePreference?: Prisma.BrowsePreferenceUncheckedCreateNestedOneWithoutOwnerInput
   reactionsSent?: Prisma.ProfileReactionUncheckedCreateNestedManyWithoutActorInput
   reactionsReceived?: Prisma.ProfileReactionUncheckedCreateNestedManyWithoutTargetInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUncheckedCreateNestedManyWithoutActorInput
@@ -5155,6 +5320,7 @@ export type UserUncheckedCreateWithoutDiscoveryLocationInput = {
   moderationActionsReceived?: Prisma.ModerationActionUncheckedCreateNestedManyWithoutTargetInput
   otpChallenges?: Prisma.OtpChallengeUncheckedCreateNestedManyWithoutOwnerInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutOwnerInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUncheckedCreateNestedManyWithoutOwnerInput
 }
 
 export type UserCreateOrConnectWithoutDiscoveryLocationInput = {
@@ -5207,6 +5373,7 @@ export type UserUpdateWithoutDiscoveryLocationInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneUpdateManyWithoutOwnerNestedInput
   contactHashes?: Prisma.ProfileContactHashUpdateManyWithoutOwnerNestedInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUpdateOneWithoutOwnerNestedInput
+  browsePreference?: Prisma.BrowsePreferenceUpdateOneWithoutOwnerNestedInput
   reactionsSent?: Prisma.ProfileReactionUpdateManyWithoutActorNestedInput
   reactionsReceived?: Prisma.ProfileReactionUpdateManyWithoutTargetNestedInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUpdateManyWithoutActorNestedInput
@@ -5227,6 +5394,7 @@ export type UserUpdateWithoutDiscoveryLocationInput = {
   moderationActionsReceived?: Prisma.ModerationActionUpdateManyWithoutTargetNestedInput
   otpChallenges?: Prisma.OtpChallengeUpdateManyWithoutOwnerNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutOwnerNestedInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutDiscoveryLocationInput = {
@@ -5263,6 +5431,7 @@ export type UserUncheckedUpdateWithoutDiscoveryLocationInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneUncheckedUpdateManyWithoutOwnerNestedInput
   contactHashes?: Prisma.ProfileContactHashUncheckedUpdateManyWithoutOwnerNestedInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUncheckedUpdateOneWithoutOwnerNestedInput
+  browsePreference?: Prisma.BrowsePreferenceUncheckedUpdateOneWithoutOwnerNestedInput
   reactionsSent?: Prisma.ProfileReactionUncheckedUpdateManyWithoutActorNestedInput
   reactionsReceived?: Prisma.ProfileReactionUncheckedUpdateManyWithoutTargetNestedInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUncheckedUpdateManyWithoutActorNestedInput
@@ -5283,6 +5452,7 @@ export type UserUncheckedUpdateWithoutDiscoveryLocationInput = {
   moderationActionsReceived?: Prisma.ModerationActionUncheckedUpdateManyWithoutTargetNestedInput
   otpChallenges?: Prisma.OtpChallengeUncheckedUpdateManyWithoutOwnerNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutOwnerNestedInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUncheckedUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserCreateWithoutPrivacySettingsInput = {
@@ -5319,6 +5489,7 @@ export type UserCreateWithoutPrivacySettingsInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneCreateNestedManyWithoutOwnerInput
   contactHashes?: Prisma.ProfileContactHashCreateNestedManyWithoutOwnerInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceCreateNestedOneWithoutOwnerInput
+  browsePreference?: Prisma.BrowsePreferenceCreateNestedOneWithoutOwnerInput
   reactionsSent?: Prisma.ProfileReactionCreateNestedManyWithoutActorInput
   reactionsReceived?: Prisma.ProfileReactionCreateNestedManyWithoutTargetInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryCreateNestedManyWithoutActorInput
@@ -5339,6 +5510,7 @@ export type UserCreateWithoutPrivacySettingsInput = {
   moderationActionsReceived?: Prisma.ModerationActionCreateNestedManyWithoutTargetInput
   otpChallenges?: Prisma.OtpChallengeCreateNestedManyWithoutOwnerInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutOwnerInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotCreateNestedManyWithoutOwnerInput
 }
 
 export type UserUncheckedCreateWithoutPrivacySettingsInput = {
@@ -5375,6 +5547,7 @@ export type UserUncheckedCreateWithoutPrivacySettingsInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneUncheckedCreateNestedManyWithoutOwnerInput
   contactHashes?: Prisma.ProfileContactHashUncheckedCreateNestedManyWithoutOwnerInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUncheckedCreateNestedOneWithoutOwnerInput
+  browsePreference?: Prisma.BrowsePreferenceUncheckedCreateNestedOneWithoutOwnerInput
   reactionsSent?: Prisma.ProfileReactionUncheckedCreateNestedManyWithoutActorInput
   reactionsReceived?: Prisma.ProfileReactionUncheckedCreateNestedManyWithoutTargetInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUncheckedCreateNestedManyWithoutActorInput
@@ -5395,6 +5568,7 @@ export type UserUncheckedCreateWithoutPrivacySettingsInput = {
   moderationActionsReceived?: Prisma.ModerationActionUncheckedCreateNestedManyWithoutTargetInput
   otpChallenges?: Prisma.OtpChallengeUncheckedCreateNestedManyWithoutOwnerInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutOwnerInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUncheckedCreateNestedManyWithoutOwnerInput
 }
 
 export type UserCreateOrConnectWithoutPrivacySettingsInput = {
@@ -5447,6 +5621,7 @@ export type UserUpdateWithoutPrivacySettingsInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneUpdateManyWithoutOwnerNestedInput
   contactHashes?: Prisma.ProfileContactHashUpdateManyWithoutOwnerNestedInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUpdateOneWithoutOwnerNestedInput
+  browsePreference?: Prisma.BrowsePreferenceUpdateOneWithoutOwnerNestedInput
   reactionsSent?: Prisma.ProfileReactionUpdateManyWithoutActorNestedInput
   reactionsReceived?: Prisma.ProfileReactionUpdateManyWithoutTargetNestedInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUpdateManyWithoutActorNestedInput
@@ -5467,6 +5642,7 @@ export type UserUpdateWithoutPrivacySettingsInput = {
   moderationActionsReceived?: Prisma.ModerationActionUpdateManyWithoutTargetNestedInput
   otpChallenges?: Prisma.OtpChallengeUpdateManyWithoutOwnerNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutOwnerNestedInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPrivacySettingsInput = {
@@ -5503,6 +5679,7 @@ export type UserUncheckedUpdateWithoutPrivacySettingsInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneUncheckedUpdateManyWithoutOwnerNestedInput
   contactHashes?: Prisma.ProfileContactHashUncheckedUpdateManyWithoutOwnerNestedInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUncheckedUpdateOneWithoutOwnerNestedInput
+  browsePreference?: Prisma.BrowsePreferenceUncheckedUpdateOneWithoutOwnerNestedInput
   reactionsSent?: Prisma.ProfileReactionUncheckedUpdateManyWithoutActorNestedInput
   reactionsReceived?: Prisma.ProfileReactionUncheckedUpdateManyWithoutTargetNestedInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUncheckedUpdateManyWithoutActorNestedInput
@@ -5523,6 +5700,7 @@ export type UserUncheckedUpdateWithoutPrivacySettingsInput = {
   moderationActionsReceived?: Prisma.ModerationActionUncheckedUpdateManyWithoutTargetNestedInput
   otpChallenges?: Prisma.OtpChallengeUncheckedUpdateManyWithoutOwnerNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutOwnerNestedInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUncheckedUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserCreateWithoutAreaExclusionZonesInput = {
@@ -5559,6 +5737,7 @@ export type UserCreateWithoutAreaExclusionZonesInput = {
   privacySettings?: Prisma.ProfilePrivacySettingCreateNestedOneWithoutOwnerInput
   contactHashes?: Prisma.ProfileContactHashCreateNestedManyWithoutOwnerInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceCreateNestedOneWithoutOwnerInput
+  browsePreference?: Prisma.BrowsePreferenceCreateNestedOneWithoutOwnerInput
   reactionsSent?: Prisma.ProfileReactionCreateNestedManyWithoutActorInput
   reactionsReceived?: Prisma.ProfileReactionCreateNestedManyWithoutTargetInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryCreateNestedManyWithoutActorInput
@@ -5579,6 +5758,7 @@ export type UserCreateWithoutAreaExclusionZonesInput = {
   moderationActionsReceived?: Prisma.ModerationActionCreateNestedManyWithoutTargetInput
   otpChallenges?: Prisma.OtpChallengeCreateNestedManyWithoutOwnerInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutOwnerInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotCreateNestedManyWithoutOwnerInput
 }
 
 export type UserUncheckedCreateWithoutAreaExclusionZonesInput = {
@@ -5615,6 +5795,7 @@ export type UserUncheckedCreateWithoutAreaExclusionZonesInput = {
   privacySettings?: Prisma.ProfilePrivacySettingUncheckedCreateNestedOneWithoutOwnerInput
   contactHashes?: Prisma.ProfileContactHashUncheckedCreateNestedManyWithoutOwnerInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUncheckedCreateNestedOneWithoutOwnerInput
+  browsePreference?: Prisma.BrowsePreferenceUncheckedCreateNestedOneWithoutOwnerInput
   reactionsSent?: Prisma.ProfileReactionUncheckedCreateNestedManyWithoutActorInput
   reactionsReceived?: Prisma.ProfileReactionUncheckedCreateNestedManyWithoutTargetInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUncheckedCreateNestedManyWithoutActorInput
@@ -5635,6 +5816,7 @@ export type UserUncheckedCreateWithoutAreaExclusionZonesInput = {
   moderationActionsReceived?: Prisma.ModerationActionUncheckedCreateNestedManyWithoutTargetInput
   otpChallenges?: Prisma.OtpChallengeUncheckedCreateNestedManyWithoutOwnerInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutOwnerInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUncheckedCreateNestedManyWithoutOwnerInput
 }
 
 export type UserCreateOrConnectWithoutAreaExclusionZonesInput = {
@@ -5687,6 +5869,7 @@ export type UserUpdateWithoutAreaExclusionZonesInput = {
   privacySettings?: Prisma.ProfilePrivacySettingUpdateOneWithoutOwnerNestedInput
   contactHashes?: Prisma.ProfileContactHashUpdateManyWithoutOwnerNestedInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUpdateOneWithoutOwnerNestedInput
+  browsePreference?: Prisma.BrowsePreferenceUpdateOneWithoutOwnerNestedInput
   reactionsSent?: Prisma.ProfileReactionUpdateManyWithoutActorNestedInput
   reactionsReceived?: Prisma.ProfileReactionUpdateManyWithoutTargetNestedInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUpdateManyWithoutActorNestedInput
@@ -5707,6 +5890,7 @@ export type UserUpdateWithoutAreaExclusionZonesInput = {
   moderationActionsReceived?: Prisma.ModerationActionUpdateManyWithoutTargetNestedInput
   otpChallenges?: Prisma.OtpChallengeUpdateManyWithoutOwnerNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutOwnerNestedInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAreaExclusionZonesInput = {
@@ -5743,6 +5927,7 @@ export type UserUncheckedUpdateWithoutAreaExclusionZonesInput = {
   privacySettings?: Prisma.ProfilePrivacySettingUncheckedUpdateOneWithoutOwnerNestedInput
   contactHashes?: Prisma.ProfileContactHashUncheckedUpdateManyWithoutOwnerNestedInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUncheckedUpdateOneWithoutOwnerNestedInput
+  browsePreference?: Prisma.BrowsePreferenceUncheckedUpdateOneWithoutOwnerNestedInput
   reactionsSent?: Prisma.ProfileReactionUncheckedUpdateManyWithoutActorNestedInput
   reactionsReceived?: Prisma.ProfileReactionUncheckedUpdateManyWithoutTargetNestedInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUncheckedUpdateManyWithoutActorNestedInput
@@ -5763,6 +5948,7 @@ export type UserUncheckedUpdateWithoutAreaExclusionZonesInput = {
   moderationActionsReceived?: Prisma.ModerationActionUncheckedUpdateManyWithoutTargetNestedInput
   otpChallenges?: Prisma.OtpChallengeUncheckedUpdateManyWithoutOwnerNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutOwnerNestedInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUncheckedUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserCreateWithoutContactHashesInput = {
@@ -5799,6 +5985,7 @@ export type UserCreateWithoutContactHashesInput = {
   privacySettings?: Prisma.ProfilePrivacySettingCreateNestedOneWithoutOwnerInput
   areaExclusionZones?: Prisma.AreaExclusionZoneCreateNestedManyWithoutOwnerInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceCreateNestedOneWithoutOwnerInput
+  browsePreference?: Prisma.BrowsePreferenceCreateNestedOneWithoutOwnerInput
   reactionsSent?: Prisma.ProfileReactionCreateNestedManyWithoutActorInput
   reactionsReceived?: Prisma.ProfileReactionCreateNestedManyWithoutTargetInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryCreateNestedManyWithoutActorInput
@@ -5819,6 +6006,7 @@ export type UserCreateWithoutContactHashesInput = {
   moderationActionsReceived?: Prisma.ModerationActionCreateNestedManyWithoutTargetInput
   otpChallenges?: Prisma.OtpChallengeCreateNestedManyWithoutOwnerInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutOwnerInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotCreateNestedManyWithoutOwnerInput
 }
 
 export type UserUncheckedCreateWithoutContactHashesInput = {
@@ -5855,6 +6043,7 @@ export type UserUncheckedCreateWithoutContactHashesInput = {
   privacySettings?: Prisma.ProfilePrivacySettingUncheckedCreateNestedOneWithoutOwnerInput
   areaExclusionZones?: Prisma.AreaExclusionZoneUncheckedCreateNestedManyWithoutOwnerInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUncheckedCreateNestedOneWithoutOwnerInput
+  browsePreference?: Prisma.BrowsePreferenceUncheckedCreateNestedOneWithoutOwnerInput
   reactionsSent?: Prisma.ProfileReactionUncheckedCreateNestedManyWithoutActorInput
   reactionsReceived?: Prisma.ProfileReactionUncheckedCreateNestedManyWithoutTargetInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUncheckedCreateNestedManyWithoutActorInput
@@ -5875,6 +6064,7 @@ export type UserUncheckedCreateWithoutContactHashesInput = {
   moderationActionsReceived?: Prisma.ModerationActionUncheckedCreateNestedManyWithoutTargetInput
   otpChallenges?: Prisma.OtpChallengeUncheckedCreateNestedManyWithoutOwnerInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutOwnerInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUncheckedCreateNestedManyWithoutOwnerInput
 }
 
 export type UserCreateOrConnectWithoutContactHashesInput = {
@@ -5927,6 +6117,7 @@ export type UserUpdateWithoutContactHashesInput = {
   privacySettings?: Prisma.ProfilePrivacySettingUpdateOneWithoutOwnerNestedInput
   areaExclusionZones?: Prisma.AreaExclusionZoneUpdateManyWithoutOwnerNestedInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUpdateOneWithoutOwnerNestedInput
+  browsePreference?: Prisma.BrowsePreferenceUpdateOneWithoutOwnerNestedInput
   reactionsSent?: Prisma.ProfileReactionUpdateManyWithoutActorNestedInput
   reactionsReceived?: Prisma.ProfileReactionUpdateManyWithoutTargetNestedInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUpdateManyWithoutActorNestedInput
@@ -5947,6 +6138,7 @@ export type UserUpdateWithoutContactHashesInput = {
   moderationActionsReceived?: Prisma.ModerationActionUpdateManyWithoutTargetNestedInput
   otpChallenges?: Prisma.OtpChallengeUpdateManyWithoutOwnerNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutOwnerNestedInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutContactHashesInput = {
@@ -5983,6 +6175,7 @@ export type UserUncheckedUpdateWithoutContactHashesInput = {
   privacySettings?: Prisma.ProfilePrivacySettingUncheckedUpdateOneWithoutOwnerNestedInput
   areaExclusionZones?: Prisma.AreaExclusionZoneUncheckedUpdateManyWithoutOwnerNestedInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUncheckedUpdateOneWithoutOwnerNestedInput
+  browsePreference?: Prisma.BrowsePreferenceUncheckedUpdateOneWithoutOwnerNestedInput
   reactionsSent?: Prisma.ProfileReactionUncheckedUpdateManyWithoutActorNestedInput
   reactionsReceived?: Prisma.ProfileReactionUncheckedUpdateManyWithoutTargetNestedInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUncheckedUpdateManyWithoutActorNestedInput
@@ -6003,6 +6196,7 @@ export type UserUncheckedUpdateWithoutContactHashesInput = {
   moderationActionsReceived?: Prisma.ModerationActionUncheckedUpdateManyWithoutTargetNestedInput
   otpChallenges?: Prisma.OtpChallengeUncheckedUpdateManyWithoutOwnerNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutOwnerNestedInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUncheckedUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserCreateWithoutDiscoveryPreferenceInput = {
@@ -6039,6 +6233,7 @@ export type UserCreateWithoutDiscoveryPreferenceInput = {
   privacySettings?: Prisma.ProfilePrivacySettingCreateNestedOneWithoutOwnerInput
   areaExclusionZones?: Prisma.AreaExclusionZoneCreateNestedManyWithoutOwnerInput
   contactHashes?: Prisma.ProfileContactHashCreateNestedManyWithoutOwnerInput
+  browsePreference?: Prisma.BrowsePreferenceCreateNestedOneWithoutOwnerInput
   reactionsSent?: Prisma.ProfileReactionCreateNestedManyWithoutActorInput
   reactionsReceived?: Prisma.ProfileReactionCreateNestedManyWithoutTargetInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryCreateNestedManyWithoutActorInput
@@ -6059,6 +6254,7 @@ export type UserCreateWithoutDiscoveryPreferenceInput = {
   moderationActionsReceived?: Prisma.ModerationActionCreateNestedManyWithoutTargetInput
   otpChallenges?: Prisma.OtpChallengeCreateNestedManyWithoutOwnerInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutOwnerInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotCreateNestedManyWithoutOwnerInput
 }
 
 export type UserUncheckedCreateWithoutDiscoveryPreferenceInput = {
@@ -6095,6 +6291,7 @@ export type UserUncheckedCreateWithoutDiscoveryPreferenceInput = {
   privacySettings?: Prisma.ProfilePrivacySettingUncheckedCreateNestedOneWithoutOwnerInput
   areaExclusionZones?: Prisma.AreaExclusionZoneUncheckedCreateNestedManyWithoutOwnerInput
   contactHashes?: Prisma.ProfileContactHashUncheckedCreateNestedManyWithoutOwnerInput
+  browsePreference?: Prisma.BrowsePreferenceUncheckedCreateNestedOneWithoutOwnerInput
   reactionsSent?: Prisma.ProfileReactionUncheckedCreateNestedManyWithoutActorInput
   reactionsReceived?: Prisma.ProfileReactionUncheckedCreateNestedManyWithoutTargetInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUncheckedCreateNestedManyWithoutActorInput
@@ -6115,6 +6312,7 @@ export type UserUncheckedCreateWithoutDiscoveryPreferenceInput = {
   moderationActionsReceived?: Prisma.ModerationActionUncheckedCreateNestedManyWithoutTargetInput
   otpChallenges?: Prisma.OtpChallengeUncheckedCreateNestedManyWithoutOwnerInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutOwnerInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUncheckedCreateNestedManyWithoutOwnerInput
 }
 
 export type UserCreateOrConnectWithoutDiscoveryPreferenceInput = {
@@ -6167,6 +6365,7 @@ export type UserUpdateWithoutDiscoveryPreferenceInput = {
   privacySettings?: Prisma.ProfilePrivacySettingUpdateOneWithoutOwnerNestedInput
   areaExclusionZones?: Prisma.AreaExclusionZoneUpdateManyWithoutOwnerNestedInput
   contactHashes?: Prisma.ProfileContactHashUpdateManyWithoutOwnerNestedInput
+  browsePreference?: Prisma.BrowsePreferenceUpdateOneWithoutOwnerNestedInput
   reactionsSent?: Prisma.ProfileReactionUpdateManyWithoutActorNestedInput
   reactionsReceived?: Prisma.ProfileReactionUpdateManyWithoutTargetNestedInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUpdateManyWithoutActorNestedInput
@@ -6187,6 +6386,7 @@ export type UserUpdateWithoutDiscoveryPreferenceInput = {
   moderationActionsReceived?: Prisma.ModerationActionUpdateManyWithoutTargetNestedInput
   otpChallenges?: Prisma.OtpChallengeUpdateManyWithoutOwnerNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutOwnerNestedInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutDiscoveryPreferenceInput = {
@@ -6223,6 +6423,504 @@ export type UserUncheckedUpdateWithoutDiscoveryPreferenceInput = {
   privacySettings?: Prisma.ProfilePrivacySettingUncheckedUpdateOneWithoutOwnerNestedInput
   areaExclusionZones?: Prisma.AreaExclusionZoneUncheckedUpdateManyWithoutOwnerNestedInput
   contactHashes?: Prisma.ProfileContactHashUncheckedUpdateManyWithoutOwnerNestedInput
+  browsePreference?: Prisma.BrowsePreferenceUncheckedUpdateOneWithoutOwnerNestedInput
+  reactionsSent?: Prisma.ProfileReactionUncheckedUpdateManyWithoutActorNestedInput
+  reactionsReceived?: Prisma.ProfileReactionUncheckedUpdateManyWithoutTargetNestedInput
+  reactionEventsSent?: Prisma.ProfileReactionHistoryUncheckedUpdateManyWithoutActorNestedInput
+  reactionEventsReceived?: Prisma.ProfileReactionHistoryUncheckedUpdateManyWithoutTargetNestedInput
+  savedProfiles?: Prisma.SavedProfileUncheckedUpdateManyWithoutOwnerNestedInput
+  savedBy?: Prisma.SavedProfileUncheckedUpdateManyWithoutTargetNestedInput
+  matchesAsFirst?: Prisma.MatchUncheckedUpdateManyWithoutFirstUserNestedInput
+  matchesAsSecond?: Prisma.MatchUncheckedUpdateManyWithoutSecondUserNestedInput
+  matchesEnded?: Prisma.MatchUncheckedUpdateManyWithoutUnmatchedByUserNestedInput
+  notificationsReceived?: Prisma.NotificationUncheckedUpdateManyWithoutRecipientNestedInput
+  notificationsSent?: Prisma.NotificationUncheckedUpdateManyWithoutActorNestedInput
+  blockedUsers?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockerNestedInput
+  blockedByUsers?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockedNestedInput
+  reportsSent?: Prisma.UserReportUncheckedUpdateManyWithoutReporterNestedInput
+  reportsReceived?: Prisma.UserReportUncheckedUpdateManyWithoutReportedNestedInput
+  reportsReviewed?: Prisma.UserReportUncheckedUpdateManyWithoutReviewerNestedInput
+  moderationActionsTaken?: Prisma.ModerationActionUncheckedUpdateManyWithoutActorNestedInput
+  moderationActionsReceived?: Prisma.ModerationActionUncheckedUpdateManyWithoutTargetNestedInput
+  otpChallenges?: Prisma.OtpChallengeUncheckedUpdateManyWithoutOwnerNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutOwnerNestedInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUncheckedUpdateManyWithoutOwnerNestedInput
+}
+
+export type UserCreateWithoutBrowsePreferenceInput = {
+  id?: string
+  fullName: string
+  email: string
+  mobileNumber: string
+  dateOfBirth: Date | string
+  passwordHash?: string | null
+  tokenVersion?: number
+  emailVerified?: boolean
+  mobileVerified?: boolean
+  googleSubject?: string | null
+  is18PlusDeclared: boolean
+  ageDeclarationAt: Date | string
+  accountStatus?: $Enums.AccountStatus
+  isSynthetic?: boolean
+  syntheticBatchId?: string | null
+  syntheticRefId?: string | null
+  deletionRequestedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  mediaAssets?: Prisma.MediaAssetCreateNestedManyWithoutOwnerInput
+  verificationSessions?: Prisma.VerificationSessionCreateNestedManyWithoutOwnerInput
+  humanVerifications?: Prisma.HumanVerificationCreateNestedManyWithoutOwnerInput
+  reviewedVerifications?: Prisma.HumanVerificationCreateNestedManyWithoutReviewerInput
+  storageReservations?: Prisma.MediaStorageReservationCreateNestedManyWithoutOwnerInput
+  deletionJobs?: Prisma.MediaDeletionJobCreateNestedManyWithoutOwnerInput
+  datingIntentSelections?: Prisma.DatingIntentSelectionCreateNestedManyWithoutOwnerInput
+  discoveryModeSelections?: Prisma.DiscoveryModeSelectionCreateNestedManyWithoutOwnerInput
+  profile?: Prisma.ProfileCreateNestedOneWithoutOwnerInput
+  discoveryLocation?: Prisma.ProfileGeoLocationCreateNestedOneWithoutOwnerInput
+  privacySettings?: Prisma.ProfilePrivacySettingCreateNestedOneWithoutOwnerInput
+  areaExclusionZones?: Prisma.AreaExclusionZoneCreateNestedManyWithoutOwnerInput
+  contactHashes?: Prisma.ProfileContactHashCreateNestedManyWithoutOwnerInput
+  discoveryPreference?: Prisma.DiscoverySearchPreferenceCreateNestedOneWithoutOwnerInput
+  reactionsSent?: Prisma.ProfileReactionCreateNestedManyWithoutActorInput
+  reactionsReceived?: Prisma.ProfileReactionCreateNestedManyWithoutTargetInput
+  reactionEventsSent?: Prisma.ProfileReactionHistoryCreateNestedManyWithoutActorInput
+  reactionEventsReceived?: Prisma.ProfileReactionHistoryCreateNestedManyWithoutTargetInput
+  savedProfiles?: Prisma.SavedProfileCreateNestedManyWithoutOwnerInput
+  savedBy?: Prisma.SavedProfileCreateNestedManyWithoutTargetInput
+  matchesAsFirst?: Prisma.MatchCreateNestedManyWithoutFirstUserInput
+  matchesAsSecond?: Prisma.MatchCreateNestedManyWithoutSecondUserInput
+  matchesEnded?: Prisma.MatchCreateNestedManyWithoutUnmatchedByUserInput
+  notificationsReceived?: Prisma.NotificationCreateNestedManyWithoutRecipientInput
+  notificationsSent?: Prisma.NotificationCreateNestedManyWithoutActorInput
+  blockedUsers?: Prisma.UserBlockCreateNestedManyWithoutBlockerInput
+  blockedByUsers?: Prisma.UserBlockCreateNestedManyWithoutBlockedInput
+  reportsSent?: Prisma.UserReportCreateNestedManyWithoutReporterInput
+  reportsReceived?: Prisma.UserReportCreateNestedManyWithoutReportedInput
+  reportsReviewed?: Prisma.UserReportCreateNestedManyWithoutReviewerInput
+  moderationActionsTaken?: Prisma.ModerationActionCreateNestedManyWithoutActorInput
+  moderationActionsReceived?: Prisma.ModerationActionCreateNestedManyWithoutTargetInput
+  otpChallenges?: Prisma.OtpChallengeCreateNestedManyWithoutOwnerInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutOwnerInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotCreateNestedManyWithoutOwnerInput
+}
+
+export type UserUncheckedCreateWithoutBrowsePreferenceInput = {
+  id?: string
+  fullName: string
+  email: string
+  mobileNumber: string
+  dateOfBirth: Date | string
+  passwordHash?: string | null
+  tokenVersion?: number
+  emailVerified?: boolean
+  mobileVerified?: boolean
+  googleSubject?: string | null
+  is18PlusDeclared: boolean
+  ageDeclarationAt: Date | string
+  accountStatus?: $Enums.AccountStatus
+  isSynthetic?: boolean
+  syntheticBatchId?: string | null
+  syntheticRefId?: string | null
+  deletionRequestedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  mediaAssets?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutOwnerInput
+  verificationSessions?: Prisma.VerificationSessionUncheckedCreateNestedManyWithoutOwnerInput
+  humanVerifications?: Prisma.HumanVerificationUncheckedCreateNestedManyWithoutOwnerInput
+  reviewedVerifications?: Prisma.HumanVerificationUncheckedCreateNestedManyWithoutReviewerInput
+  storageReservations?: Prisma.MediaStorageReservationUncheckedCreateNestedManyWithoutOwnerInput
+  deletionJobs?: Prisma.MediaDeletionJobUncheckedCreateNestedManyWithoutOwnerInput
+  datingIntentSelections?: Prisma.DatingIntentSelectionUncheckedCreateNestedManyWithoutOwnerInput
+  discoveryModeSelections?: Prisma.DiscoveryModeSelectionUncheckedCreateNestedManyWithoutOwnerInput
+  profile?: Prisma.ProfileUncheckedCreateNestedOneWithoutOwnerInput
+  discoveryLocation?: Prisma.ProfileGeoLocationUncheckedCreateNestedOneWithoutOwnerInput
+  privacySettings?: Prisma.ProfilePrivacySettingUncheckedCreateNestedOneWithoutOwnerInput
+  areaExclusionZones?: Prisma.AreaExclusionZoneUncheckedCreateNestedManyWithoutOwnerInput
+  contactHashes?: Prisma.ProfileContactHashUncheckedCreateNestedManyWithoutOwnerInput
+  discoveryPreference?: Prisma.DiscoverySearchPreferenceUncheckedCreateNestedOneWithoutOwnerInput
+  reactionsSent?: Prisma.ProfileReactionUncheckedCreateNestedManyWithoutActorInput
+  reactionsReceived?: Prisma.ProfileReactionUncheckedCreateNestedManyWithoutTargetInput
+  reactionEventsSent?: Prisma.ProfileReactionHistoryUncheckedCreateNestedManyWithoutActorInput
+  reactionEventsReceived?: Prisma.ProfileReactionHistoryUncheckedCreateNestedManyWithoutTargetInput
+  savedProfiles?: Prisma.SavedProfileUncheckedCreateNestedManyWithoutOwnerInput
+  savedBy?: Prisma.SavedProfileUncheckedCreateNestedManyWithoutTargetInput
+  matchesAsFirst?: Prisma.MatchUncheckedCreateNestedManyWithoutFirstUserInput
+  matchesAsSecond?: Prisma.MatchUncheckedCreateNestedManyWithoutSecondUserInput
+  matchesEnded?: Prisma.MatchUncheckedCreateNestedManyWithoutUnmatchedByUserInput
+  notificationsReceived?: Prisma.NotificationUncheckedCreateNestedManyWithoutRecipientInput
+  notificationsSent?: Prisma.NotificationUncheckedCreateNestedManyWithoutActorInput
+  blockedUsers?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockerInput
+  blockedByUsers?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockedInput
+  reportsSent?: Prisma.UserReportUncheckedCreateNestedManyWithoutReporterInput
+  reportsReceived?: Prisma.UserReportUncheckedCreateNestedManyWithoutReportedInput
+  reportsReviewed?: Prisma.UserReportUncheckedCreateNestedManyWithoutReviewerInput
+  moderationActionsTaken?: Prisma.ModerationActionUncheckedCreateNestedManyWithoutActorInput
+  moderationActionsReceived?: Prisma.ModerationActionUncheckedCreateNestedManyWithoutTargetInput
+  otpChallenges?: Prisma.OtpChallengeUncheckedCreateNestedManyWithoutOwnerInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutOwnerInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUncheckedCreateNestedManyWithoutOwnerInput
+}
+
+export type UserCreateOrConnectWithoutBrowsePreferenceInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutBrowsePreferenceInput, Prisma.UserUncheckedCreateWithoutBrowsePreferenceInput>
+}
+
+export type UserUpsertWithoutBrowsePreferenceInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutBrowsePreferenceInput, Prisma.UserUncheckedUpdateWithoutBrowsePreferenceInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutBrowsePreferenceInput, Prisma.UserUncheckedCreateWithoutBrowsePreferenceInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutBrowsePreferenceInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutBrowsePreferenceInput, Prisma.UserUncheckedUpdateWithoutBrowsePreferenceInput>
+}
+
+export type UserUpdateWithoutBrowsePreferenceInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  mobileNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  dateOfBirth?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mobileVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  googleSubject?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is18PlusDeclared?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  ageDeclarationAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accountStatus?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  isSynthetic?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  syntheticBatchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  syntheticRefId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  mediaAssets?: Prisma.MediaAssetUpdateManyWithoutOwnerNestedInput
+  verificationSessions?: Prisma.VerificationSessionUpdateManyWithoutOwnerNestedInput
+  humanVerifications?: Prisma.HumanVerificationUpdateManyWithoutOwnerNestedInput
+  reviewedVerifications?: Prisma.HumanVerificationUpdateManyWithoutReviewerNestedInput
+  storageReservations?: Prisma.MediaStorageReservationUpdateManyWithoutOwnerNestedInput
+  deletionJobs?: Prisma.MediaDeletionJobUpdateManyWithoutOwnerNestedInput
+  datingIntentSelections?: Prisma.DatingIntentSelectionUpdateManyWithoutOwnerNestedInput
+  discoveryModeSelections?: Prisma.DiscoveryModeSelectionUpdateManyWithoutOwnerNestedInput
+  profile?: Prisma.ProfileUpdateOneWithoutOwnerNestedInput
+  discoveryLocation?: Prisma.ProfileGeoLocationUpdateOneWithoutOwnerNestedInput
+  privacySettings?: Prisma.ProfilePrivacySettingUpdateOneWithoutOwnerNestedInput
+  areaExclusionZones?: Prisma.AreaExclusionZoneUpdateManyWithoutOwnerNestedInput
+  contactHashes?: Prisma.ProfileContactHashUpdateManyWithoutOwnerNestedInput
+  discoveryPreference?: Prisma.DiscoverySearchPreferenceUpdateOneWithoutOwnerNestedInput
+  reactionsSent?: Prisma.ProfileReactionUpdateManyWithoutActorNestedInput
+  reactionsReceived?: Prisma.ProfileReactionUpdateManyWithoutTargetNestedInput
+  reactionEventsSent?: Prisma.ProfileReactionHistoryUpdateManyWithoutActorNestedInput
+  reactionEventsReceived?: Prisma.ProfileReactionHistoryUpdateManyWithoutTargetNestedInput
+  savedProfiles?: Prisma.SavedProfileUpdateManyWithoutOwnerNestedInput
+  savedBy?: Prisma.SavedProfileUpdateManyWithoutTargetNestedInput
+  matchesAsFirst?: Prisma.MatchUpdateManyWithoutFirstUserNestedInput
+  matchesAsSecond?: Prisma.MatchUpdateManyWithoutSecondUserNestedInput
+  matchesEnded?: Prisma.MatchUpdateManyWithoutUnmatchedByUserNestedInput
+  notificationsReceived?: Prisma.NotificationUpdateManyWithoutRecipientNestedInput
+  notificationsSent?: Prisma.NotificationUpdateManyWithoutActorNestedInput
+  blockedUsers?: Prisma.UserBlockUpdateManyWithoutBlockerNestedInput
+  blockedByUsers?: Prisma.UserBlockUpdateManyWithoutBlockedNestedInput
+  reportsSent?: Prisma.UserReportUpdateManyWithoutReporterNestedInput
+  reportsReceived?: Prisma.UserReportUpdateManyWithoutReportedNestedInput
+  reportsReviewed?: Prisma.UserReportUpdateManyWithoutReviewerNestedInput
+  moderationActionsTaken?: Prisma.ModerationActionUpdateManyWithoutActorNestedInput
+  moderationActionsReceived?: Prisma.ModerationActionUpdateManyWithoutTargetNestedInput
+  otpChallenges?: Prisma.OtpChallengeUpdateManyWithoutOwnerNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutOwnerNestedInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUpdateManyWithoutOwnerNestedInput
+}
+
+export type UserUncheckedUpdateWithoutBrowsePreferenceInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  mobileNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  dateOfBirth?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mobileVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  googleSubject?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is18PlusDeclared?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  ageDeclarationAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accountStatus?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  isSynthetic?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  syntheticBatchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  syntheticRefId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  mediaAssets?: Prisma.MediaAssetUncheckedUpdateManyWithoutOwnerNestedInput
+  verificationSessions?: Prisma.VerificationSessionUncheckedUpdateManyWithoutOwnerNestedInput
+  humanVerifications?: Prisma.HumanVerificationUncheckedUpdateManyWithoutOwnerNestedInput
+  reviewedVerifications?: Prisma.HumanVerificationUncheckedUpdateManyWithoutReviewerNestedInput
+  storageReservations?: Prisma.MediaStorageReservationUncheckedUpdateManyWithoutOwnerNestedInput
+  deletionJobs?: Prisma.MediaDeletionJobUncheckedUpdateManyWithoutOwnerNestedInput
+  datingIntentSelections?: Prisma.DatingIntentSelectionUncheckedUpdateManyWithoutOwnerNestedInput
+  discoveryModeSelections?: Prisma.DiscoveryModeSelectionUncheckedUpdateManyWithoutOwnerNestedInput
+  profile?: Prisma.ProfileUncheckedUpdateOneWithoutOwnerNestedInput
+  discoveryLocation?: Prisma.ProfileGeoLocationUncheckedUpdateOneWithoutOwnerNestedInput
+  privacySettings?: Prisma.ProfilePrivacySettingUncheckedUpdateOneWithoutOwnerNestedInput
+  areaExclusionZones?: Prisma.AreaExclusionZoneUncheckedUpdateManyWithoutOwnerNestedInput
+  contactHashes?: Prisma.ProfileContactHashUncheckedUpdateManyWithoutOwnerNestedInput
+  discoveryPreference?: Prisma.DiscoverySearchPreferenceUncheckedUpdateOneWithoutOwnerNestedInput
+  reactionsSent?: Prisma.ProfileReactionUncheckedUpdateManyWithoutActorNestedInput
+  reactionsReceived?: Prisma.ProfileReactionUncheckedUpdateManyWithoutTargetNestedInput
+  reactionEventsSent?: Prisma.ProfileReactionHistoryUncheckedUpdateManyWithoutActorNestedInput
+  reactionEventsReceived?: Prisma.ProfileReactionHistoryUncheckedUpdateManyWithoutTargetNestedInput
+  savedProfiles?: Prisma.SavedProfileUncheckedUpdateManyWithoutOwnerNestedInput
+  savedBy?: Prisma.SavedProfileUncheckedUpdateManyWithoutTargetNestedInput
+  matchesAsFirst?: Prisma.MatchUncheckedUpdateManyWithoutFirstUserNestedInput
+  matchesAsSecond?: Prisma.MatchUncheckedUpdateManyWithoutSecondUserNestedInput
+  matchesEnded?: Prisma.MatchUncheckedUpdateManyWithoutUnmatchedByUserNestedInput
+  notificationsReceived?: Prisma.NotificationUncheckedUpdateManyWithoutRecipientNestedInput
+  notificationsSent?: Prisma.NotificationUncheckedUpdateManyWithoutActorNestedInput
+  blockedUsers?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockerNestedInput
+  blockedByUsers?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockedNestedInput
+  reportsSent?: Prisma.UserReportUncheckedUpdateManyWithoutReporterNestedInput
+  reportsReceived?: Prisma.UserReportUncheckedUpdateManyWithoutReportedNestedInput
+  reportsReviewed?: Prisma.UserReportUncheckedUpdateManyWithoutReviewerNestedInput
+  moderationActionsTaken?: Prisma.ModerationActionUncheckedUpdateManyWithoutActorNestedInput
+  moderationActionsReceived?: Prisma.ModerationActionUncheckedUpdateManyWithoutTargetNestedInput
+  otpChallenges?: Prisma.OtpChallengeUncheckedUpdateManyWithoutOwnerNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutOwnerNestedInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUncheckedUpdateManyWithoutOwnerNestedInput
+}
+
+export type UserCreateWithoutDiscoveryFeedSnapshotsInput = {
+  id?: string
+  fullName: string
+  email: string
+  mobileNumber: string
+  dateOfBirth: Date | string
+  passwordHash?: string | null
+  tokenVersion?: number
+  emailVerified?: boolean
+  mobileVerified?: boolean
+  googleSubject?: string | null
+  is18PlusDeclared: boolean
+  ageDeclarationAt: Date | string
+  accountStatus?: $Enums.AccountStatus
+  isSynthetic?: boolean
+  syntheticBatchId?: string | null
+  syntheticRefId?: string | null
+  deletionRequestedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  mediaAssets?: Prisma.MediaAssetCreateNestedManyWithoutOwnerInput
+  verificationSessions?: Prisma.VerificationSessionCreateNestedManyWithoutOwnerInput
+  humanVerifications?: Prisma.HumanVerificationCreateNestedManyWithoutOwnerInput
+  reviewedVerifications?: Prisma.HumanVerificationCreateNestedManyWithoutReviewerInput
+  storageReservations?: Prisma.MediaStorageReservationCreateNestedManyWithoutOwnerInput
+  deletionJobs?: Prisma.MediaDeletionJobCreateNestedManyWithoutOwnerInput
+  datingIntentSelections?: Prisma.DatingIntentSelectionCreateNestedManyWithoutOwnerInput
+  discoveryModeSelections?: Prisma.DiscoveryModeSelectionCreateNestedManyWithoutOwnerInput
+  profile?: Prisma.ProfileCreateNestedOneWithoutOwnerInput
+  discoveryLocation?: Prisma.ProfileGeoLocationCreateNestedOneWithoutOwnerInput
+  privacySettings?: Prisma.ProfilePrivacySettingCreateNestedOneWithoutOwnerInput
+  areaExclusionZones?: Prisma.AreaExclusionZoneCreateNestedManyWithoutOwnerInput
+  contactHashes?: Prisma.ProfileContactHashCreateNestedManyWithoutOwnerInput
+  discoveryPreference?: Prisma.DiscoverySearchPreferenceCreateNestedOneWithoutOwnerInput
+  browsePreference?: Prisma.BrowsePreferenceCreateNestedOneWithoutOwnerInput
+  reactionsSent?: Prisma.ProfileReactionCreateNestedManyWithoutActorInput
+  reactionsReceived?: Prisma.ProfileReactionCreateNestedManyWithoutTargetInput
+  reactionEventsSent?: Prisma.ProfileReactionHistoryCreateNestedManyWithoutActorInput
+  reactionEventsReceived?: Prisma.ProfileReactionHistoryCreateNestedManyWithoutTargetInput
+  savedProfiles?: Prisma.SavedProfileCreateNestedManyWithoutOwnerInput
+  savedBy?: Prisma.SavedProfileCreateNestedManyWithoutTargetInput
+  matchesAsFirst?: Prisma.MatchCreateNestedManyWithoutFirstUserInput
+  matchesAsSecond?: Prisma.MatchCreateNestedManyWithoutSecondUserInput
+  matchesEnded?: Prisma.MatchCreateNestedManyWithoutUnmatchedByUserInput
+  notificationsReceived?: Prisma.NotificationCreateNestedManyWithoutRecipientInput
+  notificationsSent?: Prisma.NotificationCreateNestedManyWithoutActorInput
+  blockedUsers?: Prisma.UserBlockCreateNestedManyWithoutBlockerInput
+  blockedByUsers?: Prisma.UserBlockCreateNestedManyWithoutBlockedInput
+  reportsSent?: Prisma.UserReportCreateNestedManyWithoutReporterInput
+  reportsReceived?: Prisma.UserReportCreateNestedManyWithoutReportedInput
+  reportsReviewed?: Prisma.UserReportCreateNestedManyWithoutReviewerInput
+  moderationActionsTaken?: Prisma.ModerationActionCreateNestedManyWithoutActorInput
+  moderationActionsReceived?: Prisma.ModerationActionCreateNestedManyWithoutTargetInput
+  otpChallenges?: Prisma.OtpChallengeCreateNestedManyWithoutOwnerInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutOwnerInput
+}
+
+export type UserUncheckedCreateWithoutDiscoveryFeedSnapshotsInput = {
+  id?: string
+  fullName: string
+  email: string
+  mobileNumber: string
+  dateOfBirth: Date | string
+  passwordHash?: string | null
+  tokenVersion?: number
+  emailVerified?: boolean
+  mobileVerified?: boolean
+  googleSubject?: string | null
+  is18PlusDeclared: boolean
+  ageDeclarationAt: Date | string
+  accountStatus?: $Enums.AccountStatus
+  isSynthetic?: boolean
+  syntheticBatchId?: string | null
+  syntheticRefId?: string | null
+  deletionRequestedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  mediaAssets?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutOwnerInput
+  verificationSessions?: Prisma.VerificationSessionUncheckedCreateNestedManyWithoutOwnerInput
+  humanVerifications?: Prisma.HumanVerificationUncheckedCreateNestedManyWithoutOwnerInput
+  reviewedVerifications?: Prisma.HumanVerificationUncheckedCreateNestedManyWithoutReviewerInput
+  storageReservations?: Prisma.MediaStorageReservationUncheckedCreateNestedManyWithoutOwnerInput
+  deletionJobs?: Prisma.MediaDeletionJobUncheckedCreateNestedManyWithoutOwnerInput
+  datingIntentSelections?: Prisma.DatingIntentSelectionUncheckedCreateNestedManyWithoutOwnerInput
+  discoveryModeSelections?: Prisma.DiscoveryModeSelectionUncheckedCreateNestedManyWithoutOwnerInput
+  profile?: Prisma.ProfileUncheckedCreateNestedOneWithoutOwnerInput
+  discoveryLocation?: Prisma.ProfileGeoLocationUncheckedCreateNestedOneWithoutOwnerInput
+  privacySettings?: Prisma.ProfilePrivacySettingUncheckedCreateNestedOneWithoutOwnerInput
+  areaExclusionZones?: Prisma.AreaExclusionZoneUncheckedCreateNestedManyWithoutOwnerInput
+  contactHashes?: Prisma.ProfileContactHashUncheckedCreateNestedManyWithoutOwnerInput
+  discoveryPreference?: Prisma.DiscoverySearchPreferenceUncheckedCreateNestedOneWithoutOwnerInput
+  browsePreference?: Prisma.BrowsePreferenceUncheckedCreateNestedOneWithoutOwnerInput
+  reactionsSent?: Prisma.ProfileReactionUncheckedCreateNestedManyWithoutActorInput
+  reactionsReceived?: Prisma.ProfileReactionUncheckedCreateNestedManyWithoutTargetInput
+  reactionEventsSent?: Prisma.ProfileReactionHistoryUncheckedCreateNestedManyWithoutActorInput
+  reactionEventsReceived?: Prisma.ProfileReactionHistoryUncheckedCreateNestedManyWithoutTargetInput
+  savedProfiles?: Prisma.SavedProfileUncheckedCreateNestedManyWithoutOwnerInput
+  savedBy?: Prisma.SavedProfileUncheckedCreateNestedManyWithoutTargetInput
+  matchesAsFirst?: Prisma.MatchUncheckedCreateNestedManyWithoutFirstUserInput
+  matchesAsSecond?: Prisma.MatchUncheckedCreateNestedManyWithoutSecondUserInput
+  matchesEnded?: Prisma.MatchUncheckedCreateNestedManyWithoutUnmatchedByUserInput
+  notificationsReceived?: Prisma.NotificationUncheckedCreateNestedManyWithoutRecipientInput
+  notificationsSent?: Prisma.NotificationUncheckedCreateNestedManyWithoutActorInput
+  blockedUsers?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockerInput
+  blockedByUsers?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockedInput
+  reportsSent?: Prisma.UserReportUncheckedCreateNestedManyWithoutReporterInput
+  reportsReceived?: Prisma.UserReportUncheckedCreateNestedManyWithoutReportedInput
+  reportsReviewed?: Prisma.UserReportUncheckedCreateNestedManyWithoutReviewerInput
+  moderationActionsTaken?: Prisma.ModerationActionUncheckedCreateNestedManyWithoutActorInput
+  moderationActionsReceived?: Prisma.ModerationActionUncheckedCreateNestedManyWithoutTargetInput
+  otpChallenges?: Prisma.OtpChallengeUncheckedCreateNestedManyWithoutOwnerInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutOwnerInput
+}
+
+export type UserCreateOrConnectWithoutDiscoveryFeedSnapshotsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutDiscoveryFeedSnapshotsInput, Prisma.UserUncheckedCreateWithoutDiscoveryFeedSnapshotsInput>
+}
+
+export type UserUpsertWithoutDiscoveryFeedSnapshotsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutDiscoveryFeedSnapshotsInput, Prisma.UserUncheckedUpdateWithoutDiscoveryFeedSnapshotsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutDiscoveryFeedSnapshotsInput, Prisma.UserUncheckedCreateWithoutDiscoveryFeedSnapshotsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutDiscoveryFeedSnapshotsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutDiscoveryFeedSnapshotsInput, Prisma.UserUncheckedUpdateWithoutDiscoveryFeedSnapshotsInput>
+}
+
+export type UserUpdateWithoutDiscoveryFeedSnapshotsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  mobileNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  dateOfBirth?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mobileVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  googleSubject?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is18PlusDeclared?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  ageDeclarationAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accountStatus?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  isSynthetic?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  syntheticBatchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  syntheticRefId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  mediaAssets?: Prisma.MediaAssetUpdateManyWithoutOwnerNestedInput
+  verificationSessions?: Prisma.VerificationSessionUpdateManyWithoutOwnerNestedInput
+  humanVerifications?: Prisma.HumanVerificationUpdateManyWithoutOwnerNestedInput
+  reviewedVerifications?: Prisma.HumanVerificationUpdateManyWithoutReviewerNestedInput
+  storageReservations?: Prisma.MediaStorageReservationUpdateManyWithoutOwnerNestedInput
+  deletionJobs?: Prisma.MediaDeletionJobUpdateManyWithoutOwnerNestedInput
+  datingIntentSelections?: Prisma.DatingIntentSelectionUpdateManyWithoutOwnerNestedInput
+  discoveryModeSelections?: Prisma.DiscoveryModeSelectionUpdateManyWithoutOwnerNestedInput
+  profile?: Prisma.ProfileUpdateOneWithoutOwnerNestedInput
+  discoveryLocation?: Prisma.ProfileGeoLocationUpdateOneWithoutOwnerNestedInput
+  privacySettings?: Prisma.ProfilePrivacySettingUpdateOneWithoutOwnerNestedInput
+  areaExclusionZones?: Prisma.AreaExclusionZoneUpdateManyWithoutOwnerNestedInput
+  contactHashes?: Prisma.ProfileContactHashUpdateManyWithoutOwnerNestedInput
+  discoveryPreference?: Prisma.DiscoverySearchPreferenceUpdateOneWithoutOwnerNestedInput
+  browsePreference?: Prisma.BrowsePreferenceUpdateOneWithoutOwnerNestedInput
+  reactionsSent?: Prisma.ProfileReactionUpdateManyWithoutActorNestedInput
+  reactionsReceived?: Prisma.ProfileReactionUpdateManyWithoutTargetNestedInput
+  reactionEventsSent?: Prisma.ProfileReactionHistoryUpdateManyWithoutActorNestedInput
+  reactionEventsReceived?: Prisma.ProfileReactionHistoryUpdateManyWithoutTargetNestedInput
+  savedProfiles?: Prisma.SavedProfileUpdateManyWithoutOwnerNestedInput
+  savedBy?: Prisma.SavedProfileUpdateManyWithoutTargetNestedInput
+  matchesAsFirst?: Prisma.MatchUpdateManyWithoutFirstUserNestedInput
+  matchesAsSecond?: Prisma.MatchUpdateManyWithoutSecondUserNestedInput
+  matchesEnded?: Prisma.MatchUpdateManyWithoutUnmatchedByUserNestedInput
+  notificationsReceived?: Prisma.NotificationUpdateManyWithoutRecipientNestedInput
+  notificationsSent?: Prisma.NotificationUpdateManyWithoutActorNestedInput
+  blockedUsers?: Prisma.UserBlockUpdateManyWithoutBlockerNestedInput
+  blockedByUsers?: Prisma.UserBlockUpdateManyWithoutBlockedNestedInput
+  reportsSent?: Prisma.UserReportUpdateManyWithoutReporterNestedInput
+  reportsReceived?: Prisma.UserReportUpdateManyWithoutReportedNestedInput
+  reportsReviewed?: Prisma.UserReportUpdateManyWithoutReviewerNestedInput
+  moderationActionsTaken?: Prisma.ModerationActionUpdateManyWithoutActorNestedInput
+  moderationActionsReceived?: Prisma.ModerationActionUpdateManyWithoutTargetNestedInput
+  otpChallenges?: Prisma.OtpChallengeUpdateManyWithoutOwnerNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutOwnerNestedInput
+}
+
+export type UserUncheckedUpdateWithoutDiscoveryFeedSnapshotsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  mobileNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  dateOfBirth?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mobileVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  googleSubject?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is18PlusDeclared?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  ageDeclarationAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accountStatus?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  isSynthetic?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  syntheticBatchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  syntheticRefId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  mediaAssets?: Prisma.MediaAssetUncheckedUpdateManyWithoutOwnerNestedInput
+  verificationSessions?: Prisma.VerificationSessionUncheckedUpdateManyWithoutOwnerNestedInput
+  humanVerifications?: Prisma.HumanVerificationUncheckedUpdateManyWithoutOwnerNestedInput
+  reviewedVerifications?: Prisma.HumanVerificationUncheckedUpdateManyWithoutReviewerNestedInput
+  storageReservations?: Prisma.MediaStorageReservationUncheckedUpdateManyWithoutOwnerNestedInput
+  deletionJobs?: Prisma.MediaDeletionJobUncheckedUpdateManyWithoutOwnerNestedInput
+  datingIntentSelections?: Prisma.DatingIntentSelectionUncheckedUpdateManyWithoutOwnerNestedInput
+  discoveryModeSelections?: Prisma.DiscoveryModeSelectionUncheckedUpdateManyWithoutOwnerNestedInput
+  profile?: Prisma.ProfileUncheckedUpdateOneWithoutOwnerNestedInput
+  discoveryLocation?: Prisma.ProfileGeoLocationUncheckedUpdateOneWithoutOwnerNestedInput
+  privacySettings?: Prisma.ProfilePrivacySettingUncheckedUpdateOneWithoutOwnerNestedInput
+  areaExclusionZones?: Prisma.AreaExclusionZoneUncheckedUpdateManyWithoutOwnerNestedInput
+  contactHashes?: Prisma.ProfileContactHashUncheckedUpdateManyWithoutOwnerNestedInput
+  discoveryPreference?: Prisma.DiscoverySearchPreferenceUncheckedUpdateOneWithoutOwnerNestedInput
+  browsePreference?: Prisma.BrowsePreferenceUncheckedUpdateOneWithoutOwnerNestedInput
   reactionsSent?: Prisma.ProfileReactionUncheckedUpdateManyWithoutActorNestedInput
   reactionsReceived?: Prisma.ProfileReactionUncheckedUpdateManyWithoutTargetNestedInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUncheckedUpdateManyWithoutActorNestedInput
@@ -6280,6 +6978,7 @@ export type UserCreateWithoutReactionsSentInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneCreateNestedManyWithoutOwnerInput
   contactHashes?: Prisma.ProfileContactHashCreateNestedManyWithoutOwnerInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceCreateNestedOneWithoutOwnerInput
+  browsePreference?: Prisma.BrowsePreferenceCreateNestedOneWithoutOwnerInput
   reactionsReceived?: Prisma.ProfileReactionCreateNestedManyWithoutTargetInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryCreateNestedManyWithoutActorInput
   reactionEventsReceived?: Prisma.ProfileReactionHistoryCreateNestedManyWithoutTargetInput
@@ -6299,6 +6998,7 @@ export type UserCreateWithoutReactionsSentInput = {
   moderationActionsReceived?: Prisma.ModerationActionCreateNestedManyWithoutTargetInput
   otpChallenges?: Prisma.OtpChallengeCreateNestedManyWithoutOwnerInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutOwnerInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotCreateNestedManyWithoutOwnerInput
 }
 
 export type UserUncheckedCreateWithoutReactionsSentInput = {
@@ -6336,6 +7036,7 @@ export type UserUncheckedCreateWithoutReactionsSentInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneUncheckedCreateNestedManyWithoutOwnerInput
   contactHashes?: Prisma.ProfileContactHashUncheckedCreateNestedManyWithoutOwnerInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUncheckedCreateNestedOneWithoutOwnerInput
+  browsePreference?: Prisma.BrowsePreferenceUncheckedCreateNestedOneWithoutOwnerInput
   reactionsReceived?: Prisma.ProfileReactionUncheckedCreateNestedManyWithoutTargetInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUncheckedCreateNestedManyWithoutActorInput
   reactionEventsReceived?: Prisma.ProfileReactionHistoryUncheckedCreateNestedManyWithoutTargetInput
@@ -6355,6 +7056,7 @@ export type UserUncheckedCreateWithoutReactionsSentInput = {
   moderationActionsReceived?: Prisma.ModerationActionUncheckedCreateNestedManyWithoutTargetInput
   otpChallenges?: Prisma.OtpChallengeUncheckedCreateNestedManyWithoutOwnerInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutOwnerInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUncheckedCreateNestedManyWithoutOwnerInput
 }
 
 export type UserCreateOrConnectWithoutReactionsSentInput = {
@@ -6397,6 +7099,7 @@ export type UserCreateWithoutReactionsReceivedInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneCreateNestedManyWithoutOwnerInput
   contactHashes?: Prisma.ProfileContactHashCreateNestedManyWithoutOwnerInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceCreateNestedOneWithoutOwnerInput
+  browsePreference?: Prisma.BrowsePreferenceCreateNestedOneWithoutOwnerInput
   reactionsSent?: Prisma.ProfileReactionCreateNestedManyWithoutActorInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryCreateNestedManyWithoutActorInput
   reactionEventsReceived?: Prisma.ProfileReactionHistoryCreateNestedManyWithoutTargetInput
@@ -6416,6 +7119,7 @@ export type UserCreateWithoutReactionsReceivedInput = {
   moderationActionsReceived?: Prisma.ModerationActionCreateNestedManyWithoutTargetInput
   otpChallenges?: Prisma.OtpChallengeCreateNestedManyWithoutOwnerInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutOwnerInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotCreateNestedManyWithoutOwnerInput
 }
 
 export type UserUncheckedCreateWithoutReactionsReceivedInput = {
@@ -6453,6 +7157,7 @@ export type UserUncheckedCreateWithoutReactionsReceivedInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneUncheckedCreateNestedManyWithoutOwnerInput
   contactHashes?: Prisma.ProfileContactHashUncheckedCreateNestedManyWithoutOwnerInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUncheckedCreateNestedOneWithoutOwnerInput
+  browsePreference?: Prisma.BrowsePreferenceUncheckedCreateNestedOneWithoutOwnerInput
   reactionsSent?: Prisma.ProfileReactionUncheckedCreateNestedManyWithoutActorInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUncheckedCreateNestedManyWithoutActorInput
   reactionEventsReceived?: Prisma.ProfileReactionHistoryUncheckedCreateNestedManyWithoutTargetInput
@@ -6472,6 +7177,7 @@ export type UserUncheckedCreateWithoutReactionsReceivedInput = {
   moderationActionsReceived?: Prisma.ModerationActionUncheckedCreateNestedManyWithoutTargetInput
   otpChallenges?: Prisma.OtpChallengeUncheckedCreateNestedManyWithoutOwnerInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutOwnerInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUncheckedCreateNestedManyWithoutOwnerInput
 }
 
 export type UserCreateOrConnectWithoutReactionsReceivedInput = {
@@ -6525,6 +7231,7 @@ export type UserUpdateWithoutReactionsSentInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneUpdateManyWithoutOwnerNestedInput
   contactHashes?: Prisma.ProfileContactHashUpdateManyWithoutOwnerNestedInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUpdateOneWithoutOwnerNestedInput
+  browsePreference?: Prisma.BrowsePreferenceUpdateOneWithoutOwnerNestedInput
   reactionsReceived?: Prisma.ProfileReactionUpdateManyWithoutTargetNestedInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUpdateManyWithoutActorNestedInput
   reactionEventsReceived?: Prisma.ProfileReactionHistoryUpdateManyWithoutTargetNestedInput
@@ -6544,6 +7251,7 @@ export type UserUpdateWithoutReactionsSentInput = {
   moderationActionsReceived?: Prisma.ModerationActionUpdateManyWithoutTargetNestedInput
   otpChallenges?: Prisma.OtpChallengeUpdateManyWithoutOwnerNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutOwnerNestedInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReactionsSentInput = {
@@ -6581,6 +7289,7 @@ export type UserUncheckedUpdateWithoutReactionsSentInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneUncheckedUpdateManyWithoutOwnerNestedInput
   contactHashes?: Prisma.ProfileContactHashUncheckedUpdateManyWithoutOwnerNestedInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUncheckedUpdateOneWithoutOwnerNestedInput
+  browsePreference?: Prisma.BrowsePreferenceUncheckedUpdateOneWithoutOwnerNestedInput
   reactionsReceived?: Prisma.ProfileReactionUncheckedUpdateManyWithoutTargetNestedInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUncheckedUpdateManyWithoutActorNestedInput
   reactionEventsReceived?: Prisma.ProfileReactionHistoryUncheckedUpdateManyWithoutTargetNestedInput
@@ -6600,6 +7309,7 @@ export type UserUncheckedUpdateWithoutReactionsSentInput = {
   moderationActionsReceived?: Prisma.ModerationActionUncheckedUpdateManyWithoutTargetNestedInput
   otpChallenges?: Prisma.OtpChallengeUncheckedUpdateManyWithoutOwnerNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutOwnerNestedInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUncheckedUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUpsertWithoutReactionsReceivedInput = {
@@ -6648,6 +7358,7 @@ export type UserUpdateWithoutReactionsReceivedInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneUpdateManyWithoutOwnerNestedInput
   contactHashes?: Prisma.ProfileContactHashUpdateManyWithoutOwnerNestedInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUpdateOneWithoutOwnerNestedInput
+  browsePreference?: Prisma.BrowsePreferenceUpdateOneWithoutOwnerNestedInput
   reactionsSent?: Prisma.ProfileReactionUpdateManyWithoutActorNestedInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUpdateManyWithoutActorNestedInput
   reactionEventsReceived?: Prisma.ProfileReactionHistoryUpdateManyWithoutTargetNestedInput
@@ -6667,6 +7378,7 @@ export type UserUpdateWithoutReactionsReceivedInput = {
   moderationActionsReceived?: Prisma.ModerationActionUpdateManyWithoutTargetNestedInput
   otpChallenges?: Prisma.OtpChallengeUpdateManyWithoutOwnerNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutOwnerNestedInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReactionsReceivedInput = {
@@ -6704,6 +7416,7 @@ export type UserUncheckedUpdateWithoutReactionsReceivedInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneUncheckedUpdateManyWithoutOwnerNestedInput
   contactHashes?: Prisma.ProfileContactHashUncheckedUpdateManyWithoutOwnerNestedInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUncheckedUpdateOneWithoutOwnerNestedInput
+  browsePreference?: Prisma.BrowsePreferenceUncheckedUpdateOneWithoutOwnerNestedInput
   reactionsSent?: Prisma.ProfileReactionUncheckedUpdateManyWithoutActorNestedInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUncheckedUpdateManyWithoutActorNestedInput
   reactionEventsReceived?: Prisma.ProfileReactionHistoryUncheckedUpdateManyWithoutTargetNestedInput
@@ -6723,6 +7436,7 @@ export type UserUncheckedUpdateWithoutReactionsReceivedInput = {
   moderationActionsReceived?: Prisma.ModerationActionUncheckedUpdateManyWithoutTargetNestedInput
   otpChallenges?: Prisma.OtpChallengeUncheckedUpdateManyWithoutOwnerNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutOwnerNestedInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUncheckedUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserCreateWithoutReactionEventsSentInput = {
@@ -6760,6 +7474,7 @@ export type UserCreateWithoutReactionEventsSentInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneCreateNestedManyWithoutOwnerInput
   contactHashes?: Prisma.ProfileContactHashCreateNestedManyWithoutOwnerInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceCreateNestedOneWithoutOwnerInput
+  browsePreference?: Prisma.BrowsePreferenceCreateNestedOneWithoutOwnerInput
   reactionsSent?: Prisma.ProfileReactionCreateNestedManyWithoutActorInput
   reactionsReceived?: Prisma.ProfileReactionCreateNestedManyWithoutTargetInput
   reactionEventsReceived?: Prisma.ProfileReactionHistoryCreateNestedManyWithoutTargetInput
@@ -6779,6 +7494,7 @@ export type UserCreateWithoutReactionEventsSentInput = {
   moderationActionsReceived?: Prisma.ModerationActionCreateNestedManyWithoutTargetInput
   otpChallenges?: Prisma.OtpChallengeCreateNestedManyWithoutOwnerInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutOwnerInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotCreateNestedManyWithoutOwnerInput
 }
 
 export type UserUncheckedCreateWithoutReactionEventsSentInput = {
@@ -6816,6 +7532,7 @@ export type UserUncheckedCreateWithoutReactionEventsSentInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneUncheckedCreateNestedManyWithoutOwnerInput
   contactHashes?: Prisma.ProfileContactHashUncheckedCreateNestedManyWithoutOwnerInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUncheckedCreateNestedOneWithoutOwnerInput
+  browsePreference?: Prisma.BrowsePreferenceUncheckedCreateNestedOneWithoutOwnerInput
   reactionsSent?: Prisma.ProfileReactionUncheckedCreateNestedManyWithoutActorInput
   reactionsReceived?: Prisma.ProfileReactionUncheckedCreateNestedManyWithoutTargetInput
   reactionEventsReceived?: Prisma.ProfileReactionHistoryUncheckedCreateNestedManyWithoutTargetInput
@@ -6835,6 +7552,7 @@ export type UserUncheckedCreateWithoutReactionEventsSentInput = {
   moderationActionsReceived?: Prisma.ModerationActionUncheckedCreateNestedManyWithoutTargetInput
   otpChallenges?: Prisma.OtpChallengeUncheckedCreateNestedManyWithoutOwnerInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutOwnerInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUncheckedCreateNestedManyWithoutOwnerInput
 }
 
 export type UserCreateOrConnectWithoutReactionEventsSentInput = {
@@ -6877,6 +7595,7 @@ export type UserCreateWithoutReactionEventsReceivedInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneCreateNestedManyWithoutOwnerInput
   contactHashes?: Prisma.ProfileContactHashCreateNestedManyWithoutOwnerInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceCreateNestedOneWithoutOwnerInput
+  browsePreference?: Prisma.BrowsePreferenceCreateNestedOneWithoutOwnerInput
   reactionsSent?: Prisma.ProfileReactionCreateNestedManyWithoutActorInput
   reactionsReceived?: Prisma.ProfileReactionCreateNestedManyWithoutTargetInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryCreateNestedManyWithoutActorInput
@@ -6896,6 +7615,7 @@ export type UserCreateWithoutReactionEventsReceivedInput = {
   moderationActionsReceived?: Prisma.ModerationActionCreateNestedManyWithoutTargetInput
   otpChallenges?: Prisma.OtpChallengeCreateNestedManyWithoutOwnerInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutOwnerInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotCreateNestedManyWithoutOwnerInput
 }
 
 export type UserUncheckedCreateWithoutReactionEventsReceivedInput = {
@@ -6933,6 +7653,7 @@ export type UserUncheckedCreateWithoutReactionEventsReceivedInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneUncheckedCreateNestedManyWithoutOwnerInput
   contactHashes?: Prisma.ProfileContactHashUncheckedCreateNestedManyWithoutOwnerInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUncheckedCreateNestedOneWithoutOwnerInput
+  browsePreference?: Prisma.BrowsePreferenceUncheckedCreateNestedOneWithoutOwnerInput
   reactionsSent?: Prisma.ProfileReactionUncheckedCreateNestedManyWithoutActorInput
   reactionsReceived?: Prisma.ProfileReactionUncheckedCreateNestedManyWithoutTargetInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUncheckedCreateNestedManyWithoutActorInput
@@ -6952,6 +7673,7 @@ export type UserUncheckedCreateWithoutReactionEventsReceivedInput = {
   moderationActionsReceived?: Prisma.ModerationActionUncheckedCreateNestedManyWithoutTargetInput
   otpChallenges?: Prisma.OtpChallengeUncheckedCreateNestedManyWithoutOwnerInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutOwnerInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUncheckedCreateNestedManyWithoutOwnerInput
 }
 
 export type UserCreateOrConnectWithoutReactionEventsReceivedInput = {
@@ -7005,6 +7727,7 @@ export type UserUpdateWithoutReactionEventsSentInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneUpdateManyWithoutOwnerNestedInput
   contactHashes?: Prisma.ProfileContactHashUpdateManyWithoutOwnerNestedInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUpdateOneWithoutOwnerNestedInput
+  browsePreference?: Prisma.BrowsePreferenceUpdateOneWithoutOwnerNestedInput
   reactionsSent?: Prisma.ProfileReactionUpdateManyWithoutActorNestedInput
   reactionsReceived?: Prisma.ProfileReactionUpdateManyWithoutTargetNestedInput
   reactionEventsReceived?: Prisma.ProfileReactionHistoryUpdateManyWithoutTargetNestedInput
@@ -7024,6 +7747,7 @@ export type UserUpdateWithoutReactionEventsSentInput = {
   moderationActionsReceived?: Prisma.ModerationActionUpdateManyWithoutTargetNestedInput
   otpChallenges?: Prisma.OtpChallengeUpdateManyWithoutOwnerNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutOwnerNestedInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReactionEventsSentInput = {
@@ -7061,6 +7785,7 @@ export type UserUncheckedUpdateWithoutReactionEventsSentInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneUncheckedUpdateManyWithoutOwnerNestedInput
   contactHashes?: Prisma.ProfileContactHashUncheckedUpdateManyWithoutOwnerNestedInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUncheckedUpdateOneWithoutOwnerNestedInput
+  browsePreference?: Prisma.BrowsePreferenceUncheckedUpdateOneWithoutOwnerNestedInput
   reactionsSent?: Prisma.ProfileReactionUncheckedUpdateManyWithoutActorNestedInput
   reactionsReceived?: Prisma.ProfileReactionUncheckedUpdateManyWithoutTargetNestedInput
   reactionEventsReceived?: Prisma.ProfileReactionHistoryUncheckedUpdateManyWithoutTargetNestedInput
@@ -7080,6 +7805,7 @@ export type UserUncheckedUpdateWithoutReactionEventsSentInput = {
   moderationActionsReceived?: Prisma.ModerationActionUncheckedUpdateManyWithoutTargetNestedInput
   otpChallenges?: Prisma.OtpChallengeUncheckedUpdateManyWithoutOwnerNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutOwnerNestedInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUncheckedUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUpsertWithoutReactionEventsReceivedInput = {
@@ -7128,6 +7854,7 @@ export type UserUpdateWithoutReactionEventsReceivedInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneUpdateManyWithoutOwnerNestedInput
   contactHashes?: Prisma.ProfileContactHashUpdateManyWithoutOwnerNestedInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUpdateOneWithoutOwnerNestedInput
+  browsePreference?: Prisma.BrowsePreferenceUpdateOneWithoutOwnerNestedInput
   reactionsSent?: Prisma.ProfileReactionUpdateManyWithoutActorNestedInput
   reactionsReceived?: Prisma.ProfileReactionUpdateManyWithoutTargetNestedInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUpdateManyWithoutActorNestedInput
@@ -7147,6 +7874,7 @@ export type UserUpdateWithoutReactionEventsReceivedInput = {
   moderationActionsReceived?: Prisma.ModerationActionUpdateManyWithoutTargetNestedInput
   otpChallenges?: Prisma.OtpChallengeUpdateManyWithoutOwnerNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutOwnerNestedInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReactionEventsReceivedInput = {
@@ -7184,6 +7912,7 @@ export type UserUncheckedUpdateWithoutReactionEventsReceivedInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneUncheckedUpdateManyWithoutOwnerNestedInput
   contactHashes?: Prisma.ProfileContactHashUncheckedUpdateManyWithoutOwnerNestedInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUncheckedUpdateOneWithoutOwnerNestedInput
+  browsePreference?: Prisma.BrowsePreferenceUncheckedUpdateOneWithoutOwnerNestedInput
   reactionsSent?: Prisma.ProfileReactionUncheckedUpdateManyWithoutActorNestedInput
   reactionsReceived?: Prisma.ProfileReactionUncheckedUpdateManyWithoutTargetNestedInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUncheckedUpdateManyWithoutActorNestedInput
@@ -7203,6 +7932,7 @@ export type UserUncheckedUpdateWithoutReactionEventsReceivedInput = {
   moderationActionsReceived?: Prisma.ModerationActionUncheckedUpdateManyWithoutTargetNestedInput
   otpChallenges?: Prisma.OtpChallengeUncheckedUpdateManyWithoutOwnerNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutOwnerNestedInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUncheckedUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserCreateWithoutSavedProfilesInput = {
@@ -7240,6 +7970,7 @@ export type UserCreateWithoutSavedProfilesInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneCreateNestedManyWithoutOwnerInput
   contactHashes?: Prisma.ProfileContactHashCreateNestedManyWithoutOwnerInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceCreateNestedOneWithoutOwnerInput
+  browsePreference?: Prisma.BrowsePreferenceCreateNestedOneWithoutOwnerInput
   reactionsSent?: Prisma.ProfileReactionCreateNestedManyWithoutActorInput
   reactionsReceived?: Prisma.ProfileReactionCreateNestedManyWithoutTargetInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryCreateNestedManyWithoutActorInput
@@ -7259,6 +7990,7 @@ export type UserCreateWithoutSavedProfilesInput = {
   moderationActionsReceived?: Prisma.ModerationActionCreateNestedManyWithoutTargetInput
   otpChallenges?: Prisma.OtpChallengeCreateNestedManyWithoutOwnerInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutOwnerInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotCreateNestedManyWithoutOwnerInput
 }
 
 export type UserUncheckedCreateWithoutSavedProfilesInput = {
@@ -7296,6 +8028,7 @@ export type UserUncheckedCreateWithoutSavedProfilesInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneUncheckedCreateNestedManyWithoutOwnerInput
   contactHashes?: Prisma.ProfileContactHashUncheckedCreateNestedManyWithoutOwnerInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUncheckedCreateNestedOneWithoutOwnerInput
+  browsePreference?: Prisma.BrowsePreferenceUncheckedCreateNestedOneWithoutOwnerInput
   reactionsSent?: Prisma.ProfileReactionUncheckedCreateNestedManyWithoutActorInput
   reactionsReceived?: Prisma.ProfileReactionUncheckedCreateNestedManyWithoutTargetInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUncheckedCreateNestedManyWithoutActorInput
@@ -7315,6 +8048,7 @@ export type UserUncheckedCreateWithoutSavedProfilesInput = {
   moderationActionsReceived?: Prisma.ModerationActionUncheckedCreateNestedManyWithoutTargetInput
   otpChallenges?: Prisma.OtpChallengeUncheckedCreateNestedManyWithoutOwnerInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutOwnerInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUncheckedCreateNestedManyWithoutOwnerInput
 }
 
 export type UserCreateOrConnectWithoutSavedProfilesInput = {
@@ -7357,6 +8091,7 @@ export type UserCreateWithoutSavedByInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneCreateNestedManyWithoutOwnerInput
   contactHashes?: Prisma.ProfileContactHashCreateNestedManyWithoutOwnerInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceCreateNestedOneWithoutOwnerInput
+  browsePreference?: Prisma.BrowsePreferenceCreateNestedOneWithoutOwnerInput
   reactionsSent?: Prisma.ProfileReactionCreateNestedManyWithoutActorInput
   reactionsReceived?: Prisma.ProfileReactionCreateNestedManyWithoutTargetInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryCreateNestedManyWithoutActorInput
@@ -7376,6 +8111,7 @@ export type UserCreateWithoutSavedByInput = {
   moderationActionsReceived?: Prisma.ModerationActionCreateNestedManyWithoutTargetInput
   otpChallenges?: Prisma.OtpChallengeCreateNestedManyWithoutOwnerInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutOwnerInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotCreateNestedManyWithoutOwnerInput
 }
 
 export type UserUncheckedCreateWithoutSavedByInput = {
@@ -7413,6 +8149,7 @@ export type UserUncheckedCreateWithoutSavedByInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneUncheckedCreateNestedManyWithoutOwnerInput
   contactHashes?: Prisma.ProfileContactHashUncheckedCreateNestedManyWithoutOwnerInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUncheckedCreateNestedOneWithoutOwnerInput
+  browsePreference?: Prisma.BrowsePreferenceUncheckedCreateNestedOneWithoutOwnerInput
   reactionsSent?: Prisma.ProfileReactionUncheckedCreateNestedManyWithoutActorInput
   reactionsReceived?: Prisma.ProfileReactionUncheckedCreateNestedManyWithoutTargetInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUncheckedCreateNestedManyWithoutActorInput
@@ -7432,6 +8169,7 @@ export type UserUncheckedCreateWithoutSavedByInput = {
   moderationActionsReceived?: Prisma.ModerationActionUncheckedCreateNestedManyWithoutTargetInput
   otpChallenges?: Prisma.OtpChallengeUncheckedCreateNestedManyWithoutOwnerInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutOwnerInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUncheckedCreateNestedManyWithoutOwnerInput
 }
 
 export type UserCreateOrConnectWithoutSavedByInput = {
@@ -7485,6 +8223,7 @@ export type UserUpdateWithoutSavedProfilesInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneUpdateManyWithoutOwnerNestedInput
   contactHashes?: Prisma.ProfileContactHashUpdateManyWithoutOwnerNestedInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUpdateOneWithoutOwnerNestedInput
+  browsePreference?: Prisma.BrowsePreferenceUpdateOneWithoutOwnerNestedInput
   reactionsSent?: Prisma.ProfileReactionUpdateManyWithoutActorNestedInput
   reactionsReceived?: Prisma.ProfileReactionUpdateManyWithoutTargetNestedInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUpdateManyWithoutActorNestedInput
@@ -7504,6 +8243,7 @@ export type UserUpdateWithoutSavedProfilesInput = {
   moderationActionsReceived?: Prisma.ModerationActionUpdateManyWithoutTargetNestedInput
   otpChallenges?: Prisma.OtpChallengeUpdateManyWithoutOwnerNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutOwnerNestedInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSavedProfilesInput = {
@@ -7541,6 +8281,7 @@ export type UserUncheckedUpdateWithoutSavedProfilesInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneUncheckedUpdateManyWithoutOwnerNestedInput
   contactHashes?: Prisma.ProfileContactHashUncheckedUpdateManyWithoutOwnerNestedInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUncheckedUpdateOneWithoutOwnerNestedInput
+  browsePreference?: Prisma.BrowsePreferenceUncheckedUpdateOneWithoutOwnerNestedInput
   reactionsSent?: Prisma.ProfileReactionUncheckedUpdateManyWithoutActorNestedInput
   reactionsReceived?: Prisma.ProfileReactionUncheckedUpdateManyWithoutTargetNestedInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUncheckedUpdateManyWithoutActorNestedInput
@@ -7560,6 +8301,7 @@ export type UserUncheckedUpdateWithoutSavedProfilesInput = {
   moderationActionsReceived?: Prisma.ModerationActionUncheckedUpdateManyWithoutTargetNestedInput
   otpChallenges?: Prisma.OtpChallengeUncheckedUpdateManyWithoutOwnerNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutOwnerNestedInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUncheckedUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUpsertWithoutSavedByInput = {
@@ -7608,6 +8350,7 @@ export type UserUpdateWithoutSavedByInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneUpdateManyWithoutOwnerNestedInput
   contactHashes?: Prisma.ProfileContactHashUpdateManyWithoutOwnerNestedInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUpdateOneWithoutOwnerNestedInput
+  browsePreference?: Prisma.BrowsePreferenceUpdateOneWithoutOwnerNestedInput
   reactionsSent?: Prisma.ProfileReactionUpdateManyWithoutActorNestedInput
   reactionsReceived?: Prisma.ProfileReactionUpdateManyWithoutTargetNestedInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUpdateManyWithoutActorNestedInput
@@ -7627,6 +8370,7 @@ export type UserUpdateWithoutSavedByInput = {
   moderationActionsReceived?: Prisma.ModerationActionUpdateManyWithoutTargetNestedInput
   otpChallenges?: Prisma.OtpChallengeUpdateManyWithoutOwnerNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutOwnerNestedInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSavedByInput = {
@@ -7664,6 +8408,7 @@ export type UserUncheckedUpdateWithoutSavedByInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneUncheckedUpdateManyWithoutOwnerNestedInput
   contactHashes?: Prisma.ProfileContactHashUncheckedUpdateManyWithoutOwnerNestedInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUncheckedUpdateOneWithoutOwnerNestedInput
+  browsePreference?: Prisma.BrowsePreferenceUncheckedUpdateOneWithoutOwnerNestedInput
   reactionsSent?: Prisma.ProfileReactionUncheckedUpdateManyWithoutActorNestedInput
   reactionsReceived?: Prisma.ProfileReactionUncheckedUpdateManyWithoutTargetNestedInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUncheckedUpdateManyWithoutActorNestedInput
@@ -7683,6 +8428,7 @@ export type UserUncheckedUpdateWithoutSavedByInput = {
   moderationActionsReceived?: Prisma.ModerationActionUncheckedUpdateManyWithoutTargetNestedInput
   otpChallenges?: Prisma.OtpChallengeUncheckedUpdateManyWithoutOwnerNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutOwnerNestedInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUncheckedUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserCreateWithoutOtpChallengesInput = {
@@ -7720,6 +8466,7 @@ export type UserCreateWithoutOtpChallengesInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneCreateNestedManyWithoutOwnerInput
   contactHashes?: Prisma.ProfileContactHashCreateNestedManyWithoutOwnerInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceCreateNestedOneWithoutOwnerInput
+  browsePreference?: Prisma.BrowsePreferenceCreateNestedOneWithoutOwnerInput
   reactionsSent?: Prisma.ProfileReactionCreateNestedManyWithoutActorInput
   reactionsReceived?: Prisma.ProfileReactionCreateNestedManyWithoutTargetInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryCreateNestedManyWithoutActorInput
@@ -7739,6 +8486,7 @@ export type UserCreateWithoutOtpChallengesInput = {
   moderationActionsTaken?: Prisma.ModerationActionCreateNestedManyWithoutActorInput
   moderationActionsReceived?: Prisma.ModerationActionCreateNestedManyWithoutTargetInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutOwnerInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotCreateNestedManyWithoutOwnerInput
 }
 
 export type UserUncheckedCreateWithoutOtpChallengesInput = {
@@ -7776,6 +8524,7 @@ export type UserUncheckedCreateWithoutOtpChallengesInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneUncheckedCreateNestedManyWithoutOwnerInput
   contactHashes?: Prisma.ProfileContactHashUncheckedCreateNestedManyWithoutOwnerInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUncheckedCreateNestedOneWithoutOwnerInput
+  browsePreference?: Prisma.BrowsePreferenceUncheckedCreateNestedOneWithoutOwnerInput
   reactionsSent?: Prisma.ProfileReactionUncheckedCreateNestedManyWithoutActorInput
   reactionsReceived?: Prisma.ProfileReactionUncheckedCreateNestedManyWithoutTargetInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUncheckedCreateNestedManyWithoutActorInput
@@ -7795,6 +8544,7 @@ export type UserUncheckedCreateWithoutOtpChallengesInput = {
   moderationActionsTaken?: Prisma.ModerationActionUncheckedCreateNestedManyWithoutActorInput
   moderationActionsReceived?: Prisma.ModerationActionUncheckedCreateNestedManyWithoutTargetInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutOwnerInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUncheckedCreateNestedManyWithoutOwnerInput
 }
 
 export type UserCreateOrConnectWithoutOtpChallengesInput = {
@@ -7848,6 +8598,7 @@ export type UserUpdateWithoutOtpChallengesInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneUpdateManyWithoutOwnerNestedInput
   contactHashes?: Prisma.ProfileContactHashUpdateManyWithoutOwnerNestedInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUpdateOneWithoutOwnerNestedInput
+  browsePreference?: Prisma.BrowsePreferenceUpdateOneWithoutOwnerNestedInput
   reactionsSent?: Prisma.ProfileReactionUpdateManyWithoutActorNestedInput
   reactionsReceived?: Prisma.ProfileReactionUpdateManyWithoutTargetNestedInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUpdateManyWithoutActorNestedInput
@@ -7867,6 +8618,7 @@ export type UserUpdateWithoutOtpChallengesInput = {
   moderationActionsTaken?: Prisma.ModerationActionUpdateManyWithoutActorNestedInput
   moderationActionsReceived?: Prisma.ModerationActionUpdateManyWithoutTargetNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutOwnerNestedInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutOtpChallengesInput = {
@@ -7904,6 +8656,7 @@ export type UserUncheckedUpdateWithoutOtpChallengesInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneUncheckedUpdateManyWithoutOwnerNestedInput
   contactHashes?: Prisma.ProfileContactHashUncheckedUpdateManyWithoutOwnerNestedInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUncheckedUpdateOneWithoutOwnerNestedInput
+  browsePreference?: Prisma.BrowsePreferenceUncheckedUpdateOneWithoutOwnerNestedInput
   reactionsSent?: Prisma.ProfileReactionUncheckedUpdateManyWithoutActorNestedInput
   reactionsReceived?: Prisma.ProfileReactionUncheckedUpdateManyWithoutTargetNestedInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUncheckedUpdateManyWithoutActorNestedInput
@@ -7923,6 +8676,7 @@ export type UserUncheckedUpdateWithoutOtpChallengesInput = {
   moderationActionsTaken?: Prisma.ModerationActionUncheckedUpdateManyWithoutActorNestedInput
   moderationActionsReceived?: Prisma.ModerationActionUncheckedUpdateManyWithoutTargetNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutOwnerNestedInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUncheckedUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserCreateWithoutPasswordResetTokensInput = {
@@ -7960,6 +8714,7 @@ export type UserCreateWithoutPasswordResetTokensInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneCreateNestedManyWithoutOwnerInput
   contactHashes?: Prisma.ProfileContactHashCreateNestedManyWithoutOwnerInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceCreateNestedOneWithoutOwnerInput
+  browsePreference?: Prisma.BrowsePreferenceCreateNestedOneWithoutOwnerInput
   reactionsSent?: Prisma.ProfileReactionCreateNestedManyWithoutActorInput
   reactionsReceived?: Prisma.ProfileReactionCreateNestedManyWithoutTargetInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryCreateNestedManyWithoutActorInput
@@ -7979,6 +8734,7 @@ export type UserCreateWithoutPasswordResetTokensInput = {
   moderationActionsTaken?: Prisma.ModerationActionCreateNestedManyWithoutActorInput
   moderationActionsReceived?: Prisma.ModerationActionCreateNestedManyWithoutTargetInput
   otpChallenges?: Prisma.OtpChallengeCreateNestedManyWithoutOwnerInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotCreateNestedManyWithoutOwnerInput
 }
 
 export type UserUncheckedCreateWithoutPasswordResetTokensInput = {
@@ -8016,6 +8772,7 @@ export type UserUncheckedCreateWithoutPasswordResetTokensInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneUncheckedCreateNestedManyWithoutOwnerInput
   contactHashes?: Prisma.ProfileContactHashUncheckedCreateNestedManyWithoutOwnerInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUncheckedCreateNestedOneWithoutOwnerInput
+  browsePreference?: Prisma.BrowsePreferenceUncheckedCreateNestedOneWithoutOwnerInput
   reactionsSent?: Prisma.ProfileReactionUncheckedCreateNestedManyWithoutActorInput
   reactionsReceived?: Prisma.ProfileReactionUncheckedCreateNestedManyWithoutTargetInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUncheckedCreateNestedManyWithoutActorInput
@@ -8035,6 +8792,7 @@ export type UserUncheckedCreateWithoutPasswordResetTokensInput = {
   moderationActionsTaken?: Prisma.ModerationActionUncheckedCreateNestedManyWithoutActorInput
   moderationActionsReceived?: Prisma.ModerationActionUncheckedCreateNestedManyWithoutTargetInput
   otpChallenges?: Prisma.OtpChallengeUncheckedCreateNestedManyWithoutOwnerInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUncheckedCreateNestedManyWithoutOwnerInput
 }
 
 export type UserCreateOrConnectWithoutPasswordResetTokensInput = {
@@ -8088,6 +8846,7 @@ export type UserUpdateWithoutPasswordResetTokensInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneUpdateManyWithoutOwnerNestedInput
   contactHashes?: Prisma.ProfileContactHashUpdateManyWithoutOwnerNestedInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUpdateOneWithoutOwnerNestedInput
+  browsePreference?: Prisma.BrowsePreferenceUpdateOneWithoutOwnerNestedInput
   reactionsSent?: Prisma.ProfileReactionUpdateManyWithoutActorNestedInput
   reactionsReceived?: Prisma.ProfileReactionUpdateManyWithoutTargetNestedInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUpdateManyWithoutActorNestedInput
@@ -8107,6 +8866,7 @@ export type UserUpdateWithoutPasswordResetTokensInput = {
   moderationActionsTaken?: Prisma.ModerationActionUpdateManyWithoutActorNestedInput
   moderationActionsReceived?: Prisma.ModerationActionUpdateManyWithoutTargetNestedInput
   otpChallenges?: Prisma.OtpChallengeUpdateManyWithoutOwnerNestedInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPasswordResetTokensInput = {
@@ -8144,6 +8904,7 @@ export type UserUncheckedUpdateWithoutPasswordResetTokensInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneUncheckedUpdateManyWithoutOwnerNestedInput
   contactHashes?: Prisma.ProfileContactHashUncheckedUpdateManyWithoutOwnerNestedInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUncheckedUpdateOneWithoutOwnerNestedInput
+  browsePreference?: Prisma.BrowsePreferenceUncheckedUpdateOneWithoutOwnerNestedInput
   reactionsSent?: Prisma.ProfileReactionUncheckedUpdateManyWithoutActorNestedInput
   reactionsReceived?: Prisma.ProfileReactionUncheckedUpdateManyWithoutTargetNestedInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUncheckedUpdateManyWithoutActorNestedInput
@@ -8163,6 +8924,7 @@ export type UserUncheckedUpdateWithoutPasswordResetTokensInput = {
   moderationActionsTaken?: Prisma.ModerationActionUncheckedUpdateManyWithoutActorNestedInput
   moderationActionsReceived?: Prisma.ModerationActionUncheckedUpdateManyWithoutTargetNestedInput
   otpChallenges?: Prisma.OtpChallengeUncheckedUpdateManyWithoutOwnerNestedInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUncheckedUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserCreateWithoutMediaAssetsInput = {
@@ -8199,6 +8961,7 @@ export type UserCreateWithoutMediaAssetsInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneCreateNestedManyWithoutOwnerInput
   contactHashes?: Prisma.ProfileContactHashCreateNestedManyWithoutOwnerInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceCreateNestedOneWithoutOwnerInput
+  browsePreference?: Prisma.BrowsePreferenceCreateNestedOneWithoutOwnerInput
   reactionsSent?: Prisma.ProfileReactionCreateNestedManyWithoutActorInput
   reactionsReceived?: Prisma.ProfileReactionCreateNestedManyWithoutTargetInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryCreateNestedManyWithoutActorInput
@@ -8219,6 +8982,7 @@ export type UserCreateWithoutMediaAssetsInput = {
   moderationActionsReceived?: Prisma.ModerationActionCreateNestedManyWithoutTargetInput
   otpChallenges?: Prisma.OtpChallengeCreateNestedManyWithoutOwnerInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutOwnerInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotCreateNestedManyWithoutOwnerInput
 }
 
 export type UserUncheckedCreateWithoutMediaAssetsInput = {
@@ -8255,6 +9019,7 @@ export type UserUncheckedCreateWithoutMediaAssetsInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneUncheckedCreateNestedManyWithoutOwnerInput
   contactHashes?: Prisma.ProfileContactHashUncheckedCreateNestedManyWithoutOwnerInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUncheckedCreateNestedOneWithoutOwnerInput
+  browsePreference?: Prisma.BrowsePreferenceUncheckedCreateNestedOneWithoutOwnerInput
   reactionsSent?: Prisma.ProfileReactionUncheckedCreateNestedManyWithoutActorInput
   reactionsReceived?: Prisma.ProfileReactionUncheckedCreateNestedManyWithoutTargetInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUncheckedCreateNestedManyWithoutActorInput
@@ -8275,6 +9040,7 @@ export type UserUncheckedCreateWithoutMediaAssetsInput = {
   moderationActionsReceived?: Prisma.ModerationActionUncheckedCreateNestedManyWithoutTargetInput
   otpChallenges?: Prisma.OtpChallengeUncheckedCreateNestedManyWithoutOwnerInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutOwnerInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUncheckedCreateNestedManyWithoutOwnerInput
 }
 
 export type UserCreateOrConnectWithoutMediaAssetsInput = {
@@ -8327,6 +9093,7 @@ export type UserUpdateWithoutMediaAssetsInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneUpdateManyWithoutOwnerNestedInput
   contactHashes?: Prisma.ProfileContactHashUpdateManyWithoutOwnerNestedInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUpdateOneWithoutOwnerNestedInput
+  browsePreference?: Prisma.BrowsePreferenceUpdateOneWithoutOwnerNestedInput
   reactionsSent?: Prisma.ProfileReactionUpdateManyWithoutActorNestedInput
   reactionsReceived?: Prisma.ProfileReactionUpdateManyWithoutTargetNestedInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUpdateManyWithoutActorNestedInput
@@ -8347,6 +9114,7 @@ export type UserUpdateWithoutMediaAssetsInput = {
   moderationActionsReceived?: Prisma.ModerationActionUpdateManyWithoutTargetNestedInput
   otpChallenges?: Prisma.OtpChallengeUpdateManyWithoutOwnerNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutOwnerNestedInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutMediaAssetsInput = {
@@ -8383,6 +9151,7 @@ export type UserUncheckedUpdateWithoutMediaAssetsInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneUncheckedUpdateManyWithoutOwnerNestedInput
   contactHashes?: Prisma.ProfileContactHashUncheckedUpdateManyWithoutOwnerNestedInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUncheckedUpdateOneWithoutOwnerNestedInput
+  browsePreference?: Prisma.BrowsePreferenceUncheckedUpdateOneWithoutOwnerNestedInput
   reactionsSent?: Prisma.ProfileReactionUncheckedUpdateManyWithoutActorNestedInput
   reactionsReceived?: Prisma.ProfileReactionUncheckedUpdateManyWithoutTargetNestedInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUncheckedUpdateManyWithoutActorNestedInput
@@ -8403,6 +9172,7 @@ export type UserUncheckedUpdateWithoutMediaAssetsInput = {
   moderationActionsReceived?: Prisma.ModerationActionUncheckedUpdateManyWithoutTargetNestedInput
   otpChallenges?: Prisma.OtpChallengeUncheckedUpdateManyWithoutOwnerNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutOwnerNestedInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUncheckedUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserCreateWithoutVerificationSessionsInput = {
@@ -8439,6 +9209,7 @@ export type UserCreateWithoutVerificationSessionsInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneCreateNestedManyWithoutOwnerInput
   contactHashes?: Prisma.ProfileContactHashCreateNestedManyWithoutOwnerInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceCreateNestedOneWithoutOwnerInput
+  browsePreference?: Prisma.BrowsePreferenceCreateNestedOneWithoutOwnerInput
   reactionsSent?: Prisma.ProfileReactionCreateNestedManyWithoutActorInput
   reactionsReceived?: Prisma.ProfileReactionCreateNestedManyWithoutTargetInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryCreateNestedManyWithoutActorInput
@@ -8459,6 +9230,7 @@ export type UserCreateWithoutVerificationSessionsInput = {
   moderationActionsReceived?: Prisma.ModerationActionCreateNestedManyWithoutTargetInput
   otpChallenges?: Prisma.OtpChallengeCreateNestedManyWithoutOwnerInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutOwnerInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotCreateNestedManyWithoutOwnerInput
 }
 
 export type UserUncheckedCreateWithoutVerificationSessionsInput = {
@@ -8495,6 +9267,7 @@ export type UserUncheckedCreateWithoutVerificationSessionsInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneUncheckedCreateNestedManyWithoutOwnerInput
   contactHashes?: Prisma.ProfileContactHashUncheckedCreateNestedManyWithoutOwnerInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUncheckedCreateNestedOneWithoutOwnerInput
+  browsePreference?: Prisma.BrowsePreferenceUncheckedCreateNestedOneWithoutOwnerInput
   reactionsSent?: Prisma.ProfileReactionUncheckedCreateNestedManyWithoutActorInput
   reactionsReceived?: Prisma.ProfileReactionUncheckedCreateNestedManyWithoutTargetInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUncheckedCreateNestedManyWithoutActorInput
@@ -8515,6 +9288,7 @@ export type UserUncheckedCreateWithoutVerificationSessionsInput = {
   moderationActionsReceived?: Prisma.ModerationActionUncheckedCreateNestedManyWithoutTargetInput
   otpChallenges?: Prisma.OtpChallengeUncheckedCreateNestedManyWithoutOwnerInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutOwnerInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUncheckedCreateNestedManyWithoutOwnerInput
 }
 
 export type UserCreateOrConnectWithoutVerificationSessionsInput = {
@@ -8567,6 +9341,7 @@ export type UserUpdateWithoutVerificationSessionsInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneUpdateManyWithoutOwnerNestedInput
   contactHashes?: Prisma.ProfileContactHashUpdateManyWithoutOwnerNestedInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUpdateOneWithoutOwnerNestedInput
+  browsePreference?: Prisma.BrowsePreferenceUpdateOneWithoutOwnerNestedInput
   reactionsSent?: Prisma.ProfileReactionUpdateManyWithoutActorNestedInput
   reactionsReceived?: Prisma.ProfileReactionUpdateManyWithoutTargetNestedInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUpdateManyWithoutActorNestedInput
@@ -8587,6 +9362,7 @@ export type UserUpdateWithoutVerificationSessionsInput = {
   moderationActionsReceived?: Prisma.ModerationActionUpdateManyWithoutTargetNestedInput
   otpChallenges?: Prisma.OtpChallengeUpdateManyWithoutOwnerNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutOwnerNestedInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutVerificationSessionsInput = {
@@ -8623,6 +9399,7 @@ export type UserUncheckedUpdateWithoutVerificationSessionsInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneUncheckedUpdateManyWithoutOwnerNestedInput
   contactHashes?: Prisma.ProfileContactHashUncheckedUpdateManyWithoutOwnerNestedInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUncheckedUpdateOneWithoutOwnerNestedInput
+  browsePreference?: Prisma.BrowsePreferenceUncheckedUpdateOneWithoutOwnerNestedInput
   reactionsSent?: Prisma.ProfileReactionUncheckedUpdateManyWithoutActorNestedInput
   reactionsReceived?: Prisma.ProfileReactionUncheckedUpdateManyWithoutTargetNestedInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUncheckedUpdateManyWithoutActorNestedInput
@@ -8643,6 +9420,7 @@ export type UserUncheckedUpdateWithoutVerificationSessionsInput = {
   moderationActionsReceived?: Prisma.ModerationActionUncheckedUpdateManyWithoutTargetNestedInput
   otpChallenges?: Prisma.OtpChallengeUncheckedUpdateManyWithoutOwnerNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutOwnerNestedInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUncheckedUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserCreateWithoutHumanVerificationsInput = {
@@ -8679,6 +9457,7 @@ export type UserCreateWithoutHumanVerificationsInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneCreateNestedManyWithoutOwnerInput
   contactHashes?: Prisma.ProfileContactHashCreateNestedManyWithoutOwnerInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceCreateNestedOneWithoutOwnerInput
+  browsePreference?: Prisma.BrowsePreferenceCreateNestedOneWithoutOwnerInput
   reactionsSent?: Prisma.ProfileReactionCreateNestedManyWithoutActorInput
   reactionsReceived?: Prisma.ProfileReactionCreateNestedManyWithoutTargetInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryCreateNestedManyWithoutActorInput
@@ -8699,6 +9478,7 @@ export type UserCreateWithoutHumanVerificationsInput = {
   moderationActionsReceived?: Prisma.ModerationActionCreateNestedManyWithoutTargetInput
   otpChallenges?: Prisma.OtpChallengeCreateNestedManyWithoutOwnerInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutOwnerInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotCreateNestedManyWithoutOwnerInput
 }
 
 export type UserUncheckedCreateWithoutHumanVerificationsInput = {
@@ -8735,6 +9515,7 @@ export type UserUncheckedCreateWithoutHumanVerificationsInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneUncheckedCreateNestedManyWithoutOwnerInput
   contactHashes?: Prisma.ProfileContactHashUncheckedCreateNestedManyWithoutOwnerInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUncheckedCreateNestedOneWithoutOwnerInput
+  browsePreference?: Prisma.BrowsePreferenceUncheckedCreateNestedOneWithoutOwnerInput
   reactionsSent?: Prisma.ProfileReactionUncheckedCreateNestedManyWithoutActorInput
   reactionsReceived?: Prisma.ProfileReactionUncheckedCreateNestedManyWithoutTargetInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUncheckedCreateNestedManyWithoutActorInput
@@ -8755,6 +9536,7 @@ export type UserUncheckedCreateWithoutHumanVerificationsInput = {
   moderationActionsReceived?: Prisma.ModerationActionUncheckedCreateNestedManyWithoutTargetInput
   otpChallenges?: Prisma.OtpChallengeUncheckedCreateNestedManyWithoutOwnerInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutOwnerInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUncheckedCreateNestedManyWithoutOwnerInput
 }
 
 export type UserCreateOrConnectWithoutHumanVerificationsInput = {
@@ -8796,6 +9578,7 @@ export type UserCreateWithoutReviewedVerificationsInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneCreateNestedManyWithoutOwnerInput
   contactHashes?: Prisma.ProfileContactHashCreateNestedManyWithoutOwnerInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceCreateNestedOneWithoutOwnerInput
+  browsePreference?: Prisma.BrowsePreferenceCreateNestedOneWithoutOwnerInput
   reactionsSent?: Prisma.ProfileReactionCreateNestedManyWithoutActorInput
   reactionsReceived?: Prisma.ProfileReactionCreateNestedManyWithoutTargetInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryCreateNestedManyWithoutActorInput
@@ -8816,6 +9599,7 @@ export type UserCreateWithoutReviewedVerificationsInput = {
   moderationActionsReceived?: Prisma.ModerationActionCreateNestedManyWithoutTargetInput
   otpChallenges?: Prisma.OtpChallengeCreateNestedManyWithoutOwnerInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutOwnerInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotCreateNestedManyWithoutOwnerInput
 }
 
 export type UserUncheckedCreateWithoutReviewedVerificationsInput = {
@@ -8852,6 +9636,7 @@ export type UserUncheckedCreateWithoutReviewedVerificationsInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneUncheckedCreateNestedManyWithoutOwnerInput
   contactHashes?: Prisma.ProfileContactHashUncheckedCreateNestedManyWithoutOwnerInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUncheckedCreateNestedOneWithoutOwnerInput
+  browsePreference?: Prisma.BrowsePreferenceUncheckedCreateNestedOneWithoutOwnerInput
   reactionsSent?: Prisma.ProfileReactionUncheckedCreateNestedManyWithoutActorInput
   reactionsReceived?: Prisma.ProfileReactionUncheckedCreateNestedManyWithoutTargetInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUncheckedCreateNestedManyWithoutActorInput
@@ -8872,6 +9657,7 @@ export type UserUncheckedCreateWithoutReviewedVerificationsInput = {
   moderationActionsReceived?: Prisma.ModerationActionUncheckedCreateNestedManyWithoutTargetInput
   otpChallenges?: Prisma.OtpChallengeUncheckedCreateNestedManyWithoutOwnerInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutOwnerInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUncheckedCreateNestedManyWithoutOwnerInput
 }
 
 export type UserCreateOrConnectWithoutReviewedVerificationsInput = {
@@ -8924,6 +9710,7 @@ export type UserUpdateWithoutHumanVerificationsInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneUpdateManyWithoutOwnerNestedInput
   contactHashes?: Prisma.ProfileContactHashUpdateManyWithoutOwnerNestedInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUpdateOneWithoutOwnerNestedInput
+  browsePreference?: Prisma.BrowsePreferenceUpdateOneWithoutOwnerNestedInput
   reactionsSent?: Prisma.ProfileReactionUpdateManyWithoutActorNestedInput
   reactionsReceived?: Prisma.ProfileReactionUpdateManyWithoutTargetNestedInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUpdateManyWithoutActorNestedInput
@@ -8944,6 +9731,7 @@ export type UserUpdateWithoutHumanVerificationsInput = {
   moderationActionsReceived?: Prisma.ModerationActionUpdateManyWithoutTargetNestedInput
   otpChallenges?: Prisma.OtpChallengeUpdateManyWithoutOwnerNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutOwnerNestedInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutHumanVerificationsInput = {
@@ -8980,6 +9768,7 @@ export type UserUncheckedUpdateWithoutHumanVerificationsInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneUncheckedUpdateManyWithoutOwnerNestedInput
   contactHashes?: Prisma.ProfileContactHashUncheckedUpdateManyWithoutOwnerNestedInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUncheckedUpdateOneWithoutOwnerNestedInput
+  browsePreference?: Prisma.BrowsePreferenceUncheckedUpdateOneWithoutOwnerNestedInput
   reactionsSent?: Prisma.ProfileReactionUncheckedUpdateManyWithoutActorNestedInput
   reactionsReceived?: Prisma.ProfileReactionUncheckedUpdateManyWithoutTargetNestedInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUncheckedUpdateManyWithoutActorNestedInput
@@ -9000,6 +9789,7 @@ export type UserUncheckedUpdateWithoutHumanVerificationsInput = {
   moderationActionsReceived?: Prisma.ModerationActionUncheckedUpdateManyWithoutTargetNestedInput
   otpChallenges?: Prisma.OtpChallengeUncheckedUpdateManyWithoutOwnerNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutOwnerNestedInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUncheckedUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUpsertWithoutReviewedVerificationsInput = {
@@ -9047,6 +9837,7 @@ export type UserUpdateWithoutReviewedVerificationsInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneUpdateManyWithoutOwnerNestedInput
   contactHashes?: Prisma.ProfileContactHashUpdateManyWithoutOwnerNestedInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUpdateOneWithoutOwnerNestedInput
+  browsePreference?: Prisma.BrowsePreferenceUpdateOneWithoutOwnerNestedInput
   reactionsSent?: Prisma.ProfileReactionUpdateManyWithoutActorNestedInput
   reactionsReceived?: Prisma.ProfileReactionUpdateManyWithoutTargetNestedInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUpdateManyWithoutActorNestedInput
@@ -9067,6 +9858,7 @@ export type UserUpdateWithoutReviewedVerificationsInput = {
   moderationActionsReceived?: Prisma.ModerationActionUpdateManyWithoutTargetNestedInput
   otpChallenges?: Prisma.OtpChallengeUpdateManyWithoutOwnerNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutOwnerNestedInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReviewedVerificationsInput = {
@@ -9103,6 +9895,7 @@ export type UserUncheckedUpdateWithoutReviewedVerificationsInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneUncheckedUpdateManyWithoutOwnerNestedInput
   contactHashes?: Prisma.ProfileContactHashUncheckedUpdateManyWithoutOwnerNestedInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUncheckedUpdateOneWithoutOwnerNestedInput
+  browsePreference?: Prisma.BrowsePreferenceUncheckedUpdateOneWithoutOwnerNestedInput
   reactionsSent?: Prisma.ProfileReactionUncheckedUpdateManyWithoutActorNestedInput
   reactionsReceived?: Prisma.ProfileReactionUncheckedUpdateManyWithoutTargetNestedInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUncheckedUpdateManyWithoutActorNestedInput
@@ -9123,6 +9916,7 @@ export type UserUncheckedUpdateWithoutReviewedVerificationsInput = {
   moderationActionsReceived?: Prisma.ModerationActionUncheckedUpdateManyWithoutTargetNestedInput
   otpChallenges?: Prisma.OtpChallengeUncheckedUpdateManyWithoutOwnerNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutOwnerNestedInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUncheckedUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserCreateWithoutStorageReservationsInput = {
@@ -9159,6 +9953,7 @@ export type UserCreateWithoutStorageReservationsInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneCreateNestedManyWithoutOwnerInput
   contactHashes?: Prisma.ProfileContactHashCreateNestedManyWithoutOwnerInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceCreateNestedOneWithoutOwnerInput
+  browsePreference?: Prisma.BrowsePreferenceCreateNestedOneWithoutOwnerInput
   reactionsSent?: Prisma.ProfileReactionCreateNestedManyWithoutActorInput
   reactionsReceived?: Prisma.ProfileReactionCreateNestedManyWithoutTargetInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryCreateNestedManyWithoutActorInput
@@ -9179,6 +9974,7 @@ export type UserCreateWithoutStorageReservationsInput = {
   moderationActionsReceived?: Prisma.ModerationActionCreateNestedManyWithoutTargetInput
   otpChallenges?: Prisma.OtpChallengeCreateNestedManyWithoutOwnerInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutOwnerInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotCreateNestedManyWithoutOwnerInput
 }
 
 export type UserUncheckedCreateWithoutStorageReservationsInput = {
@@ -9215,6 +10011,7 @@ export type UserUncheckedCreateWithoutStorageReservationsInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneUncheckedCreateNestedManyWithoutOwnerInput
   contactHashes?: Prisma.ProfileContactHashUncheckedCreateNestedManyWithoutOwnerInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUncheckedCreateNestedOneWithoutOwnerInput
+  browsePreference?: Prisma.BrowsePreferenceUncheckedCreateNestedOneWithoutOwnerInput
   reactionsSent?: Prisma.ProfileReactionUncheckedCreateNestedManyWithoutActorInput
   reactionsReceived?: Prisma.ProfileReactionUncheckedCreateNestedManyWithoutTargetInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUncheckedCreateNestedManyWithoutActorInput
@@ -9235,6 +10032,7 @@ export type UserUncheckedCreateWithoutStorageReservationsInput = {
   moderationActionsReceived?: Prisma.ModerationActionUncheckedCreateNestedManyWithoutTargetInput
   otpChallenges?: Prisma.OtpChallengeUncheckedCreateNestedManyWithoutOwnerInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutOwnerInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUncheckedCreateNestedManyWithoutOwnerInput
 }
 
 export type UserCreateOrConnectWithoutStorageReservationsInput = {
@@ -9287,6 +10085,7 @@ export type UserUpdateWithoutStorageReservationsInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneUpdateManyWithoutOwnerNestedInput
   contactHashes?: Prisma.ProfileContactHashUpdateManyWithoutOwnerNestedInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUpdateOneWithoutOwnerNestedInput
+  browsePreference?: Prisma.BrowsePreferenceUpdateOneWithoutOwnerNestedInput
   reactionsSent?: Prisma.ProfileReactionUpdateManyWithoutActorNestedInput
   reactionsReceived?: Prisma.ProfileReactionUpdateManyWithoutTargetNestedInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUpdateManyWithoutActorNestedInput
@@ -9307,6 +10106,7 @@ export type UserUpdateWithoutStorageReservationsInput = {
   moderationActionsReceived?: Prisma.ModerationActionUpdateManyWithoutTargetNestedInput
   otpChallenges?: Prisma.OtpChallengeUpdateManyWithoutOwnerNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutOwnerNestedInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutStorageReservationsInput = {
@@ -9343,6 +10143,7 @@ export type UserUncheckedUpdateWithoutStorageReservationsInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneUncheckedUpdateManyWithoutOwnerNestedInput
   contactHashes?: Prisma.ProfileContactHashUncheckedUpdateManyWithoutOwnerNestedInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUncheckedUpdateOneWithoutOwnerNestedInput
+  browsePreference?: Prisma.BrowsePreferenceUncheckedUpdateOneWithoutOwnerNestedInput
   reactionsSent?: Prisma.ProfileReactionUncheckedUpdateManyWithoutActorNestedInput
   reactionsReceived?: Prisma.ProfileReactionUncheckedUpdateManyWithoutTargetNestedInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUncheckedUpdateManyWithoutActorNestedInput
@@ -9363,6 +10164,7 @@ export type UserUncheckedUpdateWithoutStorageReservationsInput = {
   moderationActionsReceived?: Prisma.ModerationActionUncheckedUpdateManyWithoutTargetNestedInput
   otpChallenges?: Prisma.OtpChallengeUncheckedUpdateManyWithoutOwnerNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutOwnerNestedInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUncheckedUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserCreateWithoutDeletionJobsInput = {
@@ -9399,6 +10201,7 @@ export type UserCreateWithoutDeletionJobsInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneCreateNestedManyWithoutOwnerInput
   contactHashes?: Prisma.ProfileContactHashCreateNestedManyWithoutOwnerInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceCreateNestedOneWithoutOwnerInput
+  browsePreference?: Prisma.BrowsePreferenceCreateNestedOneWithoutOwnerInput
   reactionsSent?: Prisma.ProfileReactionCreateNestedManyWithoutActorInput
   reactionsReceived?: Prisma.ProfileReactionCreateNestedManyWithoutTargetInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryCreateNestedManyWithoutActorInput
@@ -9419,6 +10222,7 @@ export type UserCreateWithoutDeletionJobsInput = {
   moderationActionsReceived?: Prisma.ModerationActionCreateNestedManyWithoutTargetInput
   otpChallenges?: Prisma.OtpChallengeCreateNestedManyWithoutOwnerInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutOwnerInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotCreateNestedManyWithoutOwnerInput
 }
 
 export type UserUncheckedCreateWithoutDeletionJobsInput = {
@@ -9455,6 +10259,7 @@ export type UserUncheckedCreateWithoutDeletionJobsInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneUncheckedCreateNestedManyWithoutOwnerInput
   contactHashes?: Prisma.ProfileContactHashUncheckedCreateNestedManyWithoutOwnerInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUncheckedCreateNestedOneWithoutOwnerInput
+  browsePreference?: Prisma.BrowsePreferenceUncheckedCreateNestedOneWithoutOwnerInput
   reactionsSent?: Prisma.ProfileReactionUncheckedCreateNestedManyWithoutActorInput
   reactionsReceived?: Prisma.ProfileReactionUncheckedCreateNestedManyWithoutTargetInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUncheckedCreateNestedManyWithoutActorInput
@@ -9475,6 +10280,7 @@ export type UserUncheckedCreateWithoutDeletionJobsInput = {
   moderationActionsReceived?: Prisma.ModerationActionUncheckedCreateNestedManyWithoutTargetInput
   otpChallenges?: Prisma.OtpChallengeUncheckedCreateNestedManyWithoutOwnerInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutOwnerInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUncheckedCreateNestedManyWithoutOwnerInput
 }
 
 export type UserCreateOrConnectWithoutDeletionJobsInput = {
@@ -9527,6 +10333,7 @@ export type UserUpdateWithoutDeletionJobsInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneUpdateManyWithoutOwnerNestedInput
   contactHashes?: Prisma.ProfileContactHashUpdateManyWithoutOwnerNestedInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUpdateOneWithoutOwnerNestedInput
+  browsePreference?: Prisma.BrowsePreferenceUpdateOneWithoutOwnerNestedInput
   reactionsSent?: Prisma.ProfileReactionUpdateManyWithoutActorNestedInput
   reactionsReceived?: Prisma.ProfileReactionUpdateManyWithoutTargetNestedInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUpdateManyWithoutActorNestedInput
@@ -9547,6 +10354,7 @@ export type UserUpdateWithoutDeletionJobsInput = {
   moderationActionsReceived?: Prisma.ModerationActionUpdateManyWithoutTargetNestedInput
   otpChallenges?: Prisma.OtpChallengeUpdateManyWithoutOwnerNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutOwnerNestedInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutDeletionJobsInput = {
@@ -9583,6 +10391,7 @@ export type UserUncheckedUpdateWithoutDeletionJobsInput = {
   areaExclusionZones?: Prisma.AreaExclusionZoneUncheckedUpdateManyWithoutOwnerNestedInput
   contactHashes?: Prisma.ProfileContactHashUncheckedUpdateManyWithoutOwnerNestedInput
   discoveryPreference?: Prisma.DiscoverySearchPreferenceUncheckedUpdateOneWithoutOwnerNestedInput
+  browsePreference?: Prisma.BrowsePreferenceUncheckedUpdateOneWithoutOwnerNestedInput
   reactionsSent?: Prisma.ProfileReactionUncheckedUpdateManyWithoutActorNestedInput
   reactionsReceived?: Prisma.ProfileReactionUncheckedUpdateManyWithoutTargetNestedInput
   reactionEventsSent?: Prisma.ProfileReactionHistoryUncheckedUpdateManyWithoutActorNestedInput
@@ -9603,6 +10412,7 @@ export type UserUncheckedUpdateWithoutDeletionJobsInput = {
   moderationActionsReceived?: Prisma.ModerationActionUncheckedUpdateManyWithoutTargetNestedInput
   otpChallenges?: Prisma.OtpChallengeUncheckedUpdateManyWithoutOwnerNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutOwnerNestedInput
+  discoveryFeedSnapshots?: Prisma.DiscoveryFeedSnapshotUncheckedUpdateManyWithoutOwnerNestedInput
 }
 
 
@@ -9641,6 +10451,7 @@ export type UserCountOutputType = {
   moderationActionsReceived: number
   otpChallenges: number
   passwordResetTokens: number
+  discoveryFeedSnapshots: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -9674,6 +10485,7 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   moderationActionsReceived?: boolean | UserCountOutputTypeCountModerationActionsReceivedArgs
   otpChallenges?: boolean | UserCountOutputTypeCountOtpChallengesArgs
   passwordResetTokens?: boolean | UserCountOutputTypeCountPasswordResetTokensArgs
+  discoveryFeedSnapshots?: boolean | UserCountOutputTypeCountDiscoveryFeedSnapshotsArgs
 }
 
 /**
@@ -9896,6 +10708,13 @@ export type UserCountOutputTypeCountPasswordResetTokensArgs<ExtArgs extends runt
   where?: Prisma.PasswordResetTokenWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountDiscoveryFeedSnapshotsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.DiscoveryFeedSnapshotWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -9932,6 +10751,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   areaExclusionZones?: boolean | Prisma.User$areaExclusionZonesArgs<ExtArgs>
   contactHashes?: boolean | Prisma.User$contactHashesArgs<ExtArgs>
   discoveryPreference?: boolean | Prisma.User$discoveryPreferenceArgs<ExtArgs>
+  browsePreference?: boolean | Prisma.User$browsePreferenceArgs<ExtArgs>
   reactionsSent?: boolean | Prisma.User$reactionsSentArgs<ExtArgs>
   reactionsReceived?: boolean | Prisma.User$reactionsReceivedArgs<ExtArgs>
   reactionEventsSent?: boolean | Prisma.User$reactionEventsSentArgs<ExtArgs>
@@ -9952,6 +10772,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   moderationActionsReceived?: boolean | Prisma.User$moderationActionsReceivedArgs<ExtArgs>
   otpChallenges?: boolean | Prisma.User$otpChallengesArgs<ExtArgs>
   passwordResetTokens?: boolean | Prisma.User$passwordResetTokensArgs<ExtArgs>
+  discoveryFeedSnapshots?: boolean | Prisma.User$discoveryFeedSnapshotsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -10040,6 +10861,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   areaExclusionZones?: boolean | Prisma.User$areaExclusionZonesArgs<ExtArgs>
   contactHashes?: boolean | Prisma.User$contactHashesArgs<ExtArgs>
   discoveryPreference?: boolean | Prisma.User$discoveryPreferenceArgs<ExtArgs>
+  browsePreference?: boolean | Prisma.User$browsePreferenceArgs<ExtArgs>
   reactionsSent?: boolean | Prisma.User$reactionsSentArgs<ExtArgs>
   reactionsReceived?: boolean | Prisma.User$reactionsReceivedArgs<ExtArgs>
   reactionEventsSent?: boolean | Prisma.User$reactionEventsSentArgs<ExtArgs>
@@ -10060,6 +10882,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   moderationActionsReceived?: boolean | Prisma.User$moderationActionsReceivedArgs<ExtArgs>
   otpChallenges?: boolean | Prisma.User$otpChallengesArgs<ExtArgs>
   passwordResetTokens?: boolean | Prisma.User$passwordResetTokensArgs<ExtArgs>
+  discoveryFeedSnapshots?: boolean | Prisma.User$discoveryFeedSnapshotsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -10082,6 +10905,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     areaExclusionZones: Prisma.$AreaExclusionZonePayload<ExtArgs>[]
     contactHashes: Prisma.$ProfileContactHashPayload<ExtArgs>[]
     discoveryPreference: Prisma.$DiscoverySearchPreferencePayload<ExtArgs> | null
+    browsePreference: Prisma.$BrowsePreferencePayload<ExtArgs> | null
     reactionsSent: Prisma.$ProfileReactionPayload<ExtArgs>[]
     reactionsReceived: Prisma.$ProfileReactionPayload<ExtArgs>[]
     reactionEventsSent: Prisma.$ProfileReactionHistoryPayload<ExtArgs>[]
@@ -10102,6 +10926,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     moderationActionsReceived: Prisma.$ModerationActionPayload<ExtArgs>[]
     otpChallenges: Prisma.$OtpChallengePayload<ExtArgs>[]
     passwordResetTokens: Prisma.$PasswordResetTokenPayload<ExtArgs>[]
+    discoveryFeedSnapshots: Prisma.$DiscoveryFeedSnapshotPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -10532,6 +11357,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   areaExclusionZones<T extends Prisma.User$areaExclusionZonesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$areaExclusionZonesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AreaExclusionZonePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   contactHashes<T extends Prisma.User$contactHashesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$contactHashesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProfileContactHashPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   discoveryPreference<T extends Prisma.User$discoveryPreferenceArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$discoveryPreferenceArgs<ExtArgs>>): Prisma.Prisma__DiscoverySearchPreferenceClient<runtime.Types.Result.GetResult<Prisma.$DiscoverySearchPreferencePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  browsePreference<T extends Prisma.User$browsePreferenceArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$browsePreferenceArgs<ExtArgs>>): Prisma.Prisma__BrowsePreferenceClient<runtime.Types.Result.GetResult<Prisma.$BrowsePreferencePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   reactionsSent<T extends Prisma.User$reactionsSentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$reactionsSentArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProfileReactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   reactionsReceived<T extends Prisma.User$reactionsReceivedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$reactionsReceivedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProfileReactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   reactionEventsSent<T extends Prisma.User$reactionEventsSentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$reactionEventsSentArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProfileReactionHistoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -10552,6 +11378,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   moderationActionsReceived<T extends Prisma.User$moderationActionsReceivedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$moderationActionsReceivedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ModerationActionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   otpChallenges<T extends Prisma.User$otpChallengesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$otpChallengesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OtpChallengePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   passwordResetTokens<T extends Prisma.User$passwordResetTokensArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$passwordResetTokensArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PasswordResetTokenPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  discoveryFeedSnapshots<T extends Prisma.User$discoveryFeedSnapshotsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$discoveryFeedSnapshotsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DiscoveryFeedSnapshotPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -11310,6 +12137,25 @@ export type User$discoveryPreferenceArgs<ExtArgs extends runtime.Types.Extension
 }
 
 /**
+ * User.browsePreference
+ */
+export type User$browsePreferenceArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the BrowsePreference
+   */
+  select?: Prisma.BrowsePreferenceSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the BrowsePreference
+   */
+  omit?: Prisma.BrowsePreferenceOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BrowsePreferenceInclude<ExtArgs> | null
+  where?: Prisma.BrowsePreferenceWhereInput
+}
+
+/**
  * User.reactionsSent
  */
 export type User$reactionsSentArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -11787,6 +12633,30 @@ export type User$passwordResetTokensArgs<ExtArgs extends runtime.Types.Extension
   take?: number
   skip?: number
   distinct?: Prisma.PasswordResetTokenScalarFieldEnum | Prisma.PasswordResetTokenScalarFieldEnum[]
+}
+
+/**
+ * User.discoveryFeedSnapshots
+ */
+export type User$discoveryFeedSnapshotsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the DiscoveryFeedSnapshot
+   */
+  select?: Prisma.DiscoveryFeedSnapshotSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the DiscoveryFeedSnapshot
+   */
+  omit?: Prisma.DiscoveryFeedSnapshotOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DiscoveryFeedSnapshotInclude<ExtArgs> | null
+  where?: Prisma.DiscoveryFeedSnapshotWhereInput
+  orderBy?: Prisma.DiscoveryFeedSnapshotOrderByWithRelationInput | Prisma.DiscoveryFeedSnapshotOrderByWithRelationInput[]
+  cursor?: Prisma.DiscoveryFeedSnapshotWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.DiscoveryFeedSnapshotScalarFieldEnum | Prisma.DiscoveryFeedSnapshotScalarFieldEnum[]
 }
 
 /**

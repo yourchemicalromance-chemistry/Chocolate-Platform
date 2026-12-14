@@ -40,6 +40,13 @@ describe('DiscoveryRateLimitGuard', () => {
     expect(limits.consume).toHaveBeenCalledWith('authenticated-user', 'feed:hour', 120, 3600);
   });
 
+  it('keeps per-card position checkpoints separate from feed-page request limits', async () => {
+    const limits = { consume: vi.fn(async () => undefined), consumeOrigin: vi.fn(async () => undefined) };
+    const guard = new DiscoveryRateLimitGuard(limits as never);
+    await guard.canActivate(context('/discovery/feed-snapshots/snapshot-id/position', 'PUT'));
+    expect(limits.consume).toHaveBeenCalledExactlyOnceWith('authenticated-user', 'feed-position:minute', 60, 60);
+  });
+
   it('applies strict per-user minute and hourly budgets to direct user search', async () => {
     const limits = { consume: vi.fn(async () => undefined), consumeOrigin: vi.fn(async () => undefined) };
     const guard = new DiscoveryRateLimitGuard(limits as never);

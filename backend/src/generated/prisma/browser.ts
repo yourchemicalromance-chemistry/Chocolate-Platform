@@ -123,6 +123,26 @@ export type ProfileContactHash = Prisma.ProfileContactHashModel
  */
 export type DiscoverySearchPreference = Prisma.DiscoverySearchPreferenceModel
 /**
+ * Model BrowsePreference
+ * 
+ */
+export type BrowsePreference = Prisma.BrowsePreferenceModel
+/**
+ * Model DiscoveryFeedSnapshot
+ * 
+ */
+export type DiscoveryFeedSnapshot = Prisma.DiscoveryFeedSnapshotModel
+/**
+ * Model DiscoveryFeedSnapshotPage
+ * 
+ */
+export type DiscoveryFeedSnapshotPage = Prisma.DiscoveryFeedSnapshotPageModel
+/**
+ * Model DiscoveryFeedSnapshotCursor
+ * 
+ */
+export type DiscoveryFeedSnapshotCursor = Prisma.DiscoveryFeedSnapshotCursorModel
+/**
  * Model ProfileReaction
  * 
  */

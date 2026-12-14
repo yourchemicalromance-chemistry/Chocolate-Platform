@@ -12,6 +12,10 @@ export type DiscoverySearchResultSet = {
   locationLabel?: string;
 };
 
+export function shouldAcceptDiscoverySearchResults(requestGeneration: number, activeGeneration: number): boolean {
+  return requestGeneration === activeGeneration;
+}
+
 export function clearNearbySearchContext(
   activeSearch: DiscoverySearchResultSet | undefined,
 ): DiscoverySearchResultSet | undefined {

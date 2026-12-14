@@ -18,6 +18,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 
 import { colors, radii, spacing } from '../../theme';
 import { Text } from '../../components/Text';
+import { ChocolatePieceIcon } from '../components/ChocolatePieceIcon';
 
 type DashboardFilterType = 'discovery' | 'intent';
 
@@ -99,18 +100,18 @@ const plans = [
         description: 'Discover people and express interest.',
         features: [
             { text: 'Browse profiles and basic discovery' },
-            { text: 'Limited likes and mutual matches' },
+            { text: 'Unlimited private Likes and mutual Chocolate matches' },
             { text: 'No sending, reading or replying to messages', unavailable: true },
         ],
     },
     {
         name: 'Standard',
         tag: 'Connect',
-        description: 'Turn mutual interest into conversations.',
+        description: 'Broader discovery and filtering.',
         features: [
             { text: 'Everything in Free' },
-            { text: 'Send, receive and read messages' },
-            { text: 'More likes, standard search filters and saved profiles' },
+            { text: 'Standard search filters and discovery tools' },
+            { text: 'Messaging and voice or video calls require Premium', unavailable: true },
         ],
     },
     {
@@ -119,8 +120,9 @@ const plans = [
         premium: true,
         description: 'More discovery power, visibility and discretion.',
         features: [
-            { text: 'Everything in Standard' },
-            { text: 'See who liked you' },
+            { text: 'Everything in Free and Standard' },
+            { text: 'Message mutual Chocolate matches' },
+            { text: 'Voice and video calls with mutual Chocolate matches' },
             { text: 'Advanced search filters, profile boost and priority visibility' },
             { text: 'Advanced Privacy & Discoverability, including the contact Exception List' },
         ],
@@ -140,7 +142,7 @@ export function UserDashboardScreen({
     const [drawerVisible, setDrawerVisible] = useState(false);
     const [activeTab, setActiveTab] = useState('Home');
     const [likedProfiles, setLikedProfiles] = useState<string[]>([]);
-    const [superLikedProfiles, setSuperLikedProfiles] = useState<string[]>([]);
+    const [chocolateSentProfiles, setChocolateSentProfiles] = useState<string[]>([]);
     const [savedProfiles, setSavedProfiles] = useState<string[]>([]);
     const [passedProfiles, setPassedProfiles] = useState<string[]>([]);
     const [searchVisible, setSearchVisible] = useState(false);
@@ -204,9 +206,8 @@ export function UserDashboardScreen({
             .filter((p, i, arr) => p.id !== current?.id && arr.findIndex((x) => x.id === p.id) === i)
         : [];
 
-    const handleSuperLike = (profile: Profile) => {
-        setSuperLikedProfiles((current) => current.includes(profile.id) ? current : [...current, profile.id]);
-        setLikedProfiles((current) => current.includes(profile.id) ? current : [...current, profile.id]);
+    const handleChocolate = (profile: Profile) => {
+        setChocolateSentProfiles((current) => current.includes(profile.id) ? current : [...current, profile.id]);
         setDeckIndex(safeIndex + 1);
     };
 
@@ -382,11 +383,11 @@ export function UserDashboardScreen({
                                             </Pressable>
                                             <Pressable
                                                 accessibilityRole="button"
-                                                accessibilityLabel={`Super like ${profile.name}`}
-                                                onPress={(event) => { event.stopPropagation(); handleSuperLike(profile); }}
-                                                style={[styles.profileActionButton, superLikedProfiles.includes(profile.id) && styles.profileActionButtonActive]}
+                                                accessibilityLabel={`Send Chocolate to ${profile.name}`}
+                                                onPress={(event) => { event.stopPropagation(); handleChocolate(profile); }}
+                                                style={[styles.profileActionButton, chocolateSentProfiles.includes(profile.id) && styles.profileActionButtonActive]}
                                             >
-                                                <Ionicons name="star" size={20} color={superLikedProfiles.includes(profile.id) ? GOLD : CREAM} />
+                                                <ChocolatePieceIcon size={24} />
                                             </Pressable>
                                             <Pressable
                                                 accessibilityRole="button"
@@ -437,7 +438,7 @@ export function UserDashboardScreen({
                 ) : (
                     <View style={styles.emptyCard}>
                         <Ionicons name="sparkles-outline" size={30} color={GOLD} />
-                        <Text variant="heading3" color={CREAM}>You've met everyone for now</Text>
+                        <Text variant="heading3" color={CREAM}>You&apos;ve met everyone for now</Text>
                         <Text variant="bodySmall" color={colors.moonlight.silver}>
                             Bring the demo profiles back to explore them again.
                         </Text>

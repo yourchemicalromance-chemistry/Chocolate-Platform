@@ -3,7 +3,7 @@ import type { AuthenticatedRequest } from '../media/authenticated-user.js';
 import { JwtAuthGuard } from '../media/jwt-auth.guard.js';
 import { DiscoveryRateLimitGuard } from './discovery-rate-limit.guard.js';
 import { DiscoveryService } from './discovery.service.js';
-import { DirectUserSearchDto, DiscoveryFeedQueryDto, DiscoveryPaginationDto, LocationSearchDto, ModerationAccountStatusDto, NearbyDiscoveryDto, ProfileActionDto, ReviewReportDto, UpdatePrivacySettingsDto, UserReportDto } from './discovery.dto.js';
+import { ContinueDiscoveryFeedSnapshotDto, CreateDiscoveryFeedSnapshotDto, DirectUserSearchDto, DiscoveryFeedQueryDto, DiscoveryFeedSnapshotPositionDto, DiscoveryGenderFilterQueryDto, DiscoveryPaginationDto, LocationSearchDto, ModerationAccountStatusDto, NearbyDiscoveryDto, ProfileActionDto, ReviewReportDto, UpdateBrowsePreferencesDto, UpdatePrivacySettingsDto, UserReportDto } from './discovery.dto.js';
 
 @Controller('discovery')
 @UseGuards(JwtAuthGuard, DiscoveryRateLimitGuard)
@@ -11,7 +11,12 @@ import { DirectUserSearchDto, DiscoveryFeedQueryDto, DiscoveryPaginationDto, Loc
 export class DiscoveryController {
   constructor(private readonly service: DiscoveryService) {}
   @Get('feed') feed(@Req() req: AuthenticatedRequest, @Query() query: DiscoveryFeedQueryDto) { return this.service.getFeed(req.user.id, query); }
-  @Post('direct-search') directSearch(@Req() req: AuthenticatedRequest, @Body() input: DirectUserSearchDto) { return this.service.directSearch(req.user.id, input.query); }
+  @Post('feed-snapshots') startFeedSnapshot(@Req() req: AuthenticatedRequest, @Body() input: CreateDiscoveryFeedSnapshotDto) { return this.service.startDiscoveryFeedSnapshot(req.user.id, input); }
+  @Post('feed-snapshots/:snapshotId/pages') continueFeedSnapshot(@Req() req: AuthenticatedRequest, @Param('snapshotId', new ParseUUIDPipe()) snapshotId: string, @Body() input: ContinueDiscoveryFeedSnapshotDto) { return this.service.continueDiscoveryFeedSnapshot(req.user.id, snapshotId, input.cursor); }
+  @Put('feed-snapshots/:snapshotId/position') updateFeedSnapshotPosition(@Req() req: AuthenticatedRequest, @Param('snapshotId', new ParseUUIDPipe()) snapshotId: string, @Body() input: DiscoveryFeedSnapshotPositionDto) { return this.service.updateDiscoveryFeedSnapshotPosition(req.user.id, snapshotId, input); }
+  @Get('browse-preferences') browsePreferences(@Req() req: AuthenticatedRequest) { return this.service.getBrowsePreferences(req.user.id); }
+  @Put('browse-preferences') updateBrowsePreferences(@Req() req: AuthenticatedRequest, @Body() input: UpdateBrowsePreferencesDto) { return this.service.updateBrowsePreferences(req.user.id, input); }
+  @Post('direct-search') directSearch(@Req() req: AuthenticatedRequest, @Body() input: DirectUserSearchDto) { return input.genderFilterApplied ? this.service.directSearch(req.user.id, input.query, input.genderIdentities, true) : this.service.directSearch(req.user.id, input.query, input.genderIdentities); }
   @Get('stats') stats(@Req() req: AuthenticatedRequest) { return this.service.getStats(req.user.id); }
   @Get('matches') matches(@Req() req: AuthenticatedRequest, @Query() query: DiscoveryPaginationDto) { return this.service.getMatches(req.user.id, query); }
   @Get('matches/:matchId') match(@Req() req: AuthenticatedRequest, @Param('matchId', new ParseUUIDPipe()) matchId: string) { return this.service.getMatch(req.user.id, matchId); }
@@ -34,7 +39,7 @@ export class DiscoveryController {
   @Get('nearby') nearbyPreference(@Req() req: AuthenticatedRequest) { return this.service.getNearbyPreference(req.user.id); }
   @Get('location-search') locationPreference(@Req() req: AuthenticatedRequest) { return this.service.getLocationSearchPreference(req.user.id); }
   @Post('location-search') locationSearch(@Req() req: AuthenticatedRequest, @Body() input: LocationSearchDto) { return this.service.locationSearch(req.user.id, input); }
-  @Get('profiles/:targetId') profile(@Req() req: AuthenticatedRequest, @Param('targetId', new ParseUUIDPipe()) id: string) { return this.service.getProfile(req.user.id, id); }
+  @Get('profiles/:targetId') profile(@Req() req: AuthenticatedRequest, @Param('targetId', new ParseUUIDPipe()) id: string, @Query() query: DiscoveryGenderFilterQueryDto) { return query.genderFilterApplied ? this.service.getProfile(req.user.id, id, query.genderIdentities, true) : this.service.getProfile(req.user.id, id, query.genderIdentities); }
   @Post('profiles/:targetId/actions') action(@Req() req: AuthenticatedRequest, @Param('targetId', new ParseUUIDPipe()) id: string, @Body() input: ProfileActionDto) { return this.service.action(req.user.id, id, input); }
   @Post('reset-synthetic-impressions') resetSyntheticImpressions(@Req() req: AuthenticatedRequest) { return this.service.resetSyntheticImpressions(req.user.id); }
   @Post('profiles/:targetId/saved') save(@Req() req: AuthenticatedRequest, @Param('targetId', new ParseUUIDPipe()) id: string) { return this.service.saveProfile(req.user.id, id); }

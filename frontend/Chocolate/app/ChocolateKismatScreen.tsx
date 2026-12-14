@@ -15,6 +15,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { AuthenticatedProfilePhoto } from '../../components/AuthenticatedProfilePhoto';
 import { ChocolatePieceIcon } from '../components/ChocolatePieceIcon';
+import { CompatibilitySummary } from '../components/CompatibilityPresentation';
 import { Text } from '../../components/Text';
 import {
   getDiscoveryFeed,
@@ -23,6 +24,7 @@ import {
   recordProfileAction,
   saveDiscoveryModes,
   type DiscoveryMode,
+  type DiscoveryFeedFilters,
   type DiscoveryProfile,
 } from '../../auth-api';
 import { runSingleFlight, requestKismatProfile } from '../../kismat-flow';
@@ -31,6 +33,7 @@ import { ChocolateLogo } from '../components/ChocolateLogo/ChocolateLogo';
 type Props = {
   onBack: () => void;
   previousMode: DiscoveryMode;
+  filters?: DiscoveryFeedFilters;
 };
 
 type KismatState = 'landing' | 'loading' | 'profile' | 'empty' | 'error';
@@ -43,7 +46,7 @@ const STARS = [
   { left: '51%', top: '10%', size: 2 }, { left: '67%', top: '47%', size: 2 },
 ];
 
-export function ChocolateKismatScreen({ onBack, previousMode }: Props) {
+export function ChocolateKismatScreen({ onBack, previousMode, filters = {} }: Props) {
   const { width } = useWindowDimensions();
   const [state, setState] = useState<KismatState>('landing');
   const [profile, setProfile] = useState<DiscoveryProfile | null>(null);
@@ -85,7 +88,7 @@ export function ChocolateKismatScreen({ onBack, previousMode }: Props) {
         const selected = await requestKismatProfile(previousMode, {
           saveMode: saveDiscoveryModes,
           getFeed: getDiscoveryFeed,
-        });
+        }, filters);
         if (!selected) {
           setProfile(null);
           setState('empty');
@@ -103,13 +106,13 @@ export function ChocolateKismatScreen({ onBack, previousMode }: Props) {
     });
   };
 
-  const reactToProfile = async (action: 'LIKE' | 'CHOCOLATE' | 'PASS') => {
+  const reactToProfile = async (action: 'LIKE' | 'CHOCOLATE') => {
     if (!profile || actionLock.current) return;
     actionLock.current = true;
     setActionBusy(true);
     setActionError('');
     try {
-      const result = await recordProfileAction(profile.id, action);
+      const result = await recordProfileAction(profile.id, action, filters.genderIdentities, filters.genderFilterApplied);
       if (action === 'CHOCOLATE') {
         Alert.alert(result.mutualMatch ? 'Mutual Chocolate' : 'Chocolate sent', result.mutualMatch
           ? `You and ${profile.name} sent Chocolate to each other. You have a match.`
@@ -171,6 +174,7 @@ export function ChocolateKismatScreen({ onBack, previousMode }: Props) {
                     <Text style={styles.profileName}>{profile.name}{profile.age ? `, ${profile.age}` : ''}</Text>
                     {!!profile.location && <Text style={styles.profileDetail}><Ionicons name="location-outline" size={13} color="#EBC58E" /> {profile.location}</Text>}
                     {!!profile.profession && <Text style={styles.profileDetail}>{profile.profession}</Text>}
+                    <CompatibilitySummary result={profile} compact />
                   </View>
                 </View>
               </LinearGradient>
@@ -179,7 +183,6 @@ export function ChocolateKismatScreen({ onBack, previousMode }: Props) {
             {!!profile.interests && <Text style={styles.profileInterests}>{profile.interests}</Text>}
             {!!actionError && <Text accessibilityRole="alert" style={styles.actionError}>{actionError}</Text>}
             <View style={styles.actionsRow}>
-              <ReactionButton label="PASS" icon="close" disabled={actionBusy} onPress={() => { void reactToProfile('PASS'); }} />
               <ReactionButton label="LIKE" icon="heart" primary disabled={actionBusy} onPress={() => { void reactToProfile('LIKE'); }} />
               <ReactionButton label="CHOCOLATE" icon="chocolate" disabled={actionBusy} onPress={() => { void reactToProfile('CHOCOLATE'); }} />
             </View>

@@ -28,9 +28,12 @@ type WhoToMeet =
   | 'Everyone'
   | 'Prefer not to say';
 
+export type SexualOrientation = 'HETEROSEXUAL' | 'GAY' | 'LESBIAN' | 'BISEXUAL' | 'PANSEXUAL' | 'ASEXUAL' | 'QUEER' | 'QUESTIONING' | 'ANOTHER' | 'PREFER_NOT_TO_SAY';
+
 export type ProfileBasics = {
   displayName: string;
   genderIdentity: GenderIdentity | null;
+  sexualOrientation?: SexualOrientation | null;
   interestedIn: WhoToMeet[];
 };
 
@@ -55,6 +58,13 @@ const MEET_OPTIONS: WhoToMeet[] = [
   'Everyone',
   'Prefer not to say',
 ];
+const ORIENTATION_OPTIONS: { value: SexualOrientation; label: string }[] = [
+  { value: 'HETEROSEXUAL', label: 'Straight / Heterosexual' }, { value: 'GAY', label: 'Gay' },
+  { value: 'LESBIAN', label: 'Lesbian' }, { value: 'BISEXUAL', label: 'Bisexual' },
+  { value: 'PANSEXUAL', label: 'Pansexual' }, { value: 'ASEXUAL', label: 'Asexual' },
+  { value: 'QUEER', label: 'Queer' }, { value: 'QUESTIONING', label: 'Questioning' },
+  { value: 'ANOTHER', label: 'Another orientation' }, { value: 'PREFER_NOT_TO_SAY', label: 'Prefer not to say' },
+];
 
 const PINK = '#D99552';
 const PURPLE = '#E9C69F';
@@ -69,9 +79,11 @@ export function ProfileBasicsScreen({
   const [displayName, setDisplayName] = useState('');
   const [genderIdentity, setGenderIdentity] =
     useState<GenderIdentity | null>(null);
+  const [sexualOrientation, setSexualOrientation] = useState<SexualOrientation | null>(null);
   const [interestedIn, setInterestedIn] = useState<WhoToMeet[]>([]);
   const [showErrors, setShowErrors] = useState(false);
   const [genderExpanded, setGenderExpanded] = useState(false);
+  const [orientationExpanded, setOrientationExpanded] = useState(false);
   const [meetExpanded, setMeetExpanded] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   useEffect(() => {
@@ -79,6 +91,7 @@ export function ProfileBasicsScreen({
     const timer = setTimeout(() => {
       if (initialDetails.displayName !== undefined) setDisplayName(initialDetails.displayName ?? '');
       if (initialDetails.genderIdentity !== undefined) setGenderIdentity(initialDetails.genderIdentity);
+      if (initialDetails.sexualOrientation !== undefined) setSexualOrientation(initialDetails.sexualOrientation);
       if (initialDetails.interestedIn) setInterestedIn(initialDetails.interestedIn);
     }, 0);
     return () => clearTimeout(timer);
@@ -112,7 +125,7 @@ export function ProfileBasicsScreen({
 
     if (isSaving) return;
     setIsSaving(true);
-    void Promise.resolve(onContinue({ displayName: displayName.trim(), genderIdentity, interestedIn })).finally(() => setIsSaving(false));
+    void Promise.resolve(onContinue({ displayName: displayName.trim(), genderIdentity, sexualOrientation, interestedIn })).finally(() => setIsSaving(false));
   };
 
   return (
@@ -298,6 +311,25 @@ export function ProfileBasicsScreen({
                       </View>
                     </View>
                   ) : null}
+                </View>
+              </View>
+
+              {/* Sexual orientation is distinct from both gender and meeting preferences. */}
+              <View style={styles.card}>
+                <View style={styles.cardArtwork}>
+                  <Pressable style={styles.cardContent} onPress={() => setOrientationExpanded(value => !value)} accessibilityRole="button" accessibilityState={{ expanded: orientationExpanded }} accessibilityLabel="Toggle sexual orientation options">
+                    <View style={[styles.iconBox, styles.pinkIconBox]}><Ionicons name="heart-circle-outline" size={25} color={PINK} /></View>
+                    <View style={styles.cardText}><View style={styles.titleRow}><Text style={styles.cardTitle}>Sexual Orientation</Text></View><Text style={styles.cardDescription}>How you describe your orientation. This is separate from gender identity and who you want to meet.</Text></View>
+                    <Ionicons name={orientationExpanded ? 'chevron-up' : 'chevron-down'} size={20} color={PINK} />
+                  </Pressable>
+                  {orientationExpanded ? <View style={styles.cardForm}><View style={styles.connectedList}>{ORIENTATION_OPTIONS.map((option, index) => {
+                    const selected = sexualOrientation === option.value;
+                    const isLast = index === ORIENTATION_OPTIONS.length - 1;
+                    return <Pressable key={option.value} onPress={() => setSexualOrientation(selected ? null : option.value)} accessibilityRole="radio" accessibilityState={{ selected }} style={styles.connectedRow}>
+                      <View style={styles.connectorColumn}>{!isLast ? <View style={styles.connectorLine} /> : null}<View style={[styles.radioOuter, selected && styles.radioOuterSelected]}>{selected ? <Ionicons name="checkmark" size={10} color="#210902" /> : null}</View></View>
+                      <View style={[styles.connectedRowContent, selected && styles.meetRowSelected]}><Text style={[styles.connectedLabel, selected && styles.meetLabelSelected]}>{option.label}</Text>{selected ? <Ionicons name="checkmark-circle" size={17} color={PINK} /> : null}</View>
+                    </Pressable>;
+                  })}</View><Text style={styles.cardDescription}>Optional. You can update this later in your profile.</Text></View> : null}
                 </View>
               </View>
 

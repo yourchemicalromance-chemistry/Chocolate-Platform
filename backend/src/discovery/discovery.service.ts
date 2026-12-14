@@ -1,19 +1,47 @@
-import { randomUUID } from 'node:crypto';
+import { createHash, createHmac, randomUUID } from 'node:crypto';
 import { BadRequestException, ConflictException, ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
 import { parsePhoneNumberFromString } from 'libphonenumber-js';
 import { MatchStatus, ModerationActionType, NotificationType, Prisma, ProfileReactionType, UserReportStatus } from '../generated/prisma/client.js';
 import { PrismaService } from '../prisma/prisma.service.js';
-import { areMeetingPreferencesCompatible, DiscoveryPrivacyService, isAdult } from './discovery-privacy.service.js';
+import { areDiscoveryPreferencesCompatible, DiscoveryPrivacyService, isAdult, resolveEffectiveDiscoveryGenderPreference, type EffectiveDiscoveryGenderPreference } from './discovery-privacy.service.js';
 import { coarsenDiscoveryCoordinate } from './discovery-rate-limit.service.js';
-import type { AreaExclusionZoneDto, LocationSearchDto, ModerationAccountStatusDto, NearbyDiscoveryDto, ProfileActionDto, ReviewReportDto, UpdatePrivacySettingsDto, UserReportDto } from './discovery.dto.js';
+import type { AreaExclusionZoneDto, CreateDiscoveryFeedSnapshotDto, DiscoveryFeedSnapshotPositionDto, LocationSearchDto, ModerationAccountStatusDto, NearbyDiscoveryDto, ProfileActionDto, ReviewReportDto, UpdateBrowsePreferencesDto, UpdatePrivacySettingsDto, UserReportDto } from './discovery.dto.js';
 import type { DiscoveryMode } from '../profile/dto/update-discovery-modes.dto.js';
+import type { DatingIntent } from '../profile/dto/update-intents.dto.js';
+import { INTERESTS, LIFESTYLES } from '../profile/dto/profile-onboarding.dto.js';
+import { PROFILE_COMPATIBILITY_VERSION, ProfileCompatibilityService, type ProfileCompatibilityData, type ProfileCompatibilityResult } from './profile-compatibility.service.js';
+import { isAuthorizedSyntheticProfileViewer, mayInteractWithSyntheticProfile, mayUseSyntheticBatchDiscoveryQaException, SYNTHETIC_DISCOVERY_QA_BATCH_ID } from './synthetic-profile-authorization.js';
 
 const ALLOWED_RADII = [5, 10, 25, 50, 100];
+const COMPATIBILITY_PROFILE_BATCH_SIZE = 500;
 type GeoPoint = { latitude: number; longitude: number; areaLabel?: string; radiusKm?: number };
 type CandidateRow = { userId: string; distanceBand: string | null; isSynthetic: boolean; location: string | null };
 type DirectSearchCandidateRow = { userId: string };
+type SnapshotFilterInputs = Pick<CreateDiscoveryFeedSnapshotDto, 'intent' | 'minAge' | 'maxAge'> & {
+  effectiveGenderPreference?: EffectiveDiscoveryGenderPreference;
+};
+type SnapshotItem = { id: string };
+type SnapshotPageResult = {
+  snapshotId: string;
+  profiles: Array<Record<string, unknown>>;
+  nextCursor: string | null;
+  exhausted: boolean;
+  positionOrdinal: number;
+  positionRevision: number;
+};
 
 const DIRECT_SEARCH_RESULT_LIMIT = 20;
+// Existing discovery order is distance first, then profile creation time.
+// This version also invalidates snapshots created by the former score-ranked path.
+const SNAPSHOT_ORDER_VERSION = 'distance-created-v1';
+
+function genderFilterQuery(selectedGenders: readonly string[] | undefined, applied: boolean | undefined): string {
+  const params = new URLSearchParams();
+  if (selectedGenders?.length) params.set('genderIdentities', selectedGenders.join(','));
+  if (applied) params.set('genderFilterApplied', 'true');
+  const query = params.toString();
+  return query ? `?${query}` : '';
+}
 
 async function acquireProfilePairLock(tx: Prisma.TransactionClient, pair: string): Promise<void> {
   await tx.$queryRaw<Array<{ locked: number }>>`
@@ -26,7 +54,48 @@ async function acquireProfilePairLock(tx: Prisma.TransactionClient, pair: string
 
 @Injectable()
 export class DiscoveryService {
-  constructor(private readonly prisma: PrismaService, private readonly visibility: DiscoveryPrivacyService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly visibility: DiscoveryPrivacyService,
+    private readonly compatibility: ProfileCompatibilityService = new ProfileCompatibilityService(),
+  ) {}
+
+  async getBrowsePreferences(userId: string) {
+    const saved = await this.prisma.browsePreference.findUnique({ where: { userId } });
+    return {
+      preferences: {
+        minAge: saved?.minAge ?? 18,
+        maxAge: saved?.maxAge ?? 100,
+        interests: saved?.interests ?? [],
+        lifestyles: saved?.lifestyles ?? [],
+      },
+      availableOptions: { interests: INTERESTS, lifestyles: LIFESTYLES },
+    };
+  }
+
+  async updateBrowsePreferences(userId: string, input: UpdateBrowsePreferencesDto) {
+    if (input.minAge > input.maxAge) throw new BadRequestException('Minimum age must not exceed maximum age.');
+    const values = {
+      minAge: input.minAge,
+      maxAge: input.maxAge,
+      interests: input.interests,
+      lifestyles: input.lifestyles,
+    };
+    const saved = await this.prisma.browsePreference.upsert({
+      where: { userId },
+      create: { userId, ...values },
+      update: values,
+    });
+    return {
+      preferences: {
+        minAge: saved.minAge,
+        maxAge: saved.maxAge,
+        interests: saved.interests,
+        lifestyles: saved.lifestyles,
+      },
+      availableOptions: { interests: INTERESTS, lifestyles: LIFESTYLES },
+    };
+  }
 
   async getPrivacySettings(userId: string) {
     const settings = await this.prisma.profilePrivacySetting.findUnique({ where: { userId } });
@@ -46,7 +115,7 @@ export class DiscoveryService {
       ORDER BY "createdAt" ASC, "id" ASC
     `;
     return {
-      ...(settings ?? { userId, contactLockEnabled: false, neighbourhoodLockEnabled: false, areaExclusionEnabled: false, undiscoverableEnabled: false, excludedArea: null }),
+      ...(settings ?? { userId, contactLockEnabled: false, neighbourhoodLockEnabled: false, areaExclusionEnabled: false, undiscoverableEnabled: false, showSexualOrientation: false, excludedArea: null }),
       areaExclusionZones,
     };
   }
@@ -102,6 +171,7 @@ export class DiscoveryService {
           neighbourhoodLockEnabled: input.neighbourhoodLockEnabled ?? false,
           areaExclusionEnabled: areaEnabled,
           undiscoverableEnabled: input.undiscoverableEnabled ?? false,
+          showSexualOrientation: input.showSexualOrientation ?? false,
           excludedArea: legacyAreaLabel,
         },
         update: {
@@ -109,6 +179,7 @@ export class DiscoveryService {
           ...(input.neighbourhoodLockEnabled !== undefined ? { neighbourhoodLockEnabled: input.neighbourhoodLockEnabled } : {}),
           ...(input.areaExclusionEnabled !== undefined ? { areaExclusionEnabled: areaEnabled } : {}),
           ...(input.undiscoverableEnabled !== undefined ? { undiscoverableEnabled: input.undiscoverableEnabled } : {}),
+          ...(input.showSexualOrientation !== undefined ? { showSexualOrientation: input.showSexualOrientation } : {}),
           ...(input.excludedArea !== undefined ? { excludedArea: legacyAreaLabel } : {}),
         },
       });
@@ -248,12 +319,40 @@ export class DiscoveryService {
     return savedMode;
   }
 
-  async getFeed(userId: string, options: { mode?: DiscoveryMode; locationFilter?: 'nearby' | 'search'; query?: string; targetId?: string; page?: number; pageSize?: number; minAge?: number; maxAge?: number; genderIdentity?: string } = {}) {
+  async getFeed(userId: string, options: { mode?: DiscoveryMode; intent?: DatingIntent; locationFilter?: 'nearby' | 'search'; query?: string; targetId?: string; page?: number; pageSize?: number; minAge?: number; maxAge?: number; genderIdentity?: string; genderIdentities?: string[]; genderFilterApplied?: boolean } = {}) {
     const mode = await this.getSavedDiscoveryMode(userId, options.mode);
+    const page = Math.max(0, Math.min(options.page ?? 0, 999));
+    const pageSize = Math.max(1, Math.min(options.pageSize ?? 30, 30));
+    const collectAll = mode !== 'kismat' && !options.locationFilter && !options.targetId;
+    const rows = await this.getEligibleFeed(userId, { ...options, page: collectAll ? 0 : page, pageSize }, collectAll);
+    // KISMAT selects from the eligible set before scoring; compatibility is display-only.
+    if (mode === 'kismat') return this.addCompatibilityScores(userId, rows);
+
+    const scored = await this.addCompatibilityScores(userId, rows);
+    if (options.locationFilter || options.targetId) return scored;
+    return scored.slice(page * pageSize, (page + 1) * pageSize);
+  }
+
+  private async getEligibleFeed(userId: string, options: { mode?: DiscoveryMode; intent?: DatingIntent; locationFilter?: 'nearby' | 'search'; query?: string; targetId?: string; targetIds?: string[]; page?: number; pageSize?: number; minAge?: number; maxAge?: number; genderIdentity?: string; genderIdentities?: string[]; genderFilterApplied?: boolean; effectiveGenderPreference?: EffectiveDiscoveryGenderPreference } = {}, collectAll = false) {
+    const mode = await this.getSavedDiscoveryMode(userId, options.mode);
+    const requiresCandidateIntent = !options.locationFilter && !options.targetId && mode !== 'kismat';
+    if (requiresCandidateIntent && !options.intent) {
+      throw new BadRequestException('Choose a dating intent before requesting discovery profiles.');
+    }
+    if (options.intent) {
+      const savedIntents = await this.prisma.datingIntentSelection.findMany({ where: { userId }, select: { intent: true } });
+      if (!savedIntents.some(({ intent }) => intent === options.intent)) {
+        throw new ForbiddenException('The requested intent is not your saved preference.');
+      }
+    }
+    const browsePreferences = mode === 'browse' && !options.locationFilter
+      ? await this.prisma.browsePreference.findUnique({ where: { userId } })
+      : null;
     const viewer = await this.prisma.profile.findUnique({
-      where: { userId }, include: { interestedIn: true, owner: { select: { accountStatus: true, dateOfBirth: true } } },
+      where: { userId }, include: { interestedIn: true, owner: { select: { accountStatus: true, dateOfBirth: true, isSynthetic: true } } },
     });
     if (!viewer?.completedAt) throw new ForbiddenException('Complete your profile to use discovery.');
+    if (viewer.owner.isSynthetic) throw new ForbiddenException('Synthetic accounts cannot discover genuine profiles.');
     if (viewer.owner.accountStatus !== 'ACTIVE' || !isAdult(viewer.owner.dateOfBirth)) {
       throw new ForbiddenException('Account is not eligible for discovery.');
     }
@@ -266,7 +365,11 @@ export class DiscoveryService {
       ? Prisma.sql`ST_SetSRID(ST_MakePoint(${storedPoint.longitude}, ${storedPoint.latitude}), 4326)::geography`
       : Prisma.sql`NULL::geography`;
     const viewerMeeting = viewer.interestedIn.map(item => item.value);
-    if (!viewerMeeting.length || viewerMeeting.includes('Prefer not to say')) return [];
+    const selectedGenders = options.genderIdentities?.length ? [...new Set(options.genderIdentities)] : options.genderIdentity?.trim() ? [options.genderIdentity.trim()] : [];
+    const effectiveGenderPreference = options.effectiveGenderPreference
+      ?? resolveEffectiveDiscoveryGenderPreference(viewerMeeting, selectedGenders, options.genderFilterApplied);
+    if (effectiveGenderPreference.source === 'profile' && (!effectiveGenderPreference.value.length || effectiveGenderPreference.value.includes('Prefer not to say'))) return [];
+    const syntheticBatchQaException = mayUseSyntheticBatchDiscoveryQaException(userId, true, SYNTHETIC_DISCOVERY_QA_BATCH_ID);
     const page = Math.max(0, Math.min(options.page ?? 0, 999));
     const pageSize = Math.max(1, Math.min(options.pageSize ?? 30, 30));
     const viewerContactDigests = this.visibility.contactDigests([...(await this.getViewerContactValues(userId))]);
@@ -282,16 +385,47 @@ export class DiscoveryService {
       OR EXISTS (SELECT 1 FROM "ProfileLifestyle" s WHERE s."userId" = u."id" AND s."value" ILIKE ${searchPattern} ESCAPE '\\')
       OR EXISTS (SELECT 1 FROM "ProfileValue" v WHERE v."userId" = u."id" AND v."value" ILIKE ${searchPattern} ESCAPE '\\')
     )` : Prisma.empty;
-    const ageFilter = Prisma.sql`${options.minAge === undefined ? Prisma.empty : Prisma.sql`AND u."dateOfBirth" <= CURRENT_DATE - (${options.minAge} * INTERVAL '1 year')`}
-      ${options.maxAge === undefined ? Prisma.empty : Prisma.sql`AND u."dateOfBirth" > CURRENT_DATE - (${options.maxAge + 1} * INTERVAL '1 year')`}`;
-    const genderFilter = options.genderIdentity?.trim() ? Prisma.sql`AND p."genderIdentity" = ${options.genderIdentity.trim()}` : Prisma.empty;
-    const targetFilter = options.targetId ? Prisma.sql`AND u."id" = ${options.targetId}::uuid` : Prisma.empty;
+    const effectiveMinAge = browsePreferences
+      ? Math.max(options.minAge ?? 18, browsePreferences.minAge)
+      : options.minAge;
+    const effectiveMaxAge = browsePreferences
+      ? Math.min(options.maxAge ?? 100, browsePreferences.maxAge)
+      : options.maxAge;
+    const ageFilter = Prisma.sql`${effectiveMinAge === undefined ? Prisma.empty : Prisma.sql`AND u."dateOfBirth" <= CURRENT_DATE - (${effectiveMinAge} * INTERVAL '1 year')`}
+      ${effectiveMaxAge === undefined ? Prisma.empty : Prisma.sql`AND u."dateOfBirth" > CURRENT_DATE - (${effectiveMaxAge + 1} * INTERVAL '1 year')`}`;
+    const candidateIntentFilter = options.intent && requiresCandidateIntent
+      ? Prisma.sql`AND EXISTS (SELECT 1 FROM "DatingIntentSelection" candidate_intent WHERE candidate_intent."userId" = u."id" AND candidate_intent."intent" = ${options.intent})`
+      : Prisma.empty;
+    const browseInterestFilter = browsePreferences?.interests.length
+      ? Prisma.sql`AND EXISTS (SELECT 1 FROM "ProfileInterest" browse_interest WHERE browse_interest."userId" = u."id" AND browse_interest."value" = ANY(${browsePreferences.interests}::text[]))`
+      : Prisma.empty;
+    const browseLifestyleFilter = browsePreferences?.lifestyles.length
+      ? Prisma.sql`AND EXISTS (SELECT 1 FROM "ProfileLifestyle" browse_lifestyle WHERE browse_lifestyle."userId" = u."id" AND browse_lifestyle."value" = ANY(${browsePreferences.lifestyles}::text[]))`
+      : Prisma.empty;
+    const genderFilter = effectiveGenderPreference.source === 'dashboard' && !effectiveGenderPreference.value.includes('Everyone')
+      ? Prisma.sql`AND p."genderIdentity" = ANY(${effectiveGenderPreference.value}::text[])`
+      : Prisma.empty;
+    const targetFilter = options.targetIds?.length
+      ? Prisma.sql`AND u."id" = ANY(${options.targetIds}::uuid[])`
+      : options.targetId ? Prisma.sql`AND u."id" = ${options.targetId}::uuid` : Prisma.empty;
     const reactionFilter = options.targetId ? Prisma.empty : Prisma.sql`AND NOT EXISTS (
           SELECT 1 FROM "ProfileReaction" r WHERE r."actorId" = ${userId}::uuid AND r."targetId" = u."id" AND r."action" IN ('LIKE', 'SUPER_LIKE', 'CHOCOLATE', 'PASS'${mode === 'kismat' ? Prisma.sql`, 'VIEW'` : Prisma.empty})
         ) AND NOT EXISTS (
           SELECT 1 FROM "SavedProfile" s WHERE s."ownerId" = ${userId}::uuid AND s."targetId" = u."id"
         )`;
-    const candidates = await this.prisma.$queryRaw<CandidateRow[]>`
+    const pageStart = mode === 'kismat' ? 0 : page * pageSize;
+    const pageEnd = mode === 'kismat' || collectAll ? Number.POSITIVE_INFINITY : pageStart + pageSize;
+    const eligibleProfiles: Array<{
+      id: string; name: string; age: number; distanceKm: null; distanceBand: string | null; location: string;
+      profession: string; interests: string; about: string; image: string; verified: boolean; cardMarker?: 'Ⓢ';
+      online: boolean; isSaved: boolean;
+    }> = [];
+    let candidateOffset = 0;
+    let candidateBatch: CandidateRow[] = [];
+    // Meeting-preference and display-name checks run after SQL candidate pagination.
+    // Continue through ordered batches until this eligible page is full or candidates end.
+    do {
+      candidateBatch = await this.prisma.$queryRaw<CandidateRow[]>`
       SELECT u."id" AS "userId", u."isSynthetic", loc."areaLabel" AS "location",
         CASE WHEN origin."point" IS NULL OR loc."location" IS NULL THEN NULL
           WHEN ST_Distance(loc."location", origin."point") <= 10000 THEN 'Within 10 km'
@@ -308,11 +442,18 @@ export class DiscoveryService {
       CROSS JOIN (SELECT ${locationSql} AS "point") origin
       WHERE u."id" <> ${userId}::uuid
         AND u."accountStatus" = 'ACTIVE'
+        AND (NOT u."isSynthetic" OR ${isAuthorizedSyntheticProfileViewer(userId)})
         AND u."dateOfBirth" <= CURRENT_DATE - INTERVAL '18 years'
         ${ageFilter}
         ${genderFilter}
+        ${candidateIntentFilter}
+        ${browseInterestFilter}
+        ${browseLifestyleFilter}
         AND p."completedAt" IS NOT NULL
-        AND EXISTS (SELECT 1 FROM "HumanVerification" hv WHERE hv."userId" = u."id" AND hv."status" = 'VERIFIED' AND hv."mediaAssetType" = 'AGE_INTERVIEW_VIDEO' AND hv."mediaProcessingStatus" = 'READY')
+        AND (
+          EXISTS (SELECT 1 FROM "HumanVerification" hv WHERE hv."userId" = u."id" AND hv."status" = 'VERIFIED' AND hv."mediaAssetType" = 'AGE_INTERVIEW_VIDEO' AND hv."mediaProcessingStatus" = 'READY')
+          OR (${syntheticBatchQaException} AND u."isSynthetic" = true AND u."syntheticBatchId" = ${SYNTHETIC_DISCOVERY_QA_BATCH_ID})
+        )
         AND EXISTS (SELECT 1 FROM "ProfilePhoto" pp JOIN "MediaAsset" ma ON ma."id" = pp."assetId" WHERE pp."userId" = u."id" AND ma."type" = 'PROFILE_PHOTO' AND ma."processingStatus" = 'READY')
         AND NOT COALESCE(candidate_privacy."undiscoverableEnabled", false)
         AND NOT (
@@ -342,56 +483,379 @@ export class DiscoveryService {
         ${radiusFilter}
         ${searchFilter}
         ${targetFilter}
-        ${mode === 'kismat' ? Prisma.empty : Prisma.sql`ORDER BY CASE WHEN origin."point" IS NOT NULL THEN ST_Distance(loc."location", origin."point") END ASC, p."createdAt" DESC`}
-        ${mode === 'kismat' ? Prisma.empty : Prisma.sql`LIMIT ${pageSize} OFFSET ${page * pageSize}`}
-    `;
-    if (!candidates.length) return [];
-    const targets = await this.prisma.profile.findMany({
-      where: { userId: { in: candidates.map(candidate => candidate.userId) } },
-      include: {
-        interestedIn: true,
-        interests: true,
-        owner: { select: { dateOfBirth: true } },
-        photos: {
-          where: { asset: { type: 'PROFILE_PHOTO', processingStatus: 'READY' } },
-          orderBy: [{ isMain: 'desc' }, { position: 'asc' }],
-          take: 1,
-          include: { asset: { select: { id: true } } },
+        ${mode === 'kismat' ? Prisma.empty : Prisma.sql`ORDER BY CASE WHEN origin."point" IS NOT NULL THEN ST_Distance(loc."location", origin."point") END ASC, p."createdAt" DESC, u."id" ASC`}
+        ${mode === 'kismat' ? Prisma.empty : Prisma.sql`LIMIT ${pageSize} OFFSET ${candidateOffset}`}
+      `;
+      if (!candidateBatch.length) break;
+
+      const targets = await this.prisma.profile.findMany({
+        where: { userId: { in: candidateBatch.map(candidate => candidate.userId) } },
+        include: {
+          interestedIn: true,
+          interests: true,
+          owner: { select: { dateOfBirth: true } },
+          photos: {
+            where: { asset: { type: 'PROFILE_PHOTO', processingStatus: 'READY' } },
+            orderBy: [{ isMain: 'desc' }, { position: 'asc' }],
+            take: 1,
+            include: { asset: { select: { id: true } } },
+          },
         },
-      },
-    });
-    const viewerGender = viewer.genderIdentity;
-    const profileById = new Map(targets.map(target => [target.userId, target]));
-    const eligibleProfiles = candidates.flatMap(candidate => {
-      const profile = profileById.get(candidate.userId);
-      if (!profile || !profile.displayName || !areMeetingPreferencesCompatible(viewerMeeting, viewerGender, profile.interestedIn.map(item => item.value), profile.genderIdentity)) return [];
-      const photo = profile.photos[0];
-      if (!photo) return [];
-      return [{
-        id: profile.userId,
-        name: profile.displayName,
-        age: calculateAge(profile.owner.dateOfBirth),
-        distanceKm: null,
-        distanceBand: candidate.distanceBand,
-        location: candidate.location ?? '',
-        profession: '',
-        interests: profile.interests.map(item => item.value).join(' · '),
-        about: profile.bio ?? '',
-        image: `/media/discovery-profiles/${profile.userId}/${photo.asset.id}/content`,
-        verified: !candidate.isSynthetic,
-        ...(candidate.isSynthetic ? { cardMarker: 'Ⓢ' as const } : {}),
-        online: false,
-        isSaved: false,
-      }];
-    });
+      });
+      const viewerGender = viewer.genderIdentity;
+      const profileById = new Map(targets.map(target => [target.userId, target]));
+      eligibleProfiles.push(...candidateBatch.flatMap(candidate => {
+        if (candidate.isSynthetic && !isAuthorizedSyntheticProfileViewer(userId)) return [];
+        const profile = profileById.get(candidate.userId);
+        if (!profile || !profile.displayName || !areDiscoveryPreferencesCompatible(viewerMeeting, viewerGender, profile.interestedIn.map(item => item.value), profile.genderIdentity, selectedGenders, options.genderFilterApplied, effectiveGenderPreference)) return [];
+        const photo = profile.photos[0];
+        if (!photo) return [];
+        return [{
+          id: profile.userId,
+          name: profile.displayName,
+          age: calculateAge(profile.owner.dateOfBirth),
+          distanceKm: null,
+          distanceBand: candidate.distanceBand,
+          location: candidate.location ?? '',
+          profession: '',
+          interests: profile.interests.map(item => item.value).join(' · '),
+          about: profile.bio ?? '',
+          image: `/media/discovery-profiles/${profile.userId}/${photo.asset.id}/content${genderFilterQuery(selectedGenders, options.genderFilterApplied)}`,
+          verified: !candidate.isSynthetic,
+          ...(candidate.isSynthetic ? { cardMarker: 'Ⓢ' as const } : {}),
+          online: false,
+          isSaved: false,
+        }];
+      }));
+      candidateOffset += candidateBatch.length;
+    } while (
+      mode !== 'kismat'
+      && eligibleProfiles.length < pageEnd
+      && candidateBatch.length === pageSize
+    );
+
     if (mode === 'kismat') {
       if (!eligibleProfiles.length) return [];
       return [eligibleProfiles[Math.floor(Math.random() * eligibleProfiles.length)]];
     }
-    return eligibleProfiles;
+    return collectAll ? eligibleProfiles : eligibleProfiles.slice(pageStart, pageEnd);
   }
 
-  async directSearch(userId: string, rawQuery: string) {
+  async startDiscoveryFeedSnapshot(userId: string, input: CreateDiscoveryFeedSnapshotDto): Promise<SnapshotPageResult> {
+    if (input.mode === 'kismat') throw new BadRequestException('Feed snapshots are available for Algorithmic and Browse discovery.');
+    const mode = await this.getSavedDiscoveryMode(userId, input.mode);
+    const viewerPreference = await this.prisma.profile.findUnique({
+      where: { userId },
+      select: { interestedIn: { select: { value: true } } },
+    });
+    const effectiveGenderPreference = resolveEffectiveDiscoveryGenderPreference(
+      viewerPreference?.interestedIn.map(item => item.value) ?? [],
+      undefined,
+      false,
+    );
+    const filters: SnapshotFilterInputs = {
+      ...(input.intent ? { intent: input.intent } : {}),
+      ...(input.minAge !== undefined ? { minAge: input.minAge } : {}),
+      ...(input.maxAge !== undefined ? { maxAge: input.maxAge } : {}),
+      effectiveGenderPreference,
+    };
+    const pageSize = Math.max(1, Math.min(input.pageSize ?? 30, 30));
+    const fingerprint = await this.snapshotFilterFingerprint(userId, mode, filters, pageSize);
+
+    let snapshot = await this.prisma.discoveryFeedSnapshot.findUnique({
+      where: { userId_idempotencyKey: { userId, idempotencyKey: input.requestId } },
+    });
+    if (snapshot && (snapshot.mode !== mode || snapshot.filterFingerprint !== fingerprint)) {
+      throw new ConflictException('This feed request was already used with different settings. Start a new feed request.');
+    }
+
+    if (!snapshot && input.action === 'resume') {
+      snapshot = await this.prisma.discoveryFeedSnapshot.findFirst({
+        where: { userId, mode, active: true, filterFingerprint: fingerprint },
+        orderBy: [{ updatedAt: 'desc' }, { id: 'asc' }],
+      });
+    }
+
+    if (!snapshot) {
+      const eligible = await this.getEligibleFeed(userId, { mode, ...filters, page: 0, pageSize: 30 }, true);
+      // getEligibleFeed returns candidates in the established SQL order:
+      // distance, profile creation time, then ID as a deterministic tie-break.
+      // Compatibility data is added to the response later; it must not reorder
+      // the persisted snapshot.
+      const orderedItems: SnapshotItem[] = eligible.map(profile => ({ id: profile.id }));
+      snapshot = await this.prisma.$transaction(async tx => {
+        await tx.$queryRaw<Array<{ locked: number }>>`
+          WITH feed_lock AS MATERIALIZED (
+            SELECT pg_advisory_xact_lock(hashtextextended(${`${userId}:${mode}`}, 0))
+          ) SELECT 1::int AS locked FROM feed_lock
+        `;
+        const duplicate = await tx.discoveryFeedSnapshot.findUnique({
+          where: { userId_idempotencyKey: { userId, idempotencyKey: input.requestId } },
+        });
+        if (duplicate) return duplicate;
+        if (input.action === 'resume') {
+          const concurrentResume = await tx.discoveryFeedSnapshot.findFirst({
+            where: { userId, mode, active: true, filterFingerprint: fingerprint },
+            orderBy: [{ updatedAt: 'desc' }, { id: 'asc' }],
+          });
+          if (concurrentResume) return concurrentResume;
+        }
+        await tx.discoveryFeedSnapshot.updateMany({ where: { userId, mode, active: true }, data: { active: false } });
+        return tx.discoveryFeedSnapshot.create({
+          data: {
+            userId,
+            mode,
+            filterFingerprint: fingerprint,
+            scoreVersion: SNAPSHOT_ORDER_VERSION,
+            orderedItems: orderedItems as unknown as Prisma.InputJsonValue,
+            pageSize,
+            positionOrdinal: 0,
+            positionRevision: 0,
+            active: true,
+            idempotencyKey: input.requestId,
+            filterInputs: filters as unknown as Prisma.InputJsonValue,
+          },
+        });
+      }, { maxWait: 5000, timeout: 30000 });
+    }
+
+    const resumeOrdinal = input.action === 'resume' && snapshot.idempotencyKey !== input.requestId
+      ? snapshot.positionOrdinal
+      : 0;
+    const requestKey = hashText(`${input.action}:${input.requestId}`);
+    return this.deliverSnapshotPage(userId, snapshot.id, {
+      startOrdinal: resumeOrdinal,
+      requestKey,
+      filters,
+    });
+  }
+
+  async continueDiscoveryFeedSnapshot(userId: string, snapshotId: string, cursorToken: string): Promise<SnapshotPageResult> {
+    const tokenHash = hashText(cursorToken);
+    const snapshot = await this.prisma.discoveryFeedSnapshot.findFirst({
+      where: { id: snapshotId, userId, active: true },
+    });
+    if (!snapshot) throw new NotFoundException('Discovery feed snapshot is unavailable.');
+    const mode = snapshot.mode as DiscoveryMode;
+    await this.getSavedDiscoveryMode(userId, mode);
+    const rawFilters = snapshot.filterInputs as unknown as Partial<SnapshotFilterInputs>;
+    const effectiveGenderPreference = rawFilters.effectiveGenderPreference;
+    if (!effectiveGenderPreference || effectiveGenderPreference.source !== 'profile' || !Array.isArray(effectiveGenderPreference.value)
+      || !effectiveGenderPreference.value.every(value => typeof value === 'string')
+    ) {
+      await this.prisma.discoveryFeedSnapshot.updateMany({ where: { id: snapshot.id, userId, active: true }, data: { active: false } });
+      throw new ConflictException('This older feed snapshot does not use the saved profile preference. Start a new feed to continue safely.');
+    }
+    const filters = rawFilters as SnapshotFilterInputs;
+    const currentFingerprint = await this.snapshotFilterFingerprint(userId, mode, filters, snapshot.pageSize);
+    if (currentFingerprint !== snapshot.filterFingerprint) {
+      await this.prisma.discoveryFeedSnapshot.updateMany({ where: { id: snapshot.id, userId, active: true }, data: { active: false } });
+      throw new ConflictException('Discovery settings changed. Start or resume a feed with the current settings.');
+    }
+    const cursor = await this.prisma.discoveryFeedSnapshotCursor.findUnique({
+      where: { snapshotId_tokenHash: { snapshotId, tokenHash } },
+    });
+    if (!cursor) throw new BadRequestException('Discovery cursor is invalid. Resume the saved feed to continue.');
+    return this.deliverSnapshotPage(userId, snapshotId, {
+      startOrdinal: cursor.nextOrdinal,
+      requestKey: tokenHash,
+      filters,
+    });
+  }
+
+  async updateDiscoveryFeedSnapshotPosition(userId: string, snapshotId: string, input: DiscoveryFeedSnapshotPositionDto) {
+    return this.prisma.$transaction(async tx => {
+      await tx.$queryRaw<Array<{ locked: number }>>`
+        WITH feed_lock AS MATERIALIZED (
+          SELECT pg_advisory_xact_lock(hashtextextended(${snapshotId}, 0))
+        ) SELECT 1::int AS locked FROM feed_lock
+      `;
+      const snapshot = await tx.discoveryFeedSnapshot.findFirst({ where: { id: snapshotId, userId, active: true } });
+      if (!snapshot) throw new NotFoundException('Discovery feed snapshot is unavailable.');
+      const items = snapshot.orderedItems as unknown as SnapshotItem[];
+      const ordinal = items.findIndex(item => item.id === input.profileId);
+      if (ordinal < 0) throw new BadRequestException('Profile is not part of this feed snapshot.');
+      if (input.positionRevision <= snapshot.positionRevision) {
+        return { positionOrdinal: snapshot.positionOrdinal, positionRevision: snapshot.positionRevision };
+      }
+      const updated = await tx.discoveryFeedSnapshot.update({
+        where: { id: snapshotId },
+        data: { positionOrdinal: ordinal, positionRevision: input.positionRevision },
+        select: { positionOrdinal: true, positionRevision: true },
+      });
+      return updated;
+    });
+  }
+
+  private async deliverSnapshotPage(
+    userId: string,
+    snapshotId: string,
+    request: { startOrdinal: number; requestKey: string; filters: SnapshotFilterInputs },
+  ): Promise<SnapshotPageResult> {
+    const page = await this.prisma.$transaction(async tx => {
+      await tx.$queryRaw<Array<{ locked: number }>>`
+        WITH feed_lock AS MATERIALIZED (
+          SELECT pg_advisory_xact_lock(hashtextextended(${snapshotId}, 0))
+        ) SELECT 1::int AS locked FROM feed_lock
+      `;
+      const snapshot = await tx.discoveryFeedSnapshot.findFirst({ where: { id: snapshotId, userId, active: true } });
+      if (!snapshot) throw new NotFoundException('Discovery feed snapshot is unavailable.');
+      const items = snapshot.orderedItems as unknown as SnapshotItem[];
+      const cached = await tx.discoveryFeedSnapshotPage.findUnique({
+        where: { snapshotId_requestKey: { snapshotId, requestKey: request.requestKey } },
+      });
+      let profileIds: string[];
+      let nextOrdinal: number;
+      if (cached) {
+        profileIds = cached.profileIds as unknown as string[];
+        nextOrdinal = cached.nextOrdinal;
+      } else {
+        profileIds = [];
+        let ordinal = Math.max(0, Math.min(request.startOrdinal, items.length));
+        while (ordinal < items.length && profileIds.length < snapshot.pageSize) {
+          const chunk = items.slice(ordinal, ordinal + snapshot.pageSize);
+          const eligible = await this.getEligibleFeed(userId, {
+            mode: snapshot.mode as DiscoveryMode,
+            ...request.filters,
+            targetIds: chunk.map(item => item.id),
+            page: 0,
+            pageSize: Math.min(snapshot.pageSize, chunk.length),
+          }, true);
+          const eligibleIds = new Set(eligible.map(profile => profile.id));
+          let scanned = 0;
+          for (const item of chunk) {
+            scanned += 1;
+            if (eligibleIds.has(item.id)) profileIds.push(item.id);
+            if (profileIds.length >= snapshot.pageSize) break;
+          }
+          ordinal += scanned;
+        }
+        nextOrdinal = ordinal;
+        await tx.discoveryFeedSnapshotPage.create({
+          data: {
+            snapshotId,
+            requestKey: request.requestKey,
+            startOrdinal: request.startOrdinal,
+            nextOrdinal,
+            profileIds: profileIds as unknown as Prisma.InputJsonValue,
+          },
+        });
+      }
+
+      if (nextOrdinal < items.length) {
+        const nextCursor = this.snapshotCursorToken(snapshotId, nextOrdinal);
+        await tx.discoveryFeedSnapshotCursor.upsert({
+          where: { snapshotId_tokenHash: { snapshotId, tokenHash: hashText(nextCursor) } },
+          create: { snapshotId, tokenHash: hashText(nextCursor), nextOrdinal },
+          update: { nextOrdinal },
+        });
+      }
+      return { snapshot, profileIds, nextOrdinal, items };
+    }, { maxWait: 5000, timeout: 30000 });
+
+    const eligible = page.profileIds.length
+      ? await this.getEligibleFeed(userId, {
+          mode: page.snapshot.mode as DiscoveryMode,
+          ...request.filters,
+          targetIds: page.profileIds,
+          page: 0,
+          pageSize: page.profileIds.length,
+        }, true)
+      : [];
+    const scored = await this.addCompatibilityScores(userId, eligible);
+    const eligibleById = new Map(scored.map(profile => [profile.id, profile]));
+    const profiles = page.profileIds.flatMap(id => {
+      const profile = eligibleById.get(id);
+      if (!profile) return [];
+      return [{ ...profile, id }];
+    });
+    const nextCursor = page.nextOrdinal < page.items.length
+      ? this.snapshotCursorToken(snapshotId, page.nextOrdinal)
+      : null;
+    return {
+      snapshotId,
+      profiles,
+      nextCursor,
+      exhausted: nextCursor === null,
+      positionOrdinal: page.snapshot.positionOrdinal,
+      positionRevision: page.snapshot.positionRevision,
+    };
+  }
+
+  private async snapshotFilterFingerprint(userId: string, mode: DiscoveryMode, filters: SnapshotFilterInputs, pageSize: number) {
+    const [savedMode, browsePreferences, storedPoint, viewer] = await Promise.all([
+      this.getSavedDiscoveryMode(userId, mode),
+      mode === 'browse' ? this.prisma.browsePreference.findUnique({ where: { userId } }) : Promise.resolve(null),
+      mode === 'browse' ? this.getStoredPoint('ProfileGeoLocation', userId) : Promise.resolve(null),
+      this.prisma.profile.findUnique({
+        where: { userId },
+        select: { interests: { select: { value: true } }, lifestyles: { select: { value: true } }, values: { select: { value: true } }, conversationStyles: { select: { value: true } }, languages: { select: { value: true } } },
+      }),
+    ]);
+    const canonicalSet = (values: readonly { value: string }[] | null | undefined) => [...new Set((values ?? []).map(item => item.value.trim()).filter(Boolean))].sort();
+    const canonical = {
+      userId,
+      mode: savedMode,
+      filters,
+      pageSize,
+      scoreVersion: SNAPSHOT_ORDER_VERSION,
+      browse: browsePreferences ? {
+        minAge: browsePreferences.minAge,
+        maxAge: browsePreferences.maxAge,
+        interests: [...browsePreferences.interests].sort(),
+        lifestyles: [...browsePreferences.lifestyles].sort(),
+      } : null,
+      locationOrder: storedPoint ? { latitude: storedPoint.latitude, longitude: storedPoint.longitude } : null,
+      viewerSignals: viewer ? {
+        interests: canonicalSet(viewer.interests),
+        lifestyles: canonicalSet(viewer.lifestyles),
+        values: canonicalSet(viewer.values),
+        conversationStyles: canonicalSet(viewer.conversationStyles),
+        languages: canonicalSet(viewer.languages),
+      } : null,
+    };
+    return hashText(JSON.stringify(canonical));
+  }
+
+  private async addCompatibilityScores<T extends { id: string }>(userId: string, profiles: T[]): Promise<Array<T & ProfileCompatibilityResult>> {
+    if (!profiles.length) return [];
+    const userIds = [...new Set([userId, ...profiles.map(profile => profile.id)])];
+    const scoringProfiles = [] as Array<{
+      userId: string;
+      interests: { value: string }[];
+      lifestyles: { value: string }[];
+      values: { value: string }[];
+      conversationStyles: { value: string }[];
+      languages: { value: string }[];
+    }>;
+    for (let offset = 0; offset < userIds.length; offset += COMPATIBILITY_PROFILE_BATCH_SIZE) {
+      scoringProfiles.push(...await this.prisma.profile.findMany({
+        where: { userId: { in: userIds.slice(offset, offset + COMPATIBILITY_PROFILE_BATCH_SIZE) } },
+        select: {
+          userId: true,
+          interests: { select: { value: true } },
+          lifestyles: { select: { value: true } },
+          values: { select: { value: true } },
+          conversationStyles: { select: { value: true } },
+          languages: { select: { value: true } },
+        },
+      }));
+    }
+    const byId = new Map(scoringProfiles.map(profile => [profile.userId, profile]));
+    const viewer = byId.get(userId);
+    return profiles.map(profile => ({
+      ...profile,
+      ...(viewer ? this.compatibility.calculate(viewer as ProfileCompatibilityData, (byId.get(profile.id) ?? emptyCompatibilityData()) as ProfileCompatibilityData) : emptyCompatibilityResult()),
+    }));
+  }
+
+  private snapshotCursorToken(snapshotId: string, nextOrdinal: number) {
+    const secret = process.env.JWT_SECRET;
+    if (!secret || Buffer.byteLength(secret) < 32) throw new Error('JWT_SECRET must be configured with at least 32 bytes to issue feed cursors.');
+    return createHmac('sha256', secret).update(`chocolate-discovery-feed-v1:${snapshotId}:${nextOrdinal}`).digest('base64url');
+  }
+
+  async directSearch(userId: string, rawQuery: string, selectedGenders?: string[], genderFilterApplied = false) {
     const query = rawQuery.normalize('NFKC').trim().replace(/\s+/gu, ' ');
     if (query.length < 2) return [];
 
@@ -404,11 +868,11 @@ export class DiscoveryService {
         where: { mobileNumber: phone.number },
         select: { id: true, accountStatus: true, isSynthetic: true },
       });
-      if (!target || target.accountStatus !== 'ACTIVE' || target.isSynthetic) return [];
+      if (!target || target.accountStatus !== 'ACTIVE' || (target.isSynthetic && !isAuthorizedSyntheticProfileViewer(userId))) return [];
       if (target.id === userId) {
         if (await this.visibility.isUndiscoverable(userId)) return [];
-      } else if (!await this.visibility.canAccessProfile(userId, target.id)) return [];
-      return this.loadDirectSearchProfiles([target.id]);
+      } else if (!await this.canAccessWithDashboardFilter(userId, target.id, selectedGenders, genderFilterApplied)) return [];
+      return this.addCompatibilityScores(userId, await this.loadDirectSearchProfiles([target.id], selectedGenders, genderFilterApplied));
     }
 
     const normalizedName = query.toLowerCase();
@@ -420,7 +884,7 @@ export class DiscoveryService {
       WHERE p."displayName" IS NOT NULL
         AND p."completedAt" IS NOT NULL
         AND u."accountStatus" = 'ACTIVE'
-        AND NOT u."isSynthetic"
+        AND (NOT u."isSynthetic" OR ${isAuthorizedSyntheticProfileViewer(userId)})
         AND lower(btrim(regexp_replace(p."displayName", '[[:space:]]+', ' ', 'g'))) LIKE ${escapedPrefix} ESCAPE '\\'
       ORDER BY lower(btrim(regexp_replace(p."displayName", '[[:space:]]+', ' ', 'g'))), p."userId"
       LIMIT ${DIRECT_SEARCH_RESULT_LIMIT}
@@ -429,14 +893,20 @@ export class DiscoveryService {
     for (const candidate of candidates) {
       if (candidate.userId === userId) {
         if (await this.visibility.isUndiscoverable(userId)) continue;
-      } else if (!await this.visibility.canAccessProfile(userId, candidate.userId)) continue;
+      } else if (!await this.canAccessWithDashboardFilter(userId, candidate.userId, selectedGenders, genderFilterApplied)) continue;
       visibleIds.push(candidate.userId);
       if (visibleIds.length === DIRECT_SEARCH_RESULT_LIMIT) break;
     }
-    return this.loadDirectSearchProfiles(visibleIds);
+    return this.addCompatibilityScores(userId, await this.loadDirectSearchProfiles(visibleIds, selectedGenders, genderFilterApplied));
   }
 
-  private async loadDirectSearchProfiles(userIds: string[]) {
+  private canAccessWithDashboardFilter(viewerId: string, targetId: string, selectedGenders?: readonly string[], applied = false) {
+    return applied
+      ? this.visibility.canAccessProfile(viewerId, targetId, selectedGenders, true)
+      : this.visibility.canAccessProfile(viewerId, targetId, selectedGenders);
+  }
+
+  private async loadDirectSearchProfiles(userIds: string[], selectedGenders?: string[], genderFilterApplied = false) {
     if (!userIds.length) return [];
     const profiles = await this.prisma.profile.findMany({
       where: { userId: { in: userIds } },
@@ -469,7 +939,7 @@ export class DiscoveryService {
         profession: '',
         interests: profile.interests.map(item => item.value).join(' · '),
         about: profile.bio ?? '',
-        image: `/media/discovery-profiles/${profile.userId}/${photo.asset.id}/content`,
+        image: `/media/discovery-profiles/${profile.userId}/${photo.asset.id}/content${genderFilterQuery(selectedGenders, genderFilterApplied)}`,
         verified: !profile.owner.isSynthetic,
         online: false,
         isSaved: false,
@@ -477,9 +947,9 @@ export class DiscoveryService {
     });
   }
 
-  async getProfile(userId: string, targetId: string) {
-    if (!await this.visibility.canAccessProfile(userId, targetId)) throw new NotFoundException('Profile is not available.');
-    const list = await this.getFeed(userId, { targetId });
+  async getProfile(userId: string, targetId: string, selectedGenders?: string[], genderFilterApplied = false) {
+    if (!await this.canAccessWithDashboardFilter(userId, targetId, selectedGenders, genderFilterApplied)) throw new NotFoundException('Profile is not available.');
+    const list = await this.getFeed(userId, { targetId, ...(selectedGenders?.length ? { genderIdentities: selectedGenders } : {}), ...(genderFilterApplied ? { genderFilterApplied: true } : {}) });
     const profile = list[0];
     if (!profile) throw new NotFoundException('Profile is not available.');
     const [details, saved, verification, intents] = await Promise.all([
@@ -496,7 +966,7 @@ export class DiscoveryService {
             orderBy: [{ isMain: 'desc' }, { position: 'asc' }],
             include: { asset: { select: { id: true } } },
           },
-          owner: { select: { isSynthetic: true } },
+          owner: { select: { isSynthetic: true, privacySettings: { select: { showSexualOrientation: true } } } },
         },
       }),
       this.prisma.savedProfile.findUnique({ where: { ownerId_targetId: { ownerId: userId, targetId } }, select: { ownerId: true } }),
@@ -507,12 +977,14 @@ export class DiscoveryService {
       this.prisma.datingIntentSelection.findMany({ where: { userId: targetId }, select: { intent: true } }),
     ]);
     if (!details) throw new NotFoundException('Profile is not available.');
-    const photos = details.photos.map(photo => ({ uri: `/media/discovery-profiles/${targetId}/${photo.asset.id}/content`, isMain: photo.isMain }));
+    const photoFilter = genderFilterQuery(selectedGenders, genderFilterApplied);
+    const photos = details.photos.map(photo => ({ uri: `/media/discovery-profiles/${targetId}/${photo.asset.id}/content${photoFilter}`, isMain: photo.isMain }));
     const { cardMarker: _cardMarker, ...profileDetails } = profile;
     void _cardMarker;
     return {
       ...profileDetails,
       genderIdentity: details.genderIdentity,
+      sexualOrientation: details.owner.privacySettings?.showSexualOrientation ? details.sexualOrientation : null,
       interestedIn: details.interestedIn.map(item => item.value),
       prompt: details.selectedPrompt,
       promptAnswer: details.promptAnswer,
@@ -530,10 +1002,18 @@ export class DiscoveryService {
   async action(userId: string, targetId: string, input: ProfileActionDto) {
     if (userId === targetId) throw new BadRequestException('You cannot react to your own profile.');
     if (input.action === ProfileReactionType.SUPER_LIKE) throw new BadRequestException('Super Like is no longer available. Send Chocolate instead.');
-    if (!await this.visibility.canAccessProfile(userId, targetId)) throw new NotFoundException('Profile is not available.');
-    const actor = await this.prisma.user.findUnique({ where: { id: userId }, select: { isSynthetic: true } });
-    if (actor?.isSynthetic && input.action !== ProfileReactionType.VIEW) throw new ForbiddenException('Synthetic accounts cannot send Likes, Chocolate, or Passes.');
+    if (!await this.canAccessWithDashboardFilter(userId, targetId, input.genderIdentities, input.genderFilterApplied)) throw new NotFoundException('Profile is not available.');
     const result = await this.prisma.$transaction(async tx => {
+      const [actor, target] = await Promise.all([
+        tx.user.findUnique({ where: { id: userId }, select: { isSynthetic: true } }),
+        tx.user.findUnique({ where: { id: targetId }, select: { accountStatus: true, isSynthetic: true } }),
+      ]);
+      if (!actor || actor.isSynthetic) throw new ForbiddenException('Synthetic accounts cannot interact with profiles.');
+      const syntheticActionAllowed = Boolean(target && (!target.isSynthetic || (
+        (input.action === ProfileReactionType.LIKE || input.action === ProfileReactionType.CHOCOLATE)
+        && mayInteractWithSyntheticProfile(userId, true)
+      )));
+      if (!target || target.accountStatus !== 'ACTIVE' || !syntheticActionAllowed) throw new NotFoundException('Profile is not available.');
       const pair = [userId, targetId].sort().join(':');
       await acquireProfilePairLock(tx, pair);
       const blocked = await tx.userBlock.findFirst({ where: { OR: [{ blockerId: userId, blockedId: targetId }, { blockerId: targetId, blockedId: userId }] }, select: { blockerId: true } });
@@ -567,20 +1047,18 @@ export class DiscoveryService {
         await tx.profileReactionHistory.create({ data: { actorId: userId, targetId, action: input.action } });
       }
       if (input.action !== ProfileReactionType.CHOCOLATE) return { mutualMatch: false };
-      const [actor, target, theirReaction] = await Promise.all([
-        tx.user.findUnique({ where: { id: userId }, select: { isSynthetic: true } }),
-        tx.user.findUnique({ where: { id: targetId }, select: { isSynthetic: true } }),
-        tx.profileReaction.findUnique({ where: { actorId_targetId_action: { actorId: targetId, targetId: userId, action: ProfileReactionType.CHOCOLATE } }, select: { id: true, createdAt: true } }),
-      ]);
-      if (target && !target.isSynthetic && (!sameActionAlreadyExists || freshAfterUnmatch)) {
+      if (!sameActionAlreadyExists || freshAfterUnmatch) {
         await tx.notification.upsert({
           where: { recipientId_dedupeKey: { recipientId: targetId, dedupeKey: `chocolate:${userId}:${targetId}:${activeReaction.id}` } },
           create: { recipientId: targetId, actorId: userId, type: NotificationType.CHOCOLATE, dedupeKey: `chocolate:${userId}:${targetId}:${activeReaction.id}` },
           update: {},
         });
       }
-      // A synthetic account never supplies a fabricated reciprocal reaction.
-      if (!theirReaction || actor?.isSynthetic || target?.isSynthetic) return { mutualMatch: false };
+      // A synthetic profile cannot provide genuine reciprocal intent. Ignore any
+      // legacy synthetic reaction data so it can never create a match.
+      if (target.isSynthetic) return { mutualMatch: false };
+      const theirReaction = await tx.profileReaction.findUnique({ where: { actorId_targetId_action: { actorId: targetId, targetId: userId, action: ProfileReactionType.CHOCOLATE } }, select: { id: true, createdAt: true } });
+      if (!theirReaction) return { mutualMatch: false };
       if (latestMatch?.status === MatchStatus.UNMATCHED && latestMatch.unmatchedAt && activeReaction.createdAt <= latestMatch.unmatchedAt) return { mutualMatch: false };
       if (latestMatch?.status === MatchStatus.UNMATCHED && latestMatch.unmatchedAt && theirReaction.createdAt <= latestMatch.unmatchedAt) return { mutualMatch: false };
       const activeMatch = await tx.match.findFirst({ where: { firstUserId, secondUserId, status: MatchStatus.ACTIVE } });
@@ -600,6 +1078,7 @@ export class DiscoveryService {
   }
 
   async resetSyntheticImpressions(userId: string) {
+    if (!isAuthorizedSyntheticProfileViewer(userId)) throw new NotFoundException('Synthetic discovery resource is not available.');
     // PASS is the persistent feed-exhaustion record. Clear only passes on the
     // choc50-v1 synthetic batch; retain views, likes, chocolates, and every
     // reaction involving a genuine account.
@@ -615,11 +1094,21 @@ export class DiscoveryService {
 
   async saveProfile(userId: string, targetId: string) {
     if (!await this.visibility.canAccessProfile(userId, targetId)) throw new NotFoundException('Profile is not available.');
+    await this.assertGenuineActor(userId);
+    const target = await this.prisma.user.findUnique({ where: { id: targetId }, select: { accountStatus: true, isSynthetic: true } });
+    if (!target || target.accountStatus !== 'ACTIVE' || !mayInteractWithSyntheticProfile(userId, target.isSynthetic)) {
+      throw new NotFoundException('Profile is not available.');
+    }
     await this.prisma.savedProfile.upsert({ where: { ownerId_targetId: { ownerId: userId, targetId } }, create: { ownerId: userId, targetId }, update: {} });
     return { saved: true };
   }
 
   async unsaveProfile(userId: string, targetId: string) {
+    await this.assertGenuineActor(userId);
+    const target = await this.prisma.user.findUnique({ where: { id: targetId }, select: { isSynthetic: true } });
+    if (target?.isSynthetic && !mayInteractWithSyntheticProfile(userId, target.isSynthetic)) {
+      throw new NotFoundException('Profile is not available.');
+    }
     await this.prisma.savedProfile.deleteMany({ where: { ownerId: userId, targetId } });
     return { saved: false };
   }
@@ -629,7 +1118,10 @@ export class DiscoveryService {
     const hiddenActors = blocks.map(row => row.blockerId === userId ? row.blockedId : row.blockerId);
     const [likes, matchedRows] = await Promise.all([
       this.prisma.profileReaction.count({ where: { targetId: userId, actorId: { notIn: hiddenActors }, actor: { isSynthetic: false }, action: ProfileReactionType.CHOCOLATE } }),
-      this.prisma.match.count({ where: { status: MatchStatus.ACTIVE, OR: [{ firstUserId: userId }, { secondUserId: userId }] } }),
+      this.prisma.match.count({ where: { status: MatchStatus.ACTIVE, OR: [
+        { firstUserId: userId, secondUser: { isSynthetic: false } },
+        { secondUserId: userId, firstUser: { isSynthetic: false } },
+      ] } }),
     ]);
     return { likes, matches: matchedRows, messages: null as number | null };
   }
@@ -637,25 +1129,38 @@ export class DiscoveryService {
   async getMatches(userId: string, options: { page?: number; pageSize?: number } = {}) {
     const { skip, take } = paginationWindow(options);
     const rows = await this.prisma.match.findMany({
-      where: { status: MatchStatus.ACTIVE, OR: [{ firstUserId: userId }, { secondUserId: userId }] },
+      where: { status: MatchStatus.ACTIVE, OR: [
+        { firstUserId: userId, secondUser: { isSynthetic: false } },
+        { secondUserId: userId, firstUser: { isSynthetic: false } },
+      ] },
       orderBy: { updatedAt: 'desc' }, skip, take, select: { firstUserId: true, secondUserId: true },
     });
     const profiles = await this.getFeedForProfiles(userId, rows.map(row => row.firstUserId === userId ? row.secondUserId : row.firstUserId));
-    const matchRows = await this.prisma.match.findMany({ where: { status: MatchStatus.ACTIVE, OR: [{ firstUserId: userId }, { secondUserId: userId }] }, orderBy: { updatedAt: 'desc' }, skip, take, select: { id: true, firstUserId: true, secondUserId: true } });
+    const matchRows = await this.prisma.match.findMany({ where: { status: MatchStatus.ACTIVE, OR: [
+      { firstUserId: userId, secondUser: { isSynthetic: false } },
+      { secondUserId: userId, firstUser: { isSynthetic: false } },
+    ] }, orderBy: { updatedAt: 'desc' }, skip, take, select: { id: true, firstUserId: true, secondUserId: true } });
     const matchIdByTarget = new Map(matchRows.map(row => [row.firstUserId === userId ? row.secondUserId : row.firstUserId, row.id]));
     return profiles.map(profile => ({ ...profile, matchId: matchIdByTarget.get(profile.id) }));
   }
 
   async getMatch(userId: string, matchId: string) {
-    const match = await this.prisma.match.findFirst({ where: { id: matchId, status: MatchStatus.ACTIVE, OR: [{ firstUserId: userId }, { secondUserId: userId }] } });
+    const match = await this.prisma.match.findFirst({ where: { id: matchId, status: MatchStatus.ACTIVE, OR: [
+      { firstUserId: userId, secondUser: { isSynthetic: false } },
+      { secondUserId: userId, firstUser: { isSynthetic: false } },
+    ] } });
     if (!match) throw new NotFoundException('Match is not available.');
     const targetId = match.firstUserId === userId ? match.secondUserId : match.firstUserId;
     return { matchId: match.id, createdAt: match.createdAt, profile: await this.getProfile(userId, targetId) };
   }
 
   async unmatch(userId: string, matchId: string) {
+    await this.assertGenuineActor(userId);
     await this.prisma.$transaction(async tx => {
-      const match = await tx.match.findFirst({ where: { id: matchId, OR: [{ firstUserId: userId }, { secondUserId: userId }] } });
+      const match = await tx.match.findFirst({ where: { id: matchId, OR: [
+        { firstUserId: userId, secondUser: { isSynthetic: false } },
+        { secondUserId: userId, firstUser: { isSynthetic: false } },
+      ] } });
       if (!match || match.status !== MatchStatus.ACTIVE) throw new NotFoundException('Active match is not available.');
       const pair = [match.firstUserId, match.secondUserId].sort().join(':');
       await acquireProfilePairLock(tx, pair);
@@ -690,9 +1195,19 @@ export class DiscoveryService {
     const { skip, take } = paginationWindow(options);
     const blocks = await this.prisma.userBlock.findMany({ where: { OR: [{ blockerId: userId }, { blockedId: userId }] }, select: { blockerId: true, blockedId: true } });
     const hiddenActors = new Set(blocks.map(row => row.blockerId === userId ? row.blockedId : row.blockerId));
-    const rows = await this.prisma.notification.findMany({ where: { recipientId: userId }, orderBy: { createdAt: 'desc' }, skip, take, include: { actor: { select: { id: true, isSynthetic: true, profile: { select: { displayName: true } } } } } });
+    const rows = await this.prisma.notification.findMany({
+      where: { recipientId: userId }, orderBy: { createdAt: 'desc' }, skip, take,
+      include: {
+        actor: { select: { id: true, isSynthetic: true, profile: { select: { displayName: true } } } },
+        match: { select: { firstUser: { select: { isSynthetic: true } }, secondUser: { select: { isSynthetic: true } } } },
+      },
+    });
     const maySeeLikeIdentity = this.hasPremium(userId);
-    return Promise.all(rows.filter(row => !row.actorId || !hiddenActors.has(row.actorId)).map(async row => {
+    return Promise.all(rows.filter(row =>
+      (!row.actorId || !hiddenActors.has(row.actorId))
+      && !row.actor?.isSynthetic
+      && (!row.match || (!row.match.firstUser.isSynthetic && !row.match.secondUser.isSynthetic)),
+    ).map(async row => {
       const canSeeActor = Boolean(row.actorId && row.actor && !row.actor.isSynthetic && await this.visibility.canAccessProfile(userId, row.actorId));
       const maySeeIdentity = row.type === NotificationType.CHOCOLATE || row.type === NotificationType.MATCH || maySeeLikeIdentity;
       const visibleActor = canSeeActor && maySeeIdentity;
@@ -709,14 +1224,25 @@ export class DiscoveryService {
   }
 
   async markNotificationRead(userId: string, notificationId: string) {
+    const notification = await this.prisma.notification.findFirst({
+      where: { id: notificationId, recipientId: userId },
+      select: {
+        actor: { select: { isSynthetic: true } },
+        match: { select: { firstUser: { select: { isSynthetic: true } }, secondUser: { select: { isSynthetic: true } } } },
+      },
+    });
+    if (!notification || notification.actor?.isSynthetic || (notification.match && (notification.match.firstUser.isSynthetic || notification.match.secondUser.isSynthetic))) {
+      return { read: false };
+    }
     const result = await this.prisma.notification.updateMany({ where: { id: notificationId, recipientId: userId, readAt: null }, data: { readAt: new Date() } });
     return { read: result.count > 0 };
   }
 
   async blockUser(userId: string, targetId: string) {
     if (userId === targetId) throw new BadRequestException('You cannot block your own account.');
-    const target = await this.prisma.user.findUnique({ where: { id: targetId }, select: { id: true, accountStatus: true } });
-    if (!target || target.accountStatus !== 'ACTIVE') throw new NotFoundException('Profile is not available.');
+    await this.assertGenuineActor(userId);
+    const target = await this.prisma.user.findUnique({ where: { id: targetId }, select: { id: true, accountStatus: true, isSynthetic: true } });
+    if (!target || target.accountStatus !== 'ACTIVE' || target.isSynthetic) throw new NotFoundException('Profile is not available.');
     const [firstUserId, secondUserId] = [userId, targetId].sort();
     await this.prisma.$transaction(async tx => {
       const pair = [firstUserId, secondUserId].join(':');
@@ -738,14 +1264,15 @@ export class DiscoveryService {
   }
 
   async getBlockedUsers(userId: string) {
-    const rows = await this.prisma.userBlock.findMany({ where: { blockerId: userId }, orderBy: { createdAt: 'desc' }, include: { blocked: { select: { id: true, profile: { select: { displayName: true } } } } } });
-    return rows.map(row => ({ id: row.blocked.id, name: row.blocked.profile?.displayName ?? 'Unavailable', createdAt: row.createdAt }));
+    const rows = await this.prisma.userBlock.findMany({ where: { blockerId: userId }, orderBy: { createdAt: 'desc' }, include: { blocked: { select: { id: true, isSynthetic: true, profile: { select: { displayName: true } } } } } });
+    return rows.filter(row => !row.blocked.isSynthetic).map(row => ({ id: row.blocked.id, name: row.blocked.profile?.displayName ?? 'Unavailable', createdAt: row.createdAt }));
   }
 
   async reportUser(userId: string, targetId: string, input: UserReportDto) {
     if (userId === targetId) throw new BadRequestException('You cannot report your own account.');
-    const target = await this.prisma.user.findUnique({ where: { id: targetId }, select: { id: true, accountStatus: true } });
-    if (!target || target.accountStatus !== 'ACTIVE') throw new NotFoundException('Profile is not available.');
+    await this.assertGenuineActor(userId);
+    const target = await this.prisma.user.findUnique({ where: { id: targetId }, select: { id: true, accountStatus: true, isSynthetic: true } });
+    if (!target || target.accountStatus !== 'ACTIVE' || target.isSynthetic) throw new NotFoundException('Profile is not available.');
     const recent = await this.prisma.userReport.findFirst({ where: { reporterId: userId, reportedId: targetId, category: input.category, status: { in: [UserReportStatus.PENDING, UserReportStatus.REVIEWING] }, createdAt: { gte: new Date(Date.now() - 10 * 60_000) } } });
     if (recent) return { reportId: recent.id, status: recent.status, duplicate: true };
     const report = await this.prisma.userReport.create({ data: { reporterId: userId, reportedId: targetId, category: input.category, description: input.description?.trim() || null } });
@@ -812,6 +1339,16 @@ export class DiscoveryService {
     return (process.env.CHOCOLATE_PREMIUM_USER_IDS ?? '').split(',').map(value => value.trim()).includes(userId);
   }
 
+  private async assertGenuineTarget(targetId: string) {
+    const target = await this.prisma.user.findUnique({ where: { id: targetId }, select: { accountStatus: true, isSynthetic: true } });
+    if (!target || target.accountStatus !== 'ACTIVE' || target.isSynthetic) throw new NotFoundException('Profile is not available.');
+  }
+
+  private async assertGenuineActor(userId: string) {
+    const actor = await this.prisma.user.findUnique({ where: { id: userId }, select: { isSynthetic: true } });
+    if (actor?.isSynthetic) throw new ForbiddenException('Synthetic accounts cannot interact with profiles.');
+  }
+
   async getSaved(userId: string, options: { page?: number; pageSize?: number } = {}) {
     const { skip, take } = paginationWindow(options);
     const visibleEnd = skip + take;
@@ -875,6 +1412,31 @@ function calculateAge(dateOfBirth: Date): number {
   let age = now.getFullYear() - dateOfBirth.getFullYear();
   if (now.getMonth() < dateOfBirth.getMonth() || (now.getMonth() === dateOfBirth.getMonth() && now.getDate() < dateOfBirth.getDate())) age -= 1;
   return age;
+}
+
+function hashText(value: string): string {
+  return createHash('sha256').update(value).digest('hex');
+}
+
+function emptyCompatibilityData(): ProfileCompatibilityData {
+  return { interests: [], lifestyles: [], values: [], conversationStyles: [], languages: [] };
+}
+
+function emptyCompatibilityResult(): ProfileCompatibilityResult {
+  return {
+    compatibilityPercentage: null,
+    compatibilityStatus: 'insufficient_information',
+    compatibilityDimensions: {
+      interests: { percentage: null, status: 'insufficient_information' },
+      lifestyle: { percentage: null, status: 'insufficient_information' },
+      values: { percentage: null, status: 'insufficient_information' },
+      conversationStyles: { percentage: null, status: 'insufficient_information' },
+      languages: { percentage: null, status: 'insufficient_information' },
+    },
+    dimensionCoverage: { availableDimensions: 0, totalDimensions: 5, percentage: 0 },
+    evidenceCoveragePercentage: 0,
+    scoreVersion: PROFILE_COMPATIBILITY_VERSION,
+  };
 }
 
 function paginationWindow(options: { page?: number; pageSize?: number }) {

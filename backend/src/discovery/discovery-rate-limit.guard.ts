@@ -19,6 +19,8 @@ export class DiscoveryRateLimitGuard implements CanActivate {
       await this.limits.consume(request.user.id, 'nearby:day', 30, 86400);
       const { latitude, longitude } = request.body as { latitude?: number; longitude?: number };
       if (typeof latitude === 'number' && typeof longitude === 'number') await this.limits.consumeOrigin(request.user.id, latitude, longitude);
+    } else if (route.includes('feed-snapshots') && route.includes('position')) {
+      await this.limits.consume(request.user.id, 'feed-position:minute', 60, 60);
     } else if (route.includes('feed')) {
       await this.limits.consume(request.user.id, 'feed:minute', 20, 60);
       await this.limits.consume(request.user.id, 'feed:hour', 120, 3600);

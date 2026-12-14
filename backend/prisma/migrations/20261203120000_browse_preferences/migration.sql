@@ -1,0 +1,15 @@
+CREATE TABLE "BrowsePreference" (
+    "userId" UUID NOT NULL,
+    "minAge" INTEGER NOT NULL DEFAULT 18,
+    "maxAge" INTEGER NOT NULL DEFAULT 100,
+    "interests" TEXT[] NOT NULL DEFAULT ARRAY[]::TEXT[],
+    "lifestyles" TEXT[] NOT NULL DEFAULT ARRAY[]::TEXT[],
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT "BrowsePreference_pkey" PRIMARY KEY ("userId")
+);
+
+ALTER TABLE "BrowsePreference"
+ADD CONSTRAINT "BrowsePreference_userId_fkey"
+FOREIGN KEY ("userId") REFERENCES "User"("id") ON DELETE CASCADE ON UPDATE CASCADE;

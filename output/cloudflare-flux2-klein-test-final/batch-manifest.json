@@ -1,0 +1,3086 @@
+{
+  "manifestVersion": 1,
+  "syntheticBatchId": "choc50-v1",
+  "model": "@cf/black-forest-labs/flux-2-klein-4b",
+  "sourceManifestPath": "profiles-choc50-v1.json",
+  "sourceManifestSha256AtStart": "640c40cef11ed3281c4f6a4b765c25e61777584fc4827d9105cd0fdcd5f21ef5",
+  "createdAt": "2026-11-27T07:20:08.434Z",
+  "updatedAt": "2026-11-27T07:39:47.025Z",
+  "plan": {
+    "profiles": 50,
+    "photographs": 100,
+    "alreadyGeneratedAtStart": 2,
+    "newPhotographsTarget": 98,
+    "estimatedNeuronUsageForNewPhotographs": 2816.03,
+    "profileBatchSize": 5,
+    "outputDimensions": "512x512",
+    "referenceDimensions": "448x448",
+    "estimatedNeuronUsageForRemaining": 57.47,
+    "remainingPhotographsAtResume": 2,
+    "potentialDuplicateRequestUsage": 52.1
+  },
+  "progress": {
+    "status": "complete",
+    "verifiedPhotographs": 100,
+    "generatedPhotographsAfterStart": 98,
+    "completeProfiles": 50,
+    "remainingPhotographs": 0,
+    "inferenceRequestsStarted": 100,
+    "updatedAt": "2026-11-27T07:39:47.025Z",
+    "estimatedNeuronUsageForVerifiedImages": 2873.5,
+    "estimatedNeuronUsageForRemainingImages": 0,
+    "potentialNeuronUsageForUncertainRequests": 52.1,
+    "actualNeuronUsage": null
+  },
+  "profiles": [
+    {
+      "syntheticRefId": "choc50-v1-001",
+      "userId": "a5ed1905-8af2-53b9-a48e-07987d48ae24",
+      "photographs": [
+        {
+          "slot": 1,
+          "filename": "choc50-v1-001__photo-01.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-001__photo-01.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 206507,
+          "sha256": "6f9f7c091bee8a33cb9dc9e2afe12c0f1f8c9d40fbe117c51e173b5973ce6cad",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": null
+          },
+          "usedReferenceImage": false,
+          "reference": null
+        },
+        {
+          "slot": 2,
+          "filename": "choc50-v1-001__photo-02.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-001__photo-02.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 184973,
+          "sha256": "61df4c705172b2cef26f55aac7598d33edb7899d273a52780c59865e901ee332",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": null
+          },
+          "usedReferenceImage": true,
+          "reference": {
+            "field": "input_image_0",
+            "sourceFilename": "choc50-v1-001__photo-01.jpg",
+            "sourceSha256": "6f9f7c091bee8a33cb9dc9e2afe12c0f1f8c9d40fbe117c51e173b5973ce6cad",
+            "sentDimensions": "448x448",
+            "sourceFormat": "jpeg",
+            "sentFormat": "jpeg",
+            "resizedFromSavedImage": true
+          }
+        }
+      ]
+    },
+    {
+      "syntheticRefId": "choc50-v1-002",
+      "userId": "c58d1090-a9b1-5938-89ed-a32c66d0c042",
+      "photographs": [
+        {
+          "slot": 1,
+          "filename": "choc50-v1-002__photo-01.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-002__photo-01.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 174779,
+          "sha256": "b118d0589fb075acbbde3d989eae2e247a5d4d546d7eec03fc1345eba23a4143",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": 1452607035
+          },
+          "usedReferenceImage": false,
+          "reference": null
+        },
+        {
+          "slot": 2,
+          "filename": "choc50-v1-002__photo-02.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-002__photo-02.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 188166,
+          "sha256": "9781f97f50aa31cb5287c94b265bd93a8c8dc13a6a32cc92dc2bda6975b5d6c5",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": 1251847682
+          },
+          "usedReferenceImage": true,
+          "reference": {
+            "field": "input_image_0",
+            "sourceFilename": "choc50-v1-002__photo-01.jpg",
+            "sourceSha256": "b118d0589fb075acbbde3d989eae2e247a5d4d546d7eec03fc1345eba23a4143",
+            "sourceFormat": "jpeg",
+            "sentDimensions": "448x448",
+            "sentFormat": "jpeg",
+            "resizedFromSavedImage": true
+          }
+        }
+      ]
+    },
+    {
+      "syntheticRefId": "choc50-v1-003",
+      "userId": "2bdd821e-a599-5a37-a5b7-7813d99b1c60",
+      "photographs": [
+        {
+          "slot": 1,
+          "filename": "choc50-v1-003__photo-01.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-003__photo-01.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 190729,
+          "sha256": "e8eca93298c72f587f3299990a291b5d10737c8614d9a6d9c348a7c304e100c9",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": 43087621
+          },
+          "usedReferenceImage": false,
+          "reference": null
+        },
+        {
+          "slot": 2,
+          "filename": "choc50-v1-003__photo-02.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-003__photo-02.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 179298,
+          "sha256": "1901bc55b1c1ce68c35201d713889b07c9b36b3b524d2cd9ab76478be70b6bc6",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": 1789341090
+          },
+          "usedReferenceImage": true,
+          "reference": {
+            "field": "input_image_0",
+            "sourceFilename": "choc50-v1-003__photo-01.jpg",
+            "sourceSha256": "e8eca93298c72f587f3299990a291b5d10737c8614d9a6d9c348a7c304e100c9",
+            "sourceFormat": "jpeg",
+            "sentDimensions": "448x448",
+            "sentFormat": "jpeg",
+            "resizedFromSavedImage": true
+          }
+        }
+      ]
+    },
+    {
+      "syntheticRefId": "choc50-v1-004",
+      "userId": "2c8a00f4-46a5-53da-bc52-9a172dbe1c6e",
+      "photographs": [
+        {
+          "slot": 1,
+          "filename": "choc50-v1-004__photo-01.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-004__photo-01.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 190165,
+          "sha256": "9eda1cf9faae7c2dd16667da552974ef6fef7a200657be594d7fc20dc39a07b0",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": 1854788525
+          },
+          "usedReferenceImage": false,
+          "reference": null
+        },
+        {
+          "slot": 2,
+          "filename": "choc50-v1-004__photo-02.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-004__photo-02.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 245015,
+          "sha256": "6c30d61036d24b56b7b5bc66884aeb31a4005e6e43817aa1a78c5865e4929d05",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": 2066213443
+          },
+          "usedReferenceImage": true,
+          "reference": {
+            "field": "input_image_0",
+            "sourceFilename": "choc50-v1-004__photo-01.jpg",
+            "sourceSha256": "9eda1cf9faae7c2dd16667da552974ef6fef7a200657be594d7fc20dc39a07b0",
+            "sourceFormat": "jpeg",
+            "sentDimensions": "448x448",
+            "sentFormat": "jpeg",
+            "resizedFromSavedImage": true
+          }
+        }
+      ]
+    },
+    {
+      "syntheticRefId": "choc50-v1-005",
+      "userId": "c7e236c0-96d5-5e87-81ed-953d3c03e0ee",
+      "photographs": [
+        {
+          "slot": 1,
+          "filename": "choc50-v1-005__photo-01.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-005__photo-01.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 164051,
+          "sha256": "43b0e44153c8cf690fd10eeccd1bf3ee58c0fc29a61baa2274529be9908b819e",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": 2011086715
+          },
+          "usedReferenceImage": false,
+          "reference": null
+        },
+        {
+          "slot": 2,
+          "filename": "choc50-v1-005__photo-02.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-005__photo-02.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 179013,
+          "sha256": "bb6b7a10c9a73fcf1aa222523f05621ff6099d57f9a10c36e0d174ec05c7e0ca",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": 1950938882
+          },
+          "usedReferenceImage": true,
+          "reference": {
+            "field": "input_image_0",
+            "sourceFilename": "choc50-v1-005__photo-01.jpg",
+            "sourceSha256": "43b0e44153c8cf690fd10eeccd1bf3ee58c0fc29a61baa2274529be9908b819e",
+            "sourceFormat": "jpeg",
+            "sentDimensions": "448x448",
+            "sentFormat": "jpeg",
+            "resizedFromSavedImage": true
+          }
+        }
+      ]
+    },
+    {
+      "syntheticRefId": "choc50-v1-006",
+      "userId": "64eaf209-5f43-5fc5-bfad-44ce2dd11b5e",
+      "photographs": [
+        {
+          "slot": 1,
+          "filename": "choc50-v1-006__photo-01.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-006__photo-01.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 210791,
+          "sha256": "c9597f711308f1da094fc84b7bfe01bc04811144739910f95308988ce8c68b27",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": 1759063293
+          },
+          "usedReferenceImage": false,
+          "reference": null
+        },
+        {
+          "slot": 2,
+          "filename": "choc50-v1-006__photo-02.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-006__photo-02.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 187700,
+          "sha256": "acc31bbb9b1614ee06e8aaef0f3b2d7292f3da36d73b92842163c312c6e900e4",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": 1130869491
+          },
+          "usedReferenceImage": true,
+          "reference": {
+            "field": "input_image_0",
+            "sourceFilename": "choc50-v1-006__photo-01.jpg",
+            "sourceSha256": "c9597f711308f1da094fc84b7bfe01bc04811144739910f95308988ce8c68b27",
+            "sourceFormat": "jpeg",
+            "sentDimensions": "448x448",
+            "sentFormat": "jpeg",
+            "resizedFromSavedImage": true
+          }
+        }
+      ]
+    },
+    {
+      "syntheticRefId": "choc50-v1-007",
+      "userId": "0cd138ab-8bc9-5fcf-b823-0072bc8f892e",
+      "photographs": [
+        {
+          "slot": 1,
+          "filename": "choc50-v1-007__photo-01.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-007__photo-01.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 197732,
+          "sha256": "dd92dfed453864ea1d7776201a792ae38f50f7c1909a591e7e19543e20249c2f",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": 2037357372
+          },
+          "usedReferenceImage": false,
+          "reference": null
+        },
+        {
+          "slot": 2,
+          "filename": "choc50-v1-007__photo-02.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-007__photo-02.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 184387,
+          "sha256": "3192ce09c656419681183a3c0eed31fff3f0307a9277121f4a71a97eb7e5e2c8",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": 1939493368
+          },
+          "usedReferenceImage": true,
+          "reference": {
+            "field": "input_image_0",
+            "sourceFilename": "choc50-v1-007__photo-01.jpg",
+            "sourceSha256": "dd92dfed453864ea1d7776201a792ae38f50f7c1909a591e7e19543e20249c2f",
+            "sourceFormat": "jpeg",
+            "sentDimensions": "448x448",
+            "sentFormat": "jpeg",
+            "resizedFromSavedImage": true
+          }
+        }
+      ]
+    },
+    {
+      "syntheticRefId": "choc50-v1-008",
+      "userId": "ad2d8e90-b21c-52ef-a17e-cbc5f79fa846",
+      "photographs": [
+        {
+          "slot": 1,
+          "filename": "choc50-v1-008__photo-01.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-008__photo-01.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 264157,
+          "sha256": "c250f554209587cdefd302a560faf97578c48468337a35226082b295beddb434",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": 2081472455
+          },
+          "usedReferenceImage": false,
+          "reference": null
+        },
+        {
+          "slot": 2,
+          "filename": "choc50-v1-008__photo-02.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-008__photo-02.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 266707,
+          "sha256": "7ec642c72e1496296f233c87d43a8db085e5a54af5941f42d6ba1ff13d1de542",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": 1430080614
+          },
+          "usedReferenceImage": true,
+          "reference": {
+            "field": "input_image_0",
+            "sourceFilename": "choc50-v1-008__photo-01.jpg",
+            "sourceSha256": "c250f554209587cdefd302a560faf97578c48468337a35226082b295beddb434",
+            "sourceFormat": "jpeg",
+            "sentDimensions": "448x448",
+            "sentFormat": "jpeg",
+            "resizedFromSavedImage": true
+          }
+        }
+      ]
+    },
+    {
+      "syntheticRefId": "choc50-v1-009",
+      "userId": "19d017e9-c05e-5eaf-b845-fd2962168500",
+      "photographs": [
+        {
+          "slot": 1,
+          "filename": "choc50-v1-009__photo-01.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-009__photo-01.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 188828,
+          "sha256": "a5b320a6d149586767f73098ad056ca269b65140aa27c124fa6f987172e5b275",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": 991585552
+          },
+          "usedReferenceImage": false,
+          "reference": null
+        },
+        {
+          "slot": 2,
+          "filename": "choc50-v1-009__photo-02.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-009__photo-02.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 184388,
+          "sha256": "99228a3ce9f5a441a366abc5639a22a02b1771682325ed3b8cfb0c76b2c6b7cf",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": 759885825
+          },
+          "usedReferenceImage": true,
+          "reference": {
+            "field": "input_image_0",
+            "sourceFilename": "choc50-v1-009__photo-01.jpg",
+            "sourceSha256": "a5b320a6d149586767f73098ad056ca269b65140aa27c124fa6f987172e5b275",
+            "sourceFormat": "jpeg",
+            "sentDimensions": "448x448",
+            "sentFormat": "jpeg",
+            "resizedFromSavedImage": true
+          }
+        }
+      ]
+    },
+    {
+      "syntheticRefId": "choc50-v1-010",
+      "userId": "f55155d4-ce4e-5f1f-9e32-3c2327c4e0bb",
+      "photographs": [
+        {
+          "slot": 1,
+          "filename": "choc50-v1-010__photo-01.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-010__photo-01.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 209883,
+          "sha256": "42131818a394a96e1daeef09276c864fdc17668de0e229454dec76b9aa0df571",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": 222167142
+          },
+          "usedReferenceImage": false,
+          "reference": null
+        },
+        {
+          "slot": 2,
+          "filename": "choc50-v1-010__photo-02.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-010__photo-02.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 203722,
+          "sha256": "0760ae848c323d879f50af571e6ccdc6d9f2e95dedb5d315d6cbb2e0c471e444",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": 1884322421
+          },
+          "usedReferenceImage": true,
+          "reference": {
+            "field": "input_image_0",
+            "sourceFilename": "choc50-v1-010__photo-01.jpg",
+            "sourceSha256": "42131818a394a96e1daeef09276c864fdc17668de0e229454dec76b9aa0df571",
+            "sourceFormat": "jpeg",
+            "sentDimensions": "448x448",
+            "sentFormat": "jpeg",
+            "resizedFromSavedImage": true
+          }
+        }
+      ]
+    },
+    {
+      "syntheticRefId": "choc50-v1-011",
+      "userId": "f4b6b04c-7ad5-5615-b2a2-35007695b8e6",
+      "photographs": [
+        {
+          "slot": 1,
+          "filename": "choc50-v1-011__photo-01.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-011__photo-01.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 179495,
+          "sha256": "cd1be93aff133c91e6b6c875fc1289a77f6c91a0d1e780b512bf0280fb6c8c17",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": 581168671
+          },
+          "usedReferenceImage": false,
+          "reference": null
+        },
+        {
+          "slot": 2,
+          "filename": "choc50-v1-011__photo-02.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-011__photo-02.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 198432,
+          "sha256": "f6f0ad994a5363db297a23e67199a403d629786a20038a9bdc35217fbb16d353",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": 1830576282
+          },
+          "usedReferenceImage": true,
+          "reference": {
+            "field": "input_image_0",
+            "sourceFilename": "choc50-v1-011__photo-01.jpg",
+            "sourceSha256": "cd1be93aff133c91e6b6c875fc1289a77f6c91a0d1e780b512bf0280fb6c8c17",
+            "sourceFormat": "jpeg",
+            "sentDimensions": "448x448",
+            "sentFormat": "jpeg",
+            "resizedFromSavedImage": true
+          }
+        }
+      ]
+    },
+    {
+      "syntheticRefId": "choc50-v1-012",
+      "userId": "266ee8b0-ee41-515c-89fe-1539a2616fe7",
+      "photographs": [
+        {
+          "slot": 1,
+          "filename": "choc50-v1-012__photo-01.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-012__photo-01.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 173930,
+          "sha256": "cfc17fd8961c81024beea96067879fa9521e6296e33c758e1cbe14058053f2af",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": 490721173
+          },
+          "usedReferenceImage": false,
+          "reference": null
+        },
+        {
+          "slot": 2,
+          "filename": "choc50-v1-012__photo-02.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-012__photo-02.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 253968,
+          "sha256": "920c047213e133a941dd8f7b823eb9788e6f05a519d4ed592eda7cebe31d0eb4",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": 1708331852
+          },
+          "usedReferenceImage": true,
+          "reference": {
+            "field": "input_image_0",
+            "sourceFilename": "choc50-v1-012__photo-01.jpg",
+            "sourceSha256": "cfc17fd8961c81024beea96067879fa9521e6296e33c758e1cbe14058053f2af",
+            "sourceFormat": "jpeg",
+            "sentDimensions": "448x448",
+            "sentFormat": "jpeg",
+            "resizedFromSavedImage": true
+          }
+        }
+      ]
+    },
+    {
+      "syntheticRefId": "choc50-v1-013",
+      "userId": "22cf3396-31db-5e9d-9157-7234f631c9c1",
+      "photographs": [
+        {
+          "slot": 1,
+          "filename": "choc50-v1-013__photo-01.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-013__photo-01.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 161847,
+          "sha256": "74146be56301ccc703e2d2770f20d80687fa59bb64d67910bfdfcc4eaeb9883a",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": 23578172
+          },
+          "usedReferenceImage": false,
+          "reference": null
+        },
+        {
+          "slot": 2,
+          "filename": "choc50-v1-013__photo-02.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-013__photo-02.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 235083,
+          "sha256": "2a4763b4f42738c4f437be072e3794b7f106ea642d544501efa8c3d18848104f",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": 1014936497
+          },
+          "usedReferenceImage": true,
+          "reference": {
+            "field": "input_image_0",
+            "sourceFilename": "choc50-v1-013__photo-01.jpg",
+            "sourceSha256": "74146be56301ccc703e2d2770f20d80687fa59bb64d67910bfdfcc4eaeb9883a",
+            "sourceFormat": "jpeg",
+            "sentDimensions": "448x448",
+            "sentFormat": "jpeg",
+            "resizedFromSavedImage": true
+          }
+        }
+      ]
+    },
+    {
+      "syntheticRefId": "choc50-v1-014",
+      "userId": "25da4d79-45a3-53b9-9d89-acb30a483a0f",
+      "photographs": [
+        {
+          "slot": 1,
+          "filename": "choc50-v1-014__photo-01.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-014__photo-01.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 162174,
+          "sha256": "ffb4ee636d83da12d34eb52c144d2d9f0cb5cbb24526a6db1863922ec91e444a",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": 1471813546
+          },
+          "usedReferenceImage": false,
+          "reference": null
+        },
+        {
+          "slot": 2,
+          "filename": "choc50-v1-014__photo-02.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-014__photo-02.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 172651,
+          "sha256": "bd8e54d0d8b2d44967b0766d928f15914e5394b05c9fbd3f2cb4a24b38688d2a",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": 763379904
+          },
+          "usedReferenceImage": true,
+          "reference": {
+            "field": "input_image_0",
+            "sourceFilename": "choc50-v1-014__photo-01.jpg",
+            "sourceSha256": "ffb4ee636d83da12d34eb52c144d2d9f0cb5cbb24526a6db1863922ec91e444a",
+            "sourceFormat": "jpeg",
+            "sentDimensions": "448x448",
+            "sentFormat": "jpeg",
+            "resizedFromSavedImage": true
+          }
+        }
+      ]
+    },
+    {
+      "syntheticRefId": "choc50-v1-015",
+      "userId": "e3a2e054-52dd-5a4d-a61a-1339698b75ec",
+      "photographs": [
+        {
+          "slot": 1,
+          "filename": "choc50-v1-015__photo-01.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-015__photo-01.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 210918,
+          "sha256": "5f9292fda798c866dbe7fd8c9dc9ffc5f67fc0dcb866b930bb1fdd3a683b2517",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": 1966727413
+          },
+          "usedReferenceImage": false,
+          "reference": null
+        },
+        {
+          "slot": 2,
+          "filename": "choc50-v1-015__photo-02.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-015__photo-02.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 155792,
+          "sha256": "49dd47d02772304d2c89293c3989fa262f180024a900fcaa4bc520270835f797",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": 822036106
+          },
+          "usedReferenceImage": true,
+          "reference": {
+            "field": "input_image_0",
+            "sourceFilename": "choc50-v1-015__photo-01.jpg",
+            "sourceSha256": "5f9292fda798c866dbe7fd8c9dc9ffc5f67fc0dcb866b930bb1fdd3a683b2517",
+            "sourceFormat": "jpeg",
+            "sentDimensions": "448x448",
+            "sentFormat": "jpeg",
+            "resizedFromSavedImage": true
+          }
+        }
+      ]
+    },
+    {
+      "syntheticRefId": "choc50-v1-016",
+      "userId": "9ff9e48a-3716-5654-b5c8-d3b8b022faa4",
+      "photographs": [
+        {
+          "slot": 1,
+          "filename": "choc50-v1-016__photo-01.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-016__photo-01.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 180942,
+          "sha256": "838cdecbd01cabfafc01a8b3fd2b5c033629b9736702ae652477e18e387729cb",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": 676228518
+          },
+          "usedReferenceImage": false,
+          "reference": null
+        },
+        {
+          "slot": 2,
+          "filename": "choc50-v1-016__photo-02.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-016__photo-02.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 190516,
+          "sha256": "49b7d36e689299c120a2db08a820147a50ea4da8b3c5b346a8b00cd01f94cc71",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": 1333159516
+          },
+          "usedReferenceImage": true,
+          "reference": {
+            "field": "input_image_0",
+            "sourceFilename": "choc50-v1-016__photo-01.jpg",
+            "sourceSha256": "838cdecbd01cabfafc01a8b3fd2b5c033629b9736702ae652477e18e387729cb",
+            "sourceFormat": "jpeg",
+            "sentDimensions": "448x448",
+            "sentFormat": "jpeg",
+            "resizedFromSavedImage": true
+          }
+        }
+      ]
+    },
+    {
+      "syntheticRefId": "choc50-v1-017",
+      "userId": "bef8fc64-f39c-541d-b552-fbfd35b8aa00",
+      "photographs": [
+        {
+          "slot": 1,
+          "filename": "choc50-v1-017__photo-01.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-017__photo-01.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 220990,
+          "sha256": "c9b329fe1a15b22d89bac4816fef758c145e9940eb3d5e9e9b600996e851fd24",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": 1998198154
+          },
+          "usedReferenceImage": false,
+          "reference": null
+        },
+        {
+          "slot": 2,
+          "filename": "choc50-v1-017__photo-02.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-017__photo-02.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 201385,
+          "sha256": "7c19204ecef4d6279e1742d5f41d04444d25c642924734f4849706b19105119e",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": 562307785
+          },
+          "usedReferenceImage": true,
+          "reference": {
+            "field": "input_image_0",
+            "sourceFilename": "choc50-v1-017__photo-01.jpg",
+            "sourceSha256": "c9b329fe1a15b22d89bac4816fef758c145e9940eb3d5e9e9b600996e851fd24",
+            "sourceFormat": "jpeg",
+            "sentDimensions": "448x448",
+            "sentFormat": "jpeg",
+            "resizedFromSavedImage": true
+          }
+        }
+      ]
+    },
+    {
+      "syntheticRefId": "choc50-v1-018",
+      "userId": "67f19fdb-6af5-5294-8a25-8a42c3ae6bbc",
+      "photographs": [
+        {
+          "slot": 1,
+          "filename": "choc50-v1-018__photo-01.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-018__photo-01.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 169514,
+          "sha256": "282acfc9133211968f92be8a3114d5890ebdc0830de45156e2db1123d265ddf5",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": 1253342190
+          },
+          "usedReferenceImage": false,
+          "reference": null
+        },
+        {
+          "slot": 2,
+          "filename": "choc50-v1-018__photo-02.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-018__photo-02.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 191473,
+          "sha256": "591dec5eb26b4317fcfe619cc6cb8fc4e8ad1d13bad9511254f12116bdfef080",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": 549134377
+          },
+          "usedReferenceImage": true,
+          "reference": {
+            "field": "input_image_0",
+            "sourceFilename": "choc50-v1-018__photo-01.jpg",
+            "sourceSha256": "282acfc9133211968f92be8a3114d5890ebdc0830de45156e2db1123d265ddf5",
+            "sourceFormat": "jpeg",
+            "sentDimensions": "448x448",
+            "sentFormat": "jpeg",
+            "resizedFromSavedImage": true
+          }
+        }
+      ]
+    },
+    {
+      "syntheticRefId": "choc50-v1-019",
+      "userId": "02cfc1c0-8d40-51e2-aa07-64089ba07501",
+      "photographs": [
+        {
+          "slot": 1,
+          "filename": "choc50-v1-019__photo-01.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-019__photo-01.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 189751,
+          "sha256": "febef0ddc35b56f5086819c1866feeb78ef3cd462bb514f49d7c3137b8c65b03",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": 1977781999
+          },
+          "usedReferenceImage": false,
+          "reference": null
+        },
+        {
+          "slot": 2,
+          "filename": "choc50-v1-019__photo-02.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-019__photo-02.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 191600,
+          "sha256": "195a410b13ae52ca8515686d9ea81287ba0dace4e378070fd631ce98071828b7",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": 1386703564
+          },
+          "usedReferenceImage": true,
+          "reference": {
+            "field": "input_image_0",
+            "sourceFilename": "choc50-v1-019__photo-01.jpg",
+            "sourceSha256": "febef0ddc35b56f5086819c1866feeb78ef3cd462bb514f49d7c3137b8c65b03",
+            "sourceFormat": "jpeg",
+            "sentDimensions": "448x448",
+            "sentFormat": "jpeg",
+            "resizedFromSavedImage": true
+          }
+        }
+      ]
+    },
+    {
+      "syntheticRefId": "choc50-v1-020",
+      "userId": "8d4ce547-27de-55cb-8a70-5041ac35285e",
+      "photographs": [
+        {
+          "slot": 1,
+          "filename": "choc50-v1-020__photo-01.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-020__photo-01.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 180119,
+          "sha256": "d474ee7f96d39fdb69214721be4fd9a612a51ea8364a14a2d15a68ca446c907f",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": 831726072
+          },
+          "usedReferenceImage": false,
+          "reference": null
+        },
+        {
+          "slot": 2,
+          "filename": "choc50-v1-020__photo-02.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-020__photo-02.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 207330,
+          "sha256": "49f3af4680f8bff00dd13df79f3cd1c007b593f03a8363a2bb741d9e4be9fe97",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": 866956755
+          },
+          "usedReferenceImage": true,
+          "reference": {
+            "field": "input_image_0",
+            "sourceFilename": "choc50-v1-020__photo-01.jpg",
+            "sourceSha256": "d474ee7f96d39fdb69214721be4fd9a612a51ea8364a14a2d15a68ca446c907f",
+            "sourceFormat": "jpeg",
+            "sentDimensions": "448x448",
+            "sentFormat": "jpeg",
+            "resizedFromSavedImage": true
+          }
+        }
+      ]
+    },
+    {
+      "syntheticRefId": "choc50-v1-021",
+      "userId": "fbca43c4-482e-5cc7-9df5-fa1e82cc187c",
+      "photographs": [
+        {
+          "slot": 1,
+          "filename": "choc50-v1-021__photo-01.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-021__photo-01.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 170296,
+          "sha256": "e5e754169d350045e80f787efa4f4de1c0e6b3455b5a934d7b9c9fe180ebf0b5",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": 1369743360
+          },
+          "usedReferenceImage": false,
+          "reference": null
+        },
+        {
+          "slot": 2,
+          "filename": "choc50-v1-021__photo-02.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-021__photo-02.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 209845,
+          "sha256": "0ef693f9edeecabb316abe04298fc0705e1a9ec6027ef9712a046ee11f2d2dfb",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": 944432654
+          },
+          "usedReferenceImage": true,
+          "reference": {
+            "field": "input_image_0",
+            "sourceFilename": "choc50-v1-021__photo-01.jpg",
+            "sourceSha256": "e5e754169d350045e80f787efa4f4de1c0e6b3455b5a934d7b9c9fe180ebf0b5",
+            "sourceFormat": "jpeg",
+            "sentDimensions": "448x448",
+            "sentFormat": "jpeg",
+            "resizedFromSavedImage": true
+          }
+        }
+      ]
+    },
+    {
+      "syntheticRefId": "choc50-v1-022",
+      "userId": "bc3b600f-84a4-54df-bd3d-edfb2cb04b52",
+      "photographs": [
+        {
+          "slot": 1,
+          "filename": "choc50-v1-022__photo-01.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-022__photo-01.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 158390,
+          "sha256": "51c5d2c94fad1490a864f4762813499386a1a65cac235697d8a24bc1708860e4",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": 1061393383
+          },
+          "usedReferenceImage": false,
+          "reference": null
+        },
+        {
+          "slot": 2,
+          "filename": "choc50-v1-022__photo-02.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-022__photo-02.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 204403,
+          "sha256": "a7ad2d63312267c9d34a598faaaf78264e260d35d26a8f971fa431e22c830d92",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": 1995017571
+          },
+          "usedReferenceImage": true,
+          "reference": {
+            "field": "input_image_0",
+            "sourceFilename": "choc50-v1-022__photo-01.jpg",
+            "sourceSha256": "51c5d2c94fad1490a864f4762813499386a1a65cac235697d8a24bc1708860e4",
+            "sourceFormat": "jpeg",
+            "sentDimensions": "448x448",
+            "sentFormat": "jpeg",
+            "resizedFromSavedImage": true
+          }
+        }
+      ]
+    },
+    {
+      "syntheticRefId": "choc50-v1-023",
+      "userId": "bfd53a62-79d8-58b4-8ebd-53b140a225b1",
+      "photographs": [
+        {
+          "slot": 1,
+          "filename": "choc50-v1-023__photo-01.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-023__photo-01.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 153238,
+          "sha256": "4db618bd681b35b96f987c4a91448dc9e35031fddb573e15dd8b26b7c2084278",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": 1522421745
+          },
+          "usedReferenceImage": false,
+          "reference": null
+        },
+        {
+          "slot": 2,
+          "filename": "choc50-v1-023__photo-02.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-023__photo-02.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 184730,
+          "sha256": "411dda98388d55a6c5a5c626302c596e75c8d9bc1966fea166334b1661e47381",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": 1899985074
+          },
+          "usedReferenceImage": true,
+          "reference": {
+            "field": "input_image_0",
+            "sourceFilename": "choc50-v1-023__photo-01.jpg",
+            "sourceSha256": "4db618bd681b35b96f987c4a91448dc9e35031fddb573e15dd8b26b7c2084278",
+            "sourceFormat": "jpeg",
+            "sentDimensions": "448x448",
+            "sentFormat": "jpeg",
+            "resizedFromSavedImage": true
+          }
+        }
+      ]
+    },
+    {
+      "syntheticRefId": "choc50-v1-024",
+      "userId": "ab88f22f-97da-5843-af91-aaac6173ca33",
+      "photographs": [
+        {
+          "slot": 1,
+          "filename": "choc50-v1-024__photo-01.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-024__photo-01.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 179236,
+          "sha256": "3d54018478a8097c35f2077fbc9078a32fe39a58f8f2fb8d089597cc9cac3ec3",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": 1260367460
+          },
+          "usedReferenceImage": false,
+          "reference": null
+        },
+        {
+          "slot": 2,
+          "filename": "choc50-v1-024__photo-02.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-024__photo-02.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 142576,
+          "sha256": "ceed016db26a4cc42d1181933220c86d97fe2f3e938c119de60a74559df97367",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": 2079055407
+          },
+          "usedReferenceImage": true,
+          "reference": {
+            "field": "input_image_0",
+            "sourceFilename": "choc50-v1-024__photo-01.jpg",
+            "sourceSha256": "3d54018478a8097c35f2077fbc9078a32fe39a58f8f2fb8d089597cc9cac3ec3",
+            "sourceFormat": "jpeg",
+            "sentDimensions": "448x448",
+            "sentFormat": "jpeg",
+            "resizedFromSavedImage": true
+          }
+        }
+      ]
+    },
+    {
+      "syntheticRefId": "choc50-v1-025",
+      "userId": "94a0afcb-a60c-55fa-a7bd-3f582dc5cd0a",
+      "photographs": [
+        {
+          "slot": 1,
+          "filename": "choc50-v1-025__photo-01.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-025__photo-01.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 209077,
+          "sha256": "fd560828569e1a4edea8711f07c255a34dcd2373147b41d7fc842fe59a497442",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": 597980782
+          },
+          "usedReferenceImage": false,
+          "reference": null
+        },
+        {
+          "slot": 2,
+          "filename": "choc50-v1-025__photo-02.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-025__photo-02.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 230500,
+          "sha256": "4804c47d0791e058586e9dec8d80a981482202c1135d080279a96ee06cea0614",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": 761627022
+          },
+          "usedReferenceImage": true,
+          "reference": {
+            "field": "input_image_0",
+            "sourceFilename": "choc50-v1-025__photo-01.jpg",
+            "sourceSha256": "fd560828569e1a4edea8711f07c255a34dcd2373147b41d7fc842fe59a497442",
+            "sourceFormat": "jpeg",
+            "sentDimensions": "448x448",
+            "sentFormat": "jpeg",
+            "resizedFromSavedImage": true
+          }
+        }
+      ]
+    },
+    {
+      "syntheticRefId": "choc50-v1-026",
+      "userId": "5b19c29a-4270-5e99-a230-4b07d6410cd9",
+      "photographs": [
+        {
+          "slot": 1,
+          "filename": "choc50-v1-026__photo-01.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-026__photo-01.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 234680,
+          "sha256": "c6c1d9a467e6d444513ee6ad9162bd118af4e765b52f1bdbfc5fb318b5233616",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": 1382882985
+          },
+          "usedReferenceImage": false,
+          "reference": null
+        },
+        {
+          "slot": 2,
+          "filename": "choc50-v1-026__photo-02.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-026__photo-02.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 215012,
+          "sha256": "b9068494f4dc24bd32a138c7757e5cd7aca9b54c68fefe428b3f6636d0c7cd15",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": 2007997090
+          },
+          "usedReferenceImage": true,
+          "reference": {
+            "field": "input_image_0",
+            "sourceFilename": "choc50-v1-026__photo-01.jpg",
+            "sourceSha256": "c6c1d9a467e6d444513ee6ad9162bd118af4e765b52f1bdbfc5fb318b5233616",
+            "sourceFormat": "jpeg",
+            "sentDimensions": "448x448",
+            "sentFormat": "jpeg",
+            "resizedFromSavedImage": true
+          }
+        }
+      ]
+    },
+    {
+      "syntheticRefId": "choc50-v1-027",
+      "userId": "4c8a5eb9-f458-58b4-86b4-6333a6b305cf",
+      "photographs": [
+        {
+          "slot": 1,
+          "filename": "choc50-v1-027__photo-01.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-027__photo-01.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 177497,
+          "sha256": "d26219bad3924e02a9c782868559d4841a61b59c53241bc2d99412032b5284a8",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": 1982732805
+          },
+          "usedReferenceImage": false,
+          "reference": null
+        },
+        {
+          "slot": 2,
+          "filename": "choc50-v1-027__photo-02.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-027__photo-02.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 206121,
+          "sha256": "856f4450729cb7ec3f0c74047e0bdd4b134bc7c0a14028ee52518418fb0afffa",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": 1891351097
+          },
+          "usedReferenceImage": true,
+          "reference": {
+            "field": "input_image_0",
+            "sourceFilename": "choc50-v1-027__photo-01.jpg",
+            "sourceSha256": "d26219bad3924e02a9c782868559d4841a61b59c53241bc2d99412032b5284a8",
+            "sourceFormat": "jpeg",
+            "sentDimensions": "448x448",
+            "sentFormat": "jpeg",
+            "resizedFromSavedImage": true
+          }
+        }
+      ]
+    },
+    {
+      "syntheticRefId": "choc50-v1-028",
+      "userId": "f9dab4ef-7ef7-568b-93f1-424eb9854460",
+      "photographs": [
+        {
+          "slot": 1,
+          "filename": "choc50-v1-028__photo-01.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-028__photo-01.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 199928,
+          "sha256": "383969ddabfcf8a1954933655f0ab241902074ce9d08d9ed458a267b2a43e325",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": 1035412552
+          },
+          "usedReferenceImage": false,
+          "reference": null
+        },
+        {
+          "slot": 2,
+          "filename": "choc50-v1-028__photo-02.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-028__photo-02.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 199011,
+          "sha256": "4fb3a3213b5e194bb1fa842956f7adeb578f2af74439faa010d7c5522bc0cf61",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": 1075908314
+          },
+          "usedReferenceImage": true,
+          "reference": {
+            "field": "input_image_0",
+            "sourceFilename": "choc50-v1-028__photo-01.jpg",
+            "sourceSha256": "383969ddabfcf8a1954933655f0ab241902074ce9d08d9ed458a267b2a43e325",
+            "sourceFormat": "jpeg",
+            "sentDimensions": "448x448",
+            "sentFormat": "jpeg",
+            "resizedFromSavedImage": true
+          }
+        }
+      ]
+    },
+    {
+      "syntheticRefId": "choc50-v1-029",
+      "userId": "20a89833-f7aa-52d1-8039-300854071657",
+      "photographs": [
+        {
+          "slot": 1,
+          "filename": "choc50-v1-029__photo-01.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-029__photo-01.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 219989,
+          "sha256": "c1be432632ee65d0d76f74f1de86b1518bb10d21ff407ebac1e7099797bb3b06",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": 1733774026
+          },
+          "usedReferenceImage": false,
+          "reference": null
+        },
+        {
+          "slot": 2,
+          "filename": "choc50-v1-029__photo-02.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-029__photo-02.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 189819,
+          "sha256": "3f6f22d7cc8ed8c356788668e23d39fa8962d9f8abedac37347b081170d2ecac",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": 749839507
+          },
+          "usedReferenceImage": true,
+          "reference": {
+            "field": "input_image_0",
+            "sourceFilename": "choc50-v1-029__photo-01.jpg",
+            "sourceSha256": "c1be432632ee65d0d76f74f1de86b1518bb10d21ff407ebac1e7099797bb3b06",
+            "sourceFormat": "jpeg",
+            "sentDimensions": "448x448",
+            "sentFormat": "jpeg",
+            "resizedFromSavedImage": true
+          }
+        }
+      ]
+    },
+    {
+      "syntheticRefId": "choc50-v1-030",
+      "userId": "0338f1f7-094c-579f-b4b0-ee059033f8f8",
+      "photographs": [
+        {
+          "slot": 1,
+          "filename": "choc50-v1-030__photo-01.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-030__photo-01.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 160973,
+          "sha256": "0b9136ad4371533ee2bdb60ecec43ba39da755c2c4fdc0885a63806d79915d02",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": 280687815
+          },
+          "usedReferenceImage": false,
+          "reference": null
+        },
+        {
+          "slot": 2,
+          "filename": "choc50-v1-030__photo-02.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-030__photo-02.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 156699,
+          "sha256": "374af3012d2be7ae8e62f325e6309ddf70935c1fd167718da0591a40e7291538",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": 1887430861
+          },
+          "usedReferenceImage": true,
+          "reference": {
+            "field": "input_image_0",
+            "sourceFilename": "choc50-v1-030__photo-01.jpg",
+            "sourceSha256": "0b9136ad4371533ee2bdb60ecec43ba39da755c2c4fdc0885a63806d79915d02",
+            "sourceFormat": "jpeg",
+            "sentDimensions": "448x448",
+            "sentFormat": "jpeg",
+            "resizedFromSavedImage": true
+          }
+        }
+      ]
+    },
+    {
+      "syntheticRefId": "choc50-v1-031",
+      "userId": "c99e3d01-2282-53f4-a6b3-387752383100",
+      "photographs": [
+        {
+          "slot": 1,
+          "filename": "choc50-v1-031__photo-01.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-031__photo-01.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 186870,
+          "sha256": "7c84161f454ff567fd67f62fe471a906508f1d4aae856af7febb152a12cf6396",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": 769509721
+          },
+          "usedReferenceImage": false,
+          "reference": null
+        },
+        {
+          "slot": 2,
+          "filename": "choc50-v1-031__photo-02.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-031__photo-02.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 240406,
+          "sha256": "68ba96becf0c2f3aa3cffaad770c6125e6caf36d555e63ae757d944084236d61",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": 1087997649
+          },
+          "usedReferenceImage": true,
+          "reference": {
+            "field": "input_image_0",
+            "sourceFilename": "choc50-v1-031__photo-01.jpg",
+            "sourceSha256": "7c84161f454ff567fd67f62fe471a906508f1d4aae856af7febb152a12cf6396",
+            "sourceFormat": "jpeg",
+            "sentDimensions": "448x448",
+            "sentFormat": "jpeg",
+            "resizedFromSavedImage": true
+          }
+        }
+      ]
+    },
+    {
+      "syntheticRefId": "choc50-v1-032",
+      "userId": "b2f2effe-1225-515c-908b-cf5d1f4a4c11",
+      "photographs": [
+        {
+          "slot": 1,
+          "filename": "choc50-v1-032__photo-01.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-032__photo-01.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 158745,
+          "sha256": "d15f7f78cfcf42d0af6db72a8a3f4ede31755f32fa49007948b019808a72e707",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": 1083867911
+          },
+          "usedReferenceImage": false,
+          "reference": null
+        },
+        {
+          "slot": 2,
+          "filename": "choc50-v1-032__photo-02.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-032__photo-02.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 172843,
+          "sha256": "29f1fbc42cd3a2e8e08d38a17fc8f8ee1255dd20372281ee34e18b1cf79bb445",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": 497686052
+          },
+          "usedReferenceImage": true,
+          "reference": {
+            "field": "input_image_0",
+            "sourceFilename": "choc50-v1-032__photo-01.jpg",
+            "sourceSha256": "d15f7f78cfcf42d0af6db72a8a3f4ede31755f32fa49007948b019808a72e707",
+            "sourceFormat": "jpeg",
+            "sentDimensions": "448x448",
+            "sentFormat": "jpeg",
+            "resizedFromSavedImage": true
+          }
+        }
+      ]
+    },
+    {
+      "syntheticRefId": "choc50-v1-033",
+      "userId": "14b6c311-0b55-5c7c-a74d-37ea684e4327",
+      "photographs": [
+        {
+          "slot": 1,
+          "filename": "choc50-v1-033__photo-01.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-033__photo-01.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 246077,
+          "sha256": "57d78f79a4b894b27742f37b34781d9285096bcece826060d79d5f6fe32e7029",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": 1510206892
+          },
+          "usedReferenceImage": false,
+          "reference": null
+        },
+        {
+          "slot": 2,
+          "filename": "choc50-v1-033__photo-02.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-033__photo-02.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 153127,
+          "sha256": "1dbd2fd21c18ac79ba0b49e0bc2845b8b55047789d024f624a24992e6acf04ad",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": 1859486001
+          },
+          "usedReferenceImage": true,
+          "reference": {
+            "field": "input_image_0",
+            "sourceFilename": "choc50-v1-033__photo-01.jpg",
+            "sourceSha256": "57d78f79a4b894b27742f37b34781d9285096bcece826060d79d5f6fe32e7029",
+            "sourceFormat": "jpeg",
+            "sentDimensions": "448x448",
+            "sentFormat": "jpeg",
+            "resizedFromSavedImage": true
+          }
+        }
+      ]
+    },
+    {
+      "syntheticRefId": "choc50-v1-034",
+      "userId": "f7ad5ec4-b8c5-5f5e-939b-c089b55c8629",
+      "photographs": [
+        {
+          "slot": 1,
+          "filename": "choc50-v1-034__photo-01.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-034__photo-01.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 195091,
+          "sha256": "1c6f80095a649b36dc01ab5a7fa6c99c432308020e084ac607c7485fc1c05963",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": 253003768
+          },
+          "usedReferenceImage": false,
+          "reference": null
+        },
+        {
+          "slot": 2,
+          "filename": "choc50-v1-034__photo-02.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-034__photo-02.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 211543,
+          "sha256": "2d1758755eb8e581ccacab768cb1ad2f95880e1d69531156545c22e1d8522223",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": 333852597
+          },
+          "usedReferenceImage": true,
+          "reference": {
+            "field": "input_image_0",
+            "sourceFilename": "choc50-v1-034__photo-01.jpg",
+            "sourceSha256": "1c6f80095a649b36dc01ab5a7fa6c99c432308020e084ac607c7485fc1c05963",
+            "sourceFormat": "jpeg",
+            "sentDimensions": "448x448",
+            "sentFormat": "jpeg",
+            "resizedFromSavedImage": true
+          }
+        }
+      ]
+    },
+    {
+      "syntheticRefId": "choc50-v1-035",
+      "userId": "311e6202-a03b-5118-aa5c-fe0908bc60c9",
+      "photographs": [
+        {
+          "slot": 1,
+          "filename": "choc50-v1-035__photo-01.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-035__photo-01.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 183508,
+          "sha256": "fe86fec34fd295595e83094ac96c46a1bffe0270eee54c765d837e2159188c56",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": 1595654683
+          },
+          "usedReferenceImage": false,
+          "reference": null
+        },
+        {
+          "slot": 2,
+          "filename": "choc50-v1-035__photo-02.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-035__photo-02.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 205243,
+          "sha256": "527018eefaa4a8624bd94051a05b425b0752403984adfd40f68c3cd8a106c744",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": 572047993
+          },
+          "usedReferenceImage": true,
+          "reference": {
+            "field": "input_image_0",
+            "sourceFilename": "choc50-v1-035__photo-01.jpg",
+            "sourceSha256": "fe86fec34fd295595e83094ac96c46a1bffe0270eee54c765d837e2159188c56",
+            "sourceFormat": "jpeg",
+            "sentDimensions": "448x448",
+            "sentFormat": "jpeg",
+            "resizedFromSavedImage": true
+          }
+        }
+      ]
+    },
+    {
+      "syntheticRefId": "choc50-v1-036",
+      "userId": "cefc22e4-b3eb-5158-ba98-51d8af9180fd",
+      "photographs": [
+        {
+          "slot": 1,
+          "filename": "choc50-v1-036__photo-01.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-036__photo-01.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 176859,
+          "sha256": "321daf36a16ce6743c969039f9306bcfb94b93bf69b8b8b19adb4d66565d86ac",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": 1123138001
+          },
+          "usedReferenceImage": false,
+          "reference": null
+        },
+        {
+          "slot": 2,
+          "filename": "choc50-v1-036__photo-02.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-036__photo-02.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 180718,
+          "sha256": "4d299df0bd73d4d1bc7e958467ec31e4a680e15ee2ffeb53b14cc0efe196ac60",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": 1369954374
+          },
+          "usedReferenceImage": true,
+          "reference": {
+            "field": "input_image_0",
+            "sourceFilename": "choc50-v1-036__photo-01.jpg",
+            "sourceSha256": "321daf36a16ce6743c969039f9306bcfb94b93bf69b8b8b19adb4d66565d86ac",
+            "sourceFormat": "jpeg",
+            "sentDimensions": "448x448",
+            "sentFormat": "jpeg",
+            "resizedFromSavedImage": true
+          }
+        }
+      ]
+    },
+    {
+      "syntheticRefId": "choc50-v1-037",
+      "userId": "843a5d44-69c3-575a-b173-6a9390431006",
+      "photographs": [
+        {
+          "slot": 1,
+          "filename": "choc50-v1-037__photo-01.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-037__photo-01.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 196558,
+          "sha256": "0d8fa58e3612c9427dfd1f734593bddbed7a01c0b9d723681614153e45102cb7",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": 444434192
+          },
+          "usedReferenceImage": false,
+          "reference": null
+        },
+        {
+          "slot": 2,
+          "filename": "choc50-v1-037__photo-02.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-037__photo-02.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 197781,
+          "sha256": "8da6841d5564a77ec014e34c8dcb0508d1d94695e38b8715e31512d6b2b5e564",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": 945275928
+          },
+          "usedReferenceImage": true,
+          "reference": {
+            "field": "input_image_0",
+            "sourceFilename": "choc50-v1-037__photo-01.jpg",
+            "sourceSha256": "0d8fa58e3612c9427dfd1f734593bddbed7a01c0b9d723681614153e45102cb7",
+            "sourceFormat": "jpeg",
+            "sentDimensions": "448x448",
+            "sentFormat": "jpeg",
+            "resizedFromSavedImage": true
+          }
+        }
+      ]
+    },
+    {
+      "syntheticRefId": "choc50-v1-038",
+      "userId": "1054e46a-994c-5fb3-b577-ffcc06caf273",
+      "photographs": [
+        {
+          "slot": 1,
+          "filename": "choc50-v1-038__photo-01.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-038__photo-01.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 178358,
+          "sha256": "76dac4194432f498822b1d3556cb34ea205144ac60dcaa026a4d3b3772abd446",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": 1448936087
+          },
+          "usedReferenceImage": false,
+          "reference": null
+        },
+        {
+          "slot": 2,
+          "filename": "choc50-v1-038__photo-02.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-038__photo-02.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 215531,
+          "sha256": "f339b4ea139a80612170489fc6bef9d51aa5f082b003481f8beba36e5c9c64df",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": 424167216
+          },
+          "usedReferenceImage": true,
+          "reference": {
+            "field": "input_image_0",
+            "sourceFilename": "choc50-v1-038__photo-01.jpg",
+            "sourceSha256": "76dac4194432f498822b1d3556cb34ea205144ac60dcaa026a4d3b3772abd446",
+            "sourceFormat": "jpeg",
+            "sentDimensions": "448x448",
+            "sentFormat": "jpeg",
+            "resizedFromSavedImage": true
+          }
+        }
+      ]
+    },
+    {
+      "syntheticRefId": "choc50-v1-039",
+      "userId": "e215d97b-a2f1-5fde-a84e-0c4683edf7e5",
+      "photographs": [
+        {
+          "slot": 1,
+          "filename": "choc50-v1-039__photo-01.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-039__photo-01.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 183541,
+          "sha256": "ebe2f3910c3647e127ba00f3d429a6cf20b50fc28aa01a0b7afcc4e653dd8519",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": 339208443
+          },
+          "usedReferenceImage": false,
+          "reference": null
+        },
+        {
+          "slot": 2,
+          "filename": "choc50-v1-039__photo-02.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-039__photo-02.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 217606,
+          "sha256": "1a1fda1934e022df57965ea69f2ebd354529e1a9fa6e4dc44462ffb50b843798",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": 885769336
+          },
+          "usedReferenceImage": true,
+          "reference": {
+            "field": "input_image_0",
+            "sourceFilename": "choc50-v1-039__photo-01.jpg",
+            "sourceSha256": "ebe2f3910c3647e127ba00f3d429a6cf20b50fc28aa01a0b7afcc4e653dd8519",
+            "sourceFormat": "jpeg",
+            "sentDimensions": "448x448",
+            "sentFormat": "jpeg",
+            "resizedFromSavedImage": true
+          }
+        }
+      ]
+    },
+    {
+      "syntheticRefId": "choc50-v1-040",
+      "userId": "07c35d79-be03-5ac5-880c-777ac6d6a975",
+      "photographs": [
+        {
+          "slot": 1,
+          "filename": "choc50-v1-040__photo-01.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-040__photo-01.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 223087,
+          "sha256": "909894462bc56fde1e77e2303ce27f241691ca0776644fbc4f9bc1d57e824802",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": 1045507047
+          },
+          "usedReferenceImage": false,
+          "reference": null
+        },
+        {
+          "slot": 2,
+          "filename": "choc50-v1-040__photo-02.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-040__photo-02.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 221760,
+          "sha256": "9e7099f7468796c42225fa5da16be02c9bac3fe0474586098e46210cdc2609c9",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": 515761053
+          },
+          "usedReferenceImage": true,
+          "reference": {
+            "field": "input_image_0",
+            "sourceFilename": "choc50-v1-040__photo-01.jpg",
+            "sourceSha256": "909894462bc56fde1e77e2303ce27f241691ca0776644fbc4f9bc1d57e824802",
+            "sourceFormat": "jpeg",
+            "sentDimensions": "448x448",
+            "sentFormat": "jpeg",
+            "resizedFromSavedImage": true
+          }
+        }
+      ]
+    },
+    {
+      "syntheticRefId": "choc50-v1-041",
+      "userId": "81e25bf6-2c30-5749-83e8-e2feb2ce3fda",
+      "photographs": [
+        {
+          "slot": 1,
+          "filename": "choc50-v1-041__photo-01.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-041__photo-01.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 184503,
+          "sha256": "c4c5ce971326aaaf16ab2e181e2d9c759df915dd3f3b6ae3c92271de4f2e594f",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": 1953319863
+          },
+          "usedReferenceImage": false,
+          "reference": null
+        },
+        {
+          "slot": 2,
+          "filename": "choc50-v1-041__photo-02.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-041__photo-02.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 194786,
+          "sha256": "aebe244c8c94a7e98f737c349e9d760811e579767014e3717001471150765403",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": 2043538946
+          },
+          "usedReferenceImage": true,
+          "reference": {
+            "field": "input_image_0",
+            "sourceFilename": "choc50-v1-041__photo-01.jpg",
+            "sourceSha256": "c4c5ce971326aaaf16ab2e181e2d9c759df915dd3f3b6ae3c92271de4f2e594f",
+            "sourceFormat": "jpeg",
+            "sentDimensions": "448x448",
+            "sentFormat": "jpeg",
+            "resizedFromSavedImage": true
+          }
+        }
+      ]
+    },
+    {
+      "syntheticRefId": "choc50-v1-042",
+      "userId": "9c827065-5414-53bb-81f8-d9b2d065c216",
+      "photographs": [
+        {
+          "slot": 1,
+          "filename": "choc50-v1-042__photo-01.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-042__photo-01.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 225889,
+          "sha256": "ce97944eb9204f17d05d319a1c385d05a19a56c803633f4833458aba6b7d19a2",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": 103349431
+          },
+          "usedReferenceImage": false,
+          "reference": null
+        },
+        {
+          "slot": 2,
+          "filename": "choc50-v1-042__photo-02.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-042__photo-02.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 196351,
+          "sha256": "4c00378e38ce1e3568f57620d87944f5b9620e0183457c462efb5d19184e8566",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": 25100262
+          },
+          "usedReferenceImage": true,
+          "reference": {
+            "field": "input_image_0",
+            "sourceFilename": "choc50-v1-042__photo-01.jpg",
+            "sourceSha256": "ce97944eb9204f17d05d319a1c385d05a19a56c803633f4833458aba6b7d19a2",
+            "sourceFormat": "jpeg",
+            "sentDimensions": "448x448",
+            "sentFormat": "jpeg",
+            "resizedFromSavedImage": true
+          }
+        }
+      ]
+    },
+    {
+      "syntheticRefId": "choc50-v1-043",
+      "userId": "b388d146-a570-5508-a7da-625260dd02de",
+      "photographs": [
+        {
+          "slot": 1,
+          "filename": "choc50-v1-043__photo-01.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-043__photo-01.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 199571,
+          "sha256": "e056ae0c9dbe98358b5a31ae9646f761d2045f000e99c163eb3d50667f903c89",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": 151019508
+          },
+          "usedReferenceImage": false,
+          "reference": null
+        },
+        {
+          "slot": 2,
+          "filename": "choc50-v1-043__photo-02.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-043__photo-02.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 216466,
+          "sha256": "5e10aa9c717275a54dabd5300fa5995cdad18bbfb3f7b3cf3c6277336f4359f0",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": 284902036
+          },
+          "usedReferenceImage": true,
+          "reference": {
+            "field": "input_image_0",
+            "sourceFilename": "choc50-v1-043__photo-01.jpg",
+            "sourceSha256": "e056ae0c9dbe98358b5a31ae9646f761d2045f000e99c163eb3d50667f903c89",
+            "sourceFormat": "jpeg",
+            "sentDimensions": "448x448",
+            "sentFormat": "jpeg",
+            "resizedFromSavedImage": true
+          }
+        }
+      ]
+    },
+    {
+      "syntheticRefId": "choc50-v1-044",
+      "userId": "97e1fb0a-9069-5fb7-97d2-30a421b19b34",
+      "photographs": [
+        {
+          "slot": 1,
+          "filename": "choc50-v1-044__photo-01.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-044__photo-01.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 268273,
+          "sha256": "9993354508013104e6e00409f161d7960360571644ea9e9e1d824628e18ea171",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": 899010936
+          },
+          "usedReferenceImage": false,
+          "reference": null
+        },
+        {
+          "slot": 2,
+          "filename": "choc50-v1-044__photo-02.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-044__photo-02.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 242889,
+          "sha256": "0343ff8fdeced27726479edf503e6cb32a7fcdbc89e731fa2e9e7b47c3c481d3",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": 2122299935
+          },
+          "usedReferenceImage": true,
+          "reference": {
+            "field": "input_image_0",
+            "sourceFilename": "choc50-v1-044__photo-01.jpg",
+            "sourceSha256": "9993354508013104e6e00409f161d7960360571644ea9e9e1d824628e18ea171",
+            "sourceFormat": "jpeg",
+            "sentDimensions": "448x448",
+            "sentFormat": "jpeg",
+            "resizedFromSavedImage": true
+          }
+        }
+      ]
+    },
+    {
+      "syntheticRefId": "choc50-v1-045",
+      "userId": "d38df305-0b0d-5c0e-b963-4bdc7412778b",
+      "photographs": [
+        {
+          "slot": 1,
+          "filename": "choc50-v1-045__photo-01.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-045__photo-01.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 183884,
+          "sha256": "8f6b0f58a9fe428f28c1d919231940ade20262a4aeddf94c49e9b0dca8b77d43",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": 1769500701
+          },
+          "usedReferenceImage": false,
+          "reference": null
+        },
+        {
+          "slot": 2,
+          "filename": "choc50-v1-045__photo-02.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-045__photo-02.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 161852,
+          "sha256": "53beb7f7178a3e3e7dc0ef45b912d16fc7a5e303b292ecf91c8e0cab2f165d51",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": 1326151051
+          },
+          "usedReferenceImage": true,
+          "reference": {
+            "field": "input_image_0",
+            "sourceFilename": "choc50-v1-045__photo-01.jpg",
+            "sourceSha256": "8f6b0f58a9fe428f28c1d919231940ade20262a4aeddf94c49e9b0dca8b77d43",
+            "sourceFormat": "jpeg",
+            "sentDimensions": "448x448",
+            "sentFormat": "jpeg",
+            "resizedFromSavedImage": true
+          }
+        }
+      ]
+    },
+    {
+      "syntheticRefId": "choc50-v1-046",
+      "userId": "aa69fa3f-ac07-58f6-a8c9-fbde8bf1d1a0",
+      "photographs": [
+        {
+          "slot": 1,
+          "filename": "choc50-v1-046__photo-01.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-046__photo-01.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 169497,
+          "sha256": "d081eaf1b1dc3502e3de513a26f6d52532d5467a8d323a2bfd677b87aea1f81b",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": 1820997197
+          },
+          "usedReferenceImage": false,
+          "reference": null
+        },
+        {
+          "slot": 2,
+          "filename": "choc50-v1-046__photo-02.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-046__photo-02.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 179418,
+          "sha256": "457bd03942b7f90ca1cfe624bcdd461f37c135549e13a1cde35a7f103f88a159",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": 1809546363
+          },
+          "usedReferenceImage": true,
+          "reference": {
+            "field": "input_image_0",
+            "sourceFilename": "choc50-v1-046__photo-01.jpg",
+            "sourceSha256": "d081eaf1b1dc3502e3de513a26f6d52532d5467a8d323a2bfd677b87aea1f81b",
+            "sourceFormat": "jpeg",
+            "sentDimensions": "448x448",
+            "sentFormat": "jpeg",
+            "resizedFromSavedImage": true
+          }
+        }
+      ]
+    },
+    {
+      "syntheticRefId": "choc50-v1-047",
+      "userId": "1ee43379-dafc-5587-8857-1be901ee877d",
+      "photographs": [
+        {
+          "slot": 1,
+          "filename": "choc50-v1-047__photo-01.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-047__photo-01.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 169032,
+          "sha256": "0e1bff02237c89a2bf75f2bd47c0b190f8ec0d499ea1a67881023551440d78dd",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": 1214079405
+          },
+          "usedReferenceImage": false,
+          "reference": null
+        },
+        {
+          "slot": 2,
+          "filename": "choc50-v1-047__photo-02.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-047__photo-02.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 235828,
+          "sha256": "2fc11655ce1321e9215f9fd48515910919cdf94d2824e01248e390b51300b67e",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": 848351647
+          },
+          "usedReferenceImage": true,
+          "reference": {
+            "field": "input_image_0",
+            "sourceFilename": "choc50-v1-047__photo-01.jpg",
+            "sourceSha256": "0e1bff02237c89a2bf75f2bd47c0b190f8ec0d499ea1a67881023551440d78dd",
+            "sourceFormat": "jpeg",
+            "sentDimensions": "448x448",
+            "sentFormat": "jpeg",
+            "resizedFromSavedImage": true
+          }
+        }
+      ]
+    },
+    {
+      "syntheticRefId": "choc50-v1-048",
+      "userId": "75cbe20b-43f6-5e5d-97c0-85ca0af1e889",
+      "photographs": [
+        {
+          "slot": 1,
+          "filename": "choc50-v1-048__photo-01.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-048__photo-01.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 171476,
+          "sha256": "4cb0fdb1629299c1d983aa43373b857b0d0360fe91a328bf927c388550267860",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": 655575555
+          },
+          "usedReferenceImage": false,
+          "reference": null
+        },
+        {
+          "slot": 2,
+          "filename": "choc50-v1-048__photo-02.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-048__photo-02.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 213662,
+          "sha256": "a0637cff1dc73d995d0d3fed81a467f1eda7122272809b8d2e4be39514eff550",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": 1745695007
+          },
+          "usedReferenceImage": true,
+          "reference": {
+            "field": "input_image_0",
+            "sourceFilename": "choc50-v1-048__photo-01.jpg",
+            "sourceSha256": "4cb0fdb1629299c1d983aa43373b857b0d0360fe91a328bf927c388550267860",
+            "sourceFormat": "jpeg",
+            "sentDimensions": "448x448",
+            "sentFormat": "jpeg",
+            "resizedFromSavedImage": true
+          }
+        }
+      ]
+    },
+    {
+      "syntheticRefId": "choc50-v1-049",
+      "userId": "a5f76851-f178-5c78-853b-0cfdabb80ce8",
+      "photographs": [
+        {
+          "slot": 1,
+          "filename": "choc50-v1-049__photo-01.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-049__photo-01.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 233809,
+          "sha256": "5902f8020fa293ebcdd92d781da5a7db3be8758e40f964fda9f30a01a8b7e092",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": 674993587
+          },
+          "usedReferenceImage": false,
+          "reference": null
+        },
+        {
+          "slot": 2,
+          "filename": "choc50-v1-049__photo-02.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-049__photo-02.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 234268,
+          "sha256": "0a54ab27d0c3711f98559e3ae84596812d2cb82246e8ad8e3ce7b1440f02b3fa",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": 1013629841
+          },
+          "usedReferenceImage": true,
+          "reference": {
+            "field": "input_image_0",
+            "sourceFilename": "choc50-v1-049__photo-01.jpg",
+            "sourceSha256": "5902f8020fa293ebcdd92d781da5a7db3be8758e40f964fda9f30a01a8b7e092",
+            "sourceFormat": "jpeg",
+            "sentDimensions": "448x448",
+            "sentFormat": "jpeg",
+            "resizedFromSavedImage": true
+          }
+        }
+      ]
+    },
+    {
+      "syntheticRefId": "choc50-v1-050",
+      "userId": "b7774672-821c-5e86-92b0-03cc4d8c42c4",
+      "photographs": [
+        {
+          "slot": 1,
+          "filename": "choc50-v1-050__photo-01.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-050__photo-01.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 193370,
+          "sha256": "a684dbce0da64dea76e3c434022648e16d91874d61fd9358a7ba7d91839d7dd8",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": 420399710
+          },
+          "usedReferenceImage": false,
+          "reference": null
+        },
+        {
+          "slot": 2,
+          "filename": "choc50-v1-050__photo-02.jpg",
+          "relativePath": "output/cloudflare-flux2-klein-test-final/choc50-v1-050__photo-02.jpg",
+          "format": "jpeg",
+          "mimeType": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "sizeBytes": 175937,
+          "sha256": "c7865131a20bff5b56fe5ef2e7160d650b548a09ca361ce474a239af18fdcab3",
+          "status": "verified",
+          "recoveredFromDisk": false,
+          "inference": {
+            "httpStatus": 200,
+            "responseContentType": "application/json",
+            "responseEncoding": "base64",
+            "payloadField": "result.image",
+            "actualNeuronUsage": null,
+            "seed": 256453969
+          },
+          "usedReferenceImage": true,
+          "reference": {
+            "field": "input_image_0",
+            "sourceFilename": "choc50-v1-050__photo-01.jpg",
+            "sourceSha256": "a684dbce0da64dea76e3c434022648e16d91874d61fd9358a7ba7d91839d7dd8",
+            "sourceFormat": "jpeg",
+            "sentDimensions": "448x448",
+            "sentFormat": "jpeg",
+            "resizedFromSavedImage": true
+          }
+        }
+      ]
+    }
+  ],
+  "lastError": null,
+  "uncertainRequest": {
+    "syntheticRefId": "choc50-v1-014",
+    "slot": 1,
+    "requestOrdinalInThisExecution": 25,
+    "filenameIfSaved": null,
+    "possiblySubmitted": true,
+    "responseRecorded": false,
+    "automaticRetryAllowed": false,
+    "potentialAdditionalNeuronUsage": 26.05,
+    "replacementRequestStartedAt": "2026-11-27T07:25:53.555Z",
+    "replacementRequestOrdinal": 26,
+    "status": "resolved-by-approved-replacement",
+    "resolvedFilename": "choc50-v1-014__photo-01.jpg",
+    "resolvedAt": "2026-11-27T07:26:00.776Z"
+  },
+  "inFlightRequest": null,
+  "uncertainRequests": [
+    {
+      "syntheticRefId": "choc50-v1-017",
+      "slot": 1,
+      "requestOrdinal": 32,
+      "startedAt": "2026-11-27T07:26:33.633Z",
+      "filenameIfSaved": null,
+      "possiblySubmitted": true,
+      "responseRecorded": false,
+      "automaticRetryAllowed": false,
+      "potentialNeuronUsage": 26.05,
+      "replacementApprovedAt": "2026-11-27T07:28:48.459Z",
+      "status": "resolved-by-approved-replacement",
+      "replacementRequestStartedAt": "2026-11-27T07:28:48.488Z",
+      "replacementRequestOrdinal": 33,
+      "resolvedFilename": "choc50-v1-017__photo-01.jpg",
+      "resolvedAt": "2026-11-27T07:28:56.335Z"
+    }
+  ],
+  "completedAt": "2026-11-27T07:39:06.092Z",
+  "summary": {
+    "profiles": 50,
+    "photographs": 100,
+    "newPhotographsSinceInitialTestPair": 98,
+    "uniqueImageHashes": 100,
+    "inferenceRequestsStartedForRemainingBatch": 100,
+    "estimatedNeuronUsageFor98NewPhotographs": 2816.03,
+    "estimatedNeuronUsageForAll100Photographs": 2873.5,
+    "actualNeuronUsageReportedByApi": null,
+    "potentialDuplicateNeuronUsageFromTwoUnrecordedOriginalAttempts": 52.1,
+    "maximumEstimatedTotalIncludingPossibleDuplicates": 2925.6
+  }
+}

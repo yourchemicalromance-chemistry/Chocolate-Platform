@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { DiscoveryService } from './discovery.service.js';
+const AUTHORIZED_SYNTHETIC_PROFILE_VIEWER_ID = '00000000-0000-4000-8000-000000000001';
 
 const storedPhone = '+919876543210';
 
@@ -35,7 +36,7 @@ function harness(options: {
 }
 
 describe('DiscoveryService.directSearch', () => {
-  afterEach(() => { vi.restoreAllMocks(); });
+  afterEach(() => { vi.restoreAllMocks(); delete process.env.SYNTHETIC_PROFILE_VIEWER_USER_IDS; });
 
   it('normalizes a name prefix, checks visibility, and returns only public profile-card fields', async () => {
     const { service, rawQuery, canAccessProfile } = harness({
@@ -48,13 +49,23 @@ describe('DiscoveryService.directSearch', () => {
 
     expect(result).toHaveLength(1);
     expect(result[0]).toMatchObject({ id: 'visible-user', name: 'Alice Example', interests: 'Books' });
+    expect(result[0]).toMatchObject({ compatibilityPercentage: null, compatibilityStatus: 'insufficient_information' });
+    expect(result[0].compatibilityDimensions?.languages).toEqual({ percentage: null, status: 'insufficient_information' });
     expect(result[0]).not.toHaveProperty('mobileNumber');
     expect(JSON.stringify(result)).not.toContain(storedPhone);
-    expect(canAccessProfile).toHaveBeenNthCalledWith(1, 'viewer-id', 'hidden-user');
-    expect(canAccessProfile).toHaveBeenNthCalledWith(2, 'viewer-id', 'visible-user');
+    expect(canAccessProfile).toHaveBeenNthCalledWith(1, 'viewer-id', 'hidden-user', undefined);
+    expect(canAccessProfile).toHaveBeenNthCalledWith(2, 'viewer-id', 'visible-user', undefined);
     expect(rawQuery.mock.calls[0][0].join('')).toContain('regexp_replace');
-    expect(rawQuery.mock.calls[0][1]).toBe('alice%');
+    expect(rawQuery.mock.calls[0][1]).toBe(false);
+    expect(rawQuery.mock.calls[0][2]).toBe('alice%');
     expect(rawQuery.mock.calls[0][0].join('')).not.toMatch(/mobileNumber|fullName/);
+  });
+
+  it('carries the temporary gender selection through search visibility and photo access URLs', async () => {
+    const { service, canAccessProfile } = harness({ nameCandidates: [{ userId: 'visible-user' }] });
+    const results = await service.directSearch('viewer-id', 'Alice', ['Man', 'Non-binary']);
+    expect(canAccessProfile).toHaveBeenCalledExactlyOnceWith('viewer-id', 'visible-user', ['Man', 'Non-binary']);
+    expect(results[0].image).toContain('?genderIdentities=Man%2CNon-binary');
   });
 
   it('normalizes phone input with the registration region and performs an exact indexed lookup', async () => {
@@ -69,7 +80,7 @@ describe('DiscoveryService.directSearch', () => {
       where: { mobileNumber: storedPhone },
       select: { id: true, accountStatus: true, isSynthetic: true },
     });
-    expect(canAccessProfile).toHaveBeenCalledExactlyOnceWith('viewer-id', 'phone-user');
+    expect(canAccessProfile).toHaveBeenCalledExactlyOnceWith('viewer-id', 'phone-user', undefined);
     expect(result).toHaveLength(1);
     expect(JSON.stringify(result)).not.toContain(storedPhone);
     expect(result[0]).not.toHaveProperty('mobileNumber');
@@ -117,7 +128,7 @@ describe('DiscoveryService.directSearch', () => {
     });
 
     await expect(service.directSearch('viewer-id', 'Alice')).resolves.toEqual([]);
-    expect(canAccessProfile).toHaveBeenCalledExactlyOnceWith('viewer-id', 'restricted-user');
+    expect(canAccessProfile).toHaveBeenCalledExactlyOnceWith('viewer-id', 'restricted-user', undefined);
   });
 
   it('does not return a phone match rejected by existing visibility checks', async () => {
@@ -126,7 +137,7 @@ describe('DiscoveryService.directSearch', () => {
       allowed: false,
     });
     await expect(service.directSearch('viewer-id', storedPhone)).resolves.toEqual([]);
-    expect(canAccessProfile).toHaveBeenCalledExactlyOnceWith('viewer-id', 'restricted-user');
+    expect(canAccessProfile).toHaveBeenCalledExactlyOnceWith('viewer-id', 'restricted-user', undefined);
   });
 
   it('keeps another undiscoverable account hidden through the shared visibility check', async () => {
@@ -138,8 +149,8 @@ describe('DiscoveryService.directSearch', () => {
 
     await expect(hiddenName.service.directSearch('viewer-id', 'Alice')).resolves.toEqual([]);
     await expect(hiddenPhone.service.directSearch('viewer-id', storedPhone)).resolves.toEqual([]);
-    expect(hiddenName.canAccessProfile).toHaveBeenCalledExactlyOnceWith('viewer-id', 'hidden-user');
-    expect(hiddenPhone.canAccessProfile).toHaveBeenCalledExactlyOnceWith('viewer-id', 'hidden-user');
+    expect(hiddenName.canAccessProfile).toHaveBeenCalledExactlyOnceWith('viewer-id', 'hidden-user', undefined);
+    expect(hiddenPhone.canAccessProfile).toHaveBeenCalledExactlyOnceWith('viewer-id', 'hidden-user', undefined);
     expect(hiddenName.isUndiscoverable).not.toHaveBeenCalled();
     expect(hiddenPhone.isUndiscoverable).not.toHaveBeenCalled();
   });
@@ -199,6 +210,20 @@ describe('DiscoveryService.directSearch', () => {
     await expect(synthetic.service.directSearch('viewer-id', storedPhone)).resolves.toEqual([]);
     expect(inactive.canAccessProfile).not.toHaveBeenCalled();
     expect(synthetic.canAccessProfile).not.toHaveBeenCalled();
+  });
+
+  it('allows the sole authorized viewer to resolve a synthetic phone match without exposing contact data', async () => {
+    process.env.SYNTHETIC_PROFILE_VIEWER_USER_IDS = AUTHORIZED_SYNTHETIC_PROFILE_VIEWER_ID;
+    const profile = { ...resultProfile('synthetic-user'), owner: { dateOfBirth: new Date('1990-01-01'), isSynthetic: true } };
+    const { service, canAccessProfile } = harness({
+      phoneUser: { id: 'synthetic-user', accountStatus: 'ACTIVE', isSynthetic: true },
+      profiles: [profile],
+      allowed: true,
+    });
+    const result = await service.directSearch(AUTHORIZED_SYNTHETIC_PROFILE_VIEWER_ID, storedPhone);
+    expect(result).toMatchObject([{ id: 'synthetic-user', verified: false }]);
+    expect(canAccessProfile).toHaveBeenCalledExactlyOnceWith(AUTHORIZED_SYNTHETIC_PROFILE_VIEWER_ID, 'synthetic-user', undefined);
+    expect(JSON.stringify(result)).not.toContain(storedPhone);
   });
 
   it('enforces the direct-search result limit', async () => {
